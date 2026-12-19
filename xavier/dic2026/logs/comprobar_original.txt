@@ -1,0 +1,22 @@
+Carpeta: ../calibracion_int8_npy  (235 parches)
+paciente    parches   cociente x/y (mediana)
+A2H5K9           10                     1.16
+A5D0G0           10                     1.08
+A7E4J0           13                     1.32
+A8C5E9           13                     0.74
+B3E2W8           11                     1.24
+B6I0T4           10                     1.08
+E0J7L9            9                     1.28
+F0I6U8           15                     0.76
+F5I1Z8           10                     1.21
+G8K0M3           13                     1.14
+I2J6Z6           12                     1.41
+J9L4S2           14                     1.33
+K7L2Y6           10                     1.18
+L2V5Z0           10                     1.30
+L8M2U8           14                     1.30
+L8N7P0           10                     1.13
+M6V2Y0           11                     1.21
+R2R7Z5           16                     1.01
+R8V0Y4           12                     0.92
+V4W8Z5           12                     1.33

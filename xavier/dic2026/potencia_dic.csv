@@ -1,0 +1,6 @@
+precision,n_muestras,pot_media_W,pot_max_W,pot_cpu_gpu_cv_W,pot_soc_W,gpu_media_pct,temp_media_C,duracion_s,pot_sobre_reposo_W
+reposo,39,5.26,5.81,0.85,1.39,0.0,38.6,,0.0
+fp16_articulo,230,8.47,15.38,3.21,1.76,19.5,45.0,118.39,3.21
+int8_articulo,215,8.13,14.27,2.93,1.74,21.4,44.3,111.19,2.87
+int8_minmax,202,8.3,13.94,2.99,1.78,22.3,45.0,104.6,3.04
+int8_percentil,217,8.05,14.27,2.85,1.73,18.8,44.5,111.81,2.79

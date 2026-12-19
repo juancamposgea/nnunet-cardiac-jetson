@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "../analizar_capas_engine.py", line 299, in <module>
+    main()
+  File "../analizar_capas_engine.py", line 251, in main
+    capas = leer_capas(ruta)
+  File "../analizar_capas_engine.py", line 143, in leer_capas
+    with open(ruta, encoding="utf-8", errors="replace") as f:
+FileNotFoundError: [Errno 2] No such file or directory: 'capas_int8_*.json'

@@ -1,0 +1,236 @@
+&&&& RUNNING TensorRT.trtexec [TensorRT v8502] # /usr/src/tensorrt/bin/trtexec --loadEngine=model_fp32.engine --iterations=300 --warmUp=500 --dumpProfile --separateProfileRun --exportProfile=perfil_fp32.json
+[10/18/2026-18:44:05] [I] === Model Options ===
+[10/18/2026-18:44:05] [I] Format: *
+[10/18/2026-18:44:05] [I] Model: 
+[10/18/2026-18:44:05] [I] Output:
+[10/18/2026-18:44:05] [I] === Build Options ===
+[10/18/2026-18:44:05] [I] Max batch: 1
+[10/18/2026-18:44:05] [I] Memory Pools: workspace: default, dlaSRAM: default, dlaLocalDRAM: default, dlaGlobalDRAM: default
+[10/18/2026-18:44:05] [I] minTiming: 1
+[10/18/2026-18:44:05] [I] avgTiming: 8
+[10/18/2026-18:44:05] [I] Precision: FP32
+[10/18/2026-18:44:05] [I] LayerPrecisions: 
+[10/18/2026-18:44:05] [I] Calibration: 
+[10/18/2026-18:44:05] [I] Refit: Disabled
+[10/18/2026-18:44:05] [I] Sparsity: Disabled
+[10/18/2026-18:44:05] [I] Safe mode: Disabled
+[10/18/2026-18:44:05] [I] DirectIO mode: Disabled
+[10/18/2026-18:44:05] [I] Restricted mode: Disabled
+[10/18/2026-18:44:05] [I] Build only: Disabled
+[10/18/2026-18:44:05] [I] Save engine: 
+[10/18/2026-18:44:05] [I] Load engine: model_fp32.engine
+[10/18/2026-18:44:05] [I] Profiling verbosity: 0
+[10/18/2026-18:44:05] [I] Tactic sources: Using default tactic sources
+[10/18/2026-18:44:05] [I] timingCacheMode: local
+[10/18/2026-18:44:05] [I] timingCacheFile: 
+[10/18/2026-18:44:05] [I] Heuristic: Disabled
+[10/18/2026-18:44:05] [I] Preview Features: Use default preview flags.
+[10/18/2026-18:44:05] [I] Input(s)s format: fp32:CHW
+[10/18/2026-18:44:05] [I] Output(s)s format: fp32:CHW
+[10/18/2026-18:44:05] [I] Input build shapes: model
+[10/18/2026-18:44:05] [I] Input calibration shapes: model
+[10/18/2026-18:44:05] [I] === System Options ===
+[10/18/2026-18:44:05] [I] Device: 0
+[10/18/2026-18:44:05] [I] DLACore: 
+[10/18/2026-18:44:05] [I] Plugins:
+[10/18/2026-18:44:05] [I] === Inference Options ===
+[10/18/2026-18:44:05] [I] Batch: 1
+[10/18/2026-18:44:05] [I] Input inference shapes: model
+[10/18/2026-18:44:05] [I] Iterations: 300
+[10/18/2026-18:44:05] [I] Duration: 3s (+ 500ms warm up)
+[10/18/2026-18:44:05] [I] Sleep time: 0ms
+[10/18/2026-18:44:05] [I] Idle time: 0ms
+[10/18/2026-18:44:05] [I] Streams: 1
+[10/18/2026-18:44:05] [I] ExposeDMA: Disabled
+[10/18/2026-18:44:05] [I] Data transfers: Enabled
+[10/18/2026-18:44:05] [I] Spin-wait: Disabled
+[10/18/2026-18:44:05] [I] Multithreading: Disabled
+[10/18/2026-18:44:05] [I] CUDA Graph: Disabled
+[10/18/2026-18:44:05] [I] Separate profiling: Enabled
+[10/18/2026-18:44:05] [I] Time Deserialize: Disabled
+[10/18/2026-18:44:05] [I] Time Refit: Disabled
+[10/18/2026-18:44:05] [I] NVTX verbosity: 0
+[10/18/2026-18:44:05] [I] Persistent Cache Ratio: 0
+[10/18/2026-18:44:05] [I] Inputs:
+[10/18/2026-18:44:05] [I] === Reporting Options ===
+[10/18/2026-18:44:05] [I] Verbose: Disabled
+[10/18/2026-18:44:05] [I] Averages: 10 inferences
+[10/18/2026-18:44:05] [I] Percentiles: 90,95,99
+[10/18/2026-18:44:05] [I] Dump refittable layers:Disabled
+[10/18/2026-18:44:05] [I] Dump output: Disabled
+[10/18/2026-18:44:05] [I] Profile: Enabled
+[10/18/2026-18:44:05] [I] Export timing to JSON file: 
+[10/18/2026-18:44:05] [I] Export output to JSON file: 
+[10/18/2026-18:44:05] [I] Export profile to JSON file: perfil_fp32.json
+[10/18/2026-18:44:05] [I] 
+[10/18/2026-18:44:05] [I] === Device Information ===
+[10/18/2026-18:44:05] [I] Selected Device: Xavier
+[10/18/2026-18:44:05] [I] Compute Capability: 7.2
+[10/18/2026-18:44:05] [I] SMs: 6
+[10/18/2026-18:44:05] [I] Compute Clock Rate: 1.109 GHz
+[10/18/2026-18:44:05] [I] Device Global Memory: 6833 MiB
+[10/18/2026-18:44:05] [I] Shared Memory per SM: 96 KiB
+[10/18/2026-18:44:05] [I] Memory Bus Width: 256 bits (ECC disabled)
+[10/18/2026-18:44:05] [I] Memory Clock Rate: 1.109 GHz
+[10/18/2026-18:44:05] [I] 
+[10/18/2026-18:44:05] [I] TensorRT version: 8.5.2
+[10/18/2026-18:44:05] [I] Engine loaded in 0.288973 sec.
+[10/18/2026-18:44:15] [I] [TRT] Loaded engine size: 165 MiB
+[10/18/2026-18:44:16] [W] [TRT] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+[10/18/2026-18:44:42] [I] [TRT] [MemUsageChange] Init cuBLAS/cuBLASLt: CPU +0, GPU +7, now: CPU 764, GPU 2522 (MiB)
+[10/18/2026-18:44:42] [I] [TRT] [MemUsageChange] Init cuDNN: CPU +0, GPU +10, now: CPU 764, GPU 2532 (MiB)
+[10/18/2026-18:44:42] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in engine deserialization: CPU +0, GPU +166, now: CPU 0, GPU 166 (MiB)
+[10/18/2026-18:44:42] [I] Engine deserialized in 36.8532 sec.
+[10/18/2026-18:44:42] [I] [TRT] [MemUsageChange] Init cuBLAS/cuBLASLt: CPU +0, GPU +0, now: CPU 764, GPU 2534 (MiB)
+[10/18/2026-18:44:42] [I] [TRT] [MemUsageChange] Init cuDNN: CPU +0, GPU +0, now: CPU 764, GPU 2534 (MiB)
+[10/18/2026-18:44:42] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +63, now: CPU 0, GPU 229 (MiB)
+[10/18/2026-18:44:42] [I] Setting persistentCacheLimit to 0 bytes.
+[10/18/2026-18:44:42] [I] Using random values for input input
+[10/18/2026-18:44:42] [I] Created input binding for input with dimensions 1x1x320x320
+[10/18/2026-18:44:42] [I] Using random values for output output
+[10/18/2026-18:44:42] [I] Created output binding for output with dimensions 1x4x320x320
+[10/18/2026-18:44:42] [I] Starting inference
+[10/18/2026-18:45:03] [I] Warmup completed 1 queries over 500 ms
+[10/18/2026-18:45:03] [I] Timing trace has 300 queries over 17.3011 s
+[10/18/2026-18:45:03] [I] 
+[10/18/2026-18:45:03] [I] === Trace details ===
+[10/18/2026-18:45:03] [I] Trace averages of 10 runs:
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.5027 ms - Host latency: 57.6068 ms (enqueue 5.86919 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.5356 ms - Host latency: 57.6398 ms (enqueue 4.90205 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.502 ms - Host latency: 57.6061 ms (enqueue 4.7626 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.5121 ms - Host latency: 57.6162 ms (enqueue 4.64736 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.4955 ms - Host latency: 57.5993 ms (enqueue 4.55488 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.503 ms - Host latency: 57.6067 ms (enqueue 4.40117 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.4994 ms - Host latency: 57.6028 ms (enqueue 4.3439 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.5206 ms - Host latency: 57.6244 ms (enqueue 4.22686 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.5089 ms - Host latency: 57.6128 ms (enqueue 4.02432 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.5032 ms - Host latency: 57.607 ms (enqueue 3.9168 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.5099 ms - Host latency: 57.6137 ms (enqueue 3.60371 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.5256 ms - Host latency: 57.6297 ms (enqueue 3.55791 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.5174 ms - Host latency: 57.6209 ms (enqueue 3.74297 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.5394 ms - Host latency: 57.6432 ms (enqueue 3.5665 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.5235 ms - Host latency: 57.6272 ms (enqueue 3.50605 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.5298 ms - Host latency: 57.6338 ms (enqueue 3.49258 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.4961 ms - Host latency: 57.5997 ms (enqueue 3.49727 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.5296 ms - Host latency: 57.6331 ms (enqueue 3.40264 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.6264 ms - Host latency: 57.7307 ms (enqueue 3.38369 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.626 ms - Host latency: 57.7303 ms (enqueue 3.34287 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.593 ms - Host latency: 57.6971 ms (enqueue 3.16621 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.6014 ms - Host latency: 57.7055 ms (enqueue 3.08955 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.6179 ms - Host latency: 57.7216 ms (enqueue 3.11201 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.6813 ms - Host latency: 57.7855 ms (enqueue 2.95098 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.6146 ms - Host latency: 57.7195 ms (enqueue 2.95898 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.5984 ms - Host latency: 57.7027 ms (enqueue 2.96523 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.6551 ms - Host latency: 57.7596 ms (enqueue 2.94844 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.6014 ms - Host latency: 57.7049 ms (enqueue 2.89883 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.6348 ms - Host latency: 57.7393 ms (enqueue 2.84063 ms)
+[10/18/2026-18:45:03] [I] Average on 10 runs - GPU latency: 57.6307 ms - Host latency: 57.732 ms (enqueue 2.8334 ms)
+[10/18/2026-18:45:03] [I] 
+[10/18/2026-18:45:03] [I] === Performance summary ===
+[10/18/2026-18:45:03] [I] Throughput: 17.34 qps
+[10/18/2026-18:45:03] [I] Latency: min = 57.4717 ms, max = 57.9937 ms, mean = 57.6617 ms, median = 57.6519 ms, percentile(90%) = 57.7778 ms, percentile(95%) = 57.793 ms, percentile(99%) = 57.9043 ms
+[10/18/2026-18:45:03] [I] Enqueue Time: min = 2.69922 ms, max = 7.08008 ms, mean = 3.68365 ms, median = 3.50439 ms, percentile(90%) = 4.67871 ms, percentile(95%) = 4.88379 ms, percentile(99%) = 7.02686 ms
+[10/18/2026-18:45:03] [I] H2D Latency: min = 0.0214844 ms, max = 0.0236816 ms, mean = 0.0228662 ms, median = 0.0229492 ms, percentile(90%) = 0.0234375 ms, percentile(95%) = 0.0234375 ms, percentile(99%) = 0.0234375 ms
+[10/18/2026-18:45:03] [I] GPU Compute Time: min = 57.3682 ms, max = 57.8877 ms, mean = 57.5578 ms, median = 57.5474 ms, percentile(90%) = 57.6738 ms, percentile(95%) = 57.6875 ms, percentile(99%) = 57.7988 ms
+[10/18/2026-18:45:03] [I] D2H Latency: min = 0.0625 ms, max = 0.0844727 ms, mean = 0.081036 ms, median = 0.0810547 ms, percentile(90%) = 0.0820312 ms, percentile(95%) = 0.0820312 ms, percentile(99%) = 0.0830078 ms
+[10/18/2026-18:45:03] [I] Total Host Walltime: 17.3011 s
+[10/18/2026-18:45:03] [I] Total GPU Compute Time: 17.2674 s
+[10/18/2026-18:45:03] [I] Explanations of the performance metrics are printed in the verbose logs.
+[10/18/2026-18:45:03] [I] 
+[10/18/2026-18:45:21] [I] 
+[10/18/2026-18:45:21] [I] === Profile (309 iterations ) ===
+[10/18/2026-18:45:21] [I]                                                                                                                          Layer   Time (ms)   Avg. Time (ms)   Median Time (ms)   Time %
+[10/18/2026-18:45:21] [I]                                                               /encoder/stages.0/stages.0.0/convs/convs.0/all_modules/conv/Conv      116.94           0.3784             0.3770      0.7
+[10/18/2026-18:45:21] [I]                                              /encoder/stages.0/stages.0.0/convs/convs.0/all_modules/norm/InstanceNormalization      228.30           0.7388             0.7388      1.3
+[10/18/2026-18:45:21] [I]                                                   PWN(/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/nonlin/LeakyRelu)      148.09           0.4793             0.4789      0.8
+[10/18/2026-18:45:21] [I]                                                               /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/conv/Conv      493.56           1.5973             1.5975      2.8
+[10/18/2026-18:45:21] [I]                                              /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/norm/InstanceNormalization      226.55           0.7332             0.7331      1.3
+[10/18/2026-18:45:21] [I]                                                   PWN(/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu)      148.50           0.4806             0.4803      0.8
+[10/18/2026-18:45:21] [I]                                                               /encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv      381.67           1.2352             1.2335      2.1
+[10/18/2026-18:45:21] [I]                                              /encoder/stages.1/stages.1.0/convs/convs.0/all_modules/norm/InstanceNormalization      106.05           0.3432             0.3436      0.6
+[10/18/2026-18:45:21] [I]                                                   PWN(/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/nonlin/LeakyRelu)       74.96           0.2426             0.2425      0.4
+[10/18/2026-18:45:21] [I]                                                               /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/conv/Conv      423.68           1.3711             1.3707      2.4
+[10/18/2026-18:45:21] [I]                                              /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/norm/InstanceNormalization      105.99           0.3430             0.3433      0.6
+[10/18/2026-18:45:21] [I]                                                   PWN(/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu)       76.94           0.2490             0.2489      0.4
+[10/18/2026-18:45:21] [I]                                                               /encoder/stages.2/stages.2.0/convs/convs.0/all_modules/conv/Conv      375.49           1.2152             1.2151      2.1
+[10/18/2026-18:45:21] [I]                                              /encoder/stages.2/stages.2.0/convs/convs.0/all_modules/norm/InstanceNormalization       49.01           0.1586             0.1585      0.3
+[10/18/2026-18:45:21] [I]                                                   PWN(/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu)       38.37           0.1242             0.1240      0.2
+[10/18/2026-18:45:21] [I]                                                               /encoder/stages.2/stages.2.0/convs/convs.1/all_modules/conv/Conv      399.04           1.2914             1.2890      2.2
+[10/18/2026-18:45:21] [I]                                              /encoder/stages.2/stages.2.0/convs/convs.1/all_modules/norm/InstanceNormalization       49.19           0.1592             0.1592      0.3
+[10/18/2026-18:45:21] [I]                                                   PWN(/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu)       38.51           0.1246             0.1243      0.2
+[10/18/2026-18:45:21] [I]                                                               /encoder/stages.3/stages.3.0/convs/convs.0/all_modules/conv/Conv      389.57           1.2607             1.2607      2.2
+[10/18/2026-18:45:21] [I]                                              /encoder/stages.3/stages.3.0/convs/convs.0/all_modules/norm/InstanceNormalization       34.75           0.1125             0.1126      0.2
+[10/18/2026-18:45:21] [I]                                                   PWN(/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu)       20.52           0.0664             0.0666      0.1
+[10/18/2026-18:45:21] [I]                                                               /encoder/stages.3/stages.3.0/convs/convs.1/all_modules/conv/Conv      448.77           1.4523             1.4519      2.5
+[10/18/2026-18:45:21] [I]                                              /encoder/stages.3/stages.3.0/convs/convs.1/all_modules/norm/InstanceNormalization       34.26           0.1109             0.1109      0.2
+[10/18/2026-18:45:21] [I]                                                   PWN(/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu)       20.68           0.0669             0.0673      0.1
+[10/18/2026-18:45:21] [I]                                                               /encoder/stages.4/stages.4.0/convs/convs.0/all_modules/conv/Conv      455.29           1.4734             1.4708      2.6
+[10/18/2026-18:45:21] [I]                                              /encoder/stages.4/stages.4.0/convs/convs.0/all_modules/norm/InstanceNormalization       41.43           0.1341             0.1340      0.2
+[10/18/2026-18:45:21] [I]                                                   PWN(/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu)       11.53           0.0373             0.0373      0.1
+[10/18/2026-18:45:21] [I]                                                               /encoder/stages.4/stages.4.0/convs/convs.1/all_modules/conv/Conv      696.11           2.2528             2.2526      3.9
+[10/18/2026-18:45:21] [I]                                              /encoder/stages.4/stages.4.0/convs/convs.1/all_modules/norm/InstanceNormalization       41.38           0.1339             0.1337      0.2
+[10/18/2026-18:45:21] [I]                                                   PWN(/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu)       11.40           0.0369             0.0375      0.1
+[10/18/2026-18:45:21] [I]                   Reformatting CopyNode for Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/conv/Conv       15.58           0.0504             0.0503      0.1
+[10/18/2026-18:45:21] [I]                                                               /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/conv/Conv      266.43           0.8622             0.8609      1.5
+[10/18/2026-18:45:21] [I]  Reformatting CopyNode for Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/norm/InstanceNormalization        6.02           0.0195             0.0194      0.0
+[10/18/2026-18:45:21] [I]                                              /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/norm/InstanceNormalization       36.09           0.1168             0.1168      0.2
+[10/18/2026-18:45:21] [I]                                                   PWN(/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/nonlin/LeakyRelu)        3.89           0.0126             0.0125      0.0
+[10/18/2026-18:45:21] [I]                                                               /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/conv/Conv      246.19           0.7967             0.7965      1.4
+[10/18/2026-18:45:21] [I]                                              /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/norm/InstanceNormalization       37.43           0.1211             0.1212      0.2
+[10/18/2026-18:45:21] [I]                                                   PWN(/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu)        4.01           0.0130             0.0127      0.0
+[10/18/2026-18:45:21] [I]                   Reformatting CopyNode for Input Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/conv/Conv        6.16           0.0199             0.0204      0.0
+[10/18/2026-18:45:21] [I]                                                               /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/conv/Conv      214.38           0.6938             0.6933      1.2
+[10/18/2026-18:45:21] [I]  Reformatting CopyNode for Input Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/norm/InstanceNormalization        3.28           0.0106             0.0106      0.0
+[10/18/2026-18:45:21] [I]                                              /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/norm/InstanceNormalization       36.38           0.1177             0.1181      0.2
+[10/18/2026-18:45:21] [I]                                                   PWN(/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu)        3.08           0.0100             0.0106      0.0
+[10/18/2026-18:45:21] [I]                                                               /encoder/stages.6/stages.6.0/convs/convs.1/all_modules/conv/Conv       85.78           0.2776             0.2779      0.5
+[10/18/2026-18:45:21] [I]                                              /encoder/stages.6/stages.6.0/convs/convs.1/all_modules/norm/InstanceNormalization       35.62           0.1153             0.1153      0.2
+[10/18/2026-18:45:21] [I]                                                   PWN(/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/nonlin/LeakyRelu)        2.14           0.0069             0.0069      0.0
+[10/18/2026-18:45:21] [I]                                                                                           /decoder/transpconvs.0/ConvTranspose       40.70           0.1317             0.1317      0.2
+[10/18/2026-18:45:21] [I]                                                                          /decoder/stages.0/convs/convs.0/all_modules/conv/Conv      478.59           1.5488             1.5487      2.7
+[10/18/2026-18:45:21] [I]                                                         /decoder/stages.0/convs/convs.0/all_modules/norm/InstanceNormalization       37.29           0.1207             0.1206      0.2
+[10/18/2026-18:45:21] [I]                                                              PWN(/decoder/stages.0/convs/convs.0/all_modules/nonlin/LeakyRelu)        3.93           0.0127             0.0127      0.0
+[10/18/2026-18:45:21] [I]                                                                          /decoder/stages.0/convs/convs.1/all_modules/conv/Conv      244.12           0.7900             0.7901      1.4
+[10/18/2026-18:45:21] [I]                                                         /decoder/stages.0/convs/convs.1/all_modules/norm/InstanceNormalization       37.51           0.1214             0.1214      0.2
+[10/18/2026-18:45:21] [I]                                                              PWN(/decoder/stages.0/convs/convs.1/all_modules/nonlin/LeakyRelu)        2.86           0.0093             0.0092      0.0
+[10/18/2026-18:45:21] [I]                                                                                           /decoder/transpconvs.1/ConvTranspose      127.73           0.4134             0.4124      0.7
+[10/18/2026-18:45:21] [I]                                                                          /decoder/stages.1/convs/convs.0/all_modules/conv/Conv     1371.98           4.4401             4.4395      7.7
+[10/18/2026-18:45:21] [I]                                                         /decoder/stages.1/convs/convs.0/all_modules/norm/InstanceNormalization       42.68           0.1381             0.1380      0.2
+[10/18/2026-18:45:21] [I]                                                              PWN(/decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu)       11.56           0.0374             0.0373      0.1
+[10/18/2026-18:45:21] [I]                                                                          /decoder/stages.1/convs/convs.1/all_modules/conv/Conv      694.93           2.2490             2.2490      3.9
+[10/18/2026-18:45:21] [I]                                                         /decoder/stages.1/convs/convs.1/all_modules/norm/InstanceNormalization       41.40           0.1340             0.1337      0.2
+[10/18/2026-18:45:21] [I]                                                              PWN(/decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu)       11.12           0.0360             0.0356      0.1
+[10/18/2026-18:45:21] [I]                                                                                           /decoder/transpconvs.2/ConvTranspose      223.62           0.7237             0.7229      1.3
+[10/18/2026-18:45:21] [I]                                                                          /decoder/stages.2/convs/convs.0/all_modules/conv/Conv      882.00           2.8544             2.8497      4.9
+[10/18/2026-18:45:21] [I]                                                         /decoder/stages.2/convs/convs.0/all_modules/norm/InstanceNormalization       34.99           0.1132             0.1134      0.2
+[10/18/2026-18:45:21] [I]                                                              PWN(/decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu)       20.62           0.0667             0.0667      0.1
+[10/18/2026-18:45:21] [I]                                                                          /decoder/stages.2/convs/convs.1/all_modules/conv/Conv      447.42           1.4480             1.4474      2.5
+[10/18/2026-18:45:21] [I]                                                         /decoder/stages.2/convs/convs.1/all_modules/norm/InstanceNormalization       34.11           0.1104             0.1105      0.2
+[10/18/2026-18:45:21] [I]                                                              PWN(/decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu)       20.34           0.0658             0.0659      0.1
+[10/18/2026-18:45:21] [I]                                                                                           /decoder/transpconvs.3/ConvTranspose      261.88           0.8475             0.8462      1.5
+[10/18/2026-18:45:21] [I]                                                                          /decoder/stages.3/convs/convs.0/all_modules/conv/Conv      767.94           2.4852             2.4729      4.3
+[10/18/2026-18:45:21] [I]                                                         /decoder/stages.3/convs/convs.0/all_modules/norm/InstanceNormalization       50.30           0.1628             0.1629      0.3
+[10/18/2026-18:45:21] [I]                                                              PWN(/decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu)       38.19           0.1236             0.1234      0.2
+[10/18/2026-18:45:21] [I]                                                                          /decoder/stages.3/convs/convs.1/all_modules/conv/Conv      399.04           1.2914             1.2891      2.2
+[10/18/2026-18:45:21] [I]                                                         /decoder/stages.3/convs/convs.1/all_modules/norm/InstanceNormalization       48.74           0.1577             0.1576      0.3
+[10/18/2026-18:45:21] [I]                  Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu)       43.00           0.1392             0.1391      0.2
+[10/18/2026-18:45:21] [I]                                                              PWN(/decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu)       38.70           0.1252             0.1251      0.2
+[10/18/2026-18:45:21] [I]                                                                                           /decoder/transpconvs.4/ConvTranspose      253.21           0.8195             0.8191      1.4
+[10/18/2026-18:45:21] [I]                                              Reformatting CopyNode for Output Tensor 0 to /decoder/transpconvs.4/ConvTranspose       86.47           0.2798             0.2795      0.5
+[10/18/2026-18:45:21] [I]                                                                          /decoder/stages.4/convs/convs.0/all_modules/conv/Conv      805.57           2.6070             2.6077      4.5
+[10/18/2026-18:45:21] [I]                                                         /decoder/stages.4/convs/convs.0/all_modules/norm/InstanceNormalization      106.07           0.3433             0.3436      0.6
+[10/18/2026-18:45:21] [I]                                                              PWN(/decoder/stages.4/convs/convs.0/all_modules/nonlin/LeakyRelu)       74.56           0.2413             0.2413      0.4
+[10/18/2026-18:45:21] [I]                                                                          /decoder/stages.4/convs/convs.1/all_modules/conv/Conv      423.79           1.3715             1.3712      2.4
+[10/18/2026-18:45:21] [I]                                                         /decoder/stages.4/convs/convs.1/all_modules/norm/InstanceNormalization      105.39           0.3411             0.3414      0.6
+[10/18/2026-18:45:21] [I]                                                              PWN(/decoder/stages.4/convs/convs.1/all_modules/nonlin/LeakyRelu)       74.59           0.2414             0.2413      0.4
+[10/18/2026-18:45:21] [I]                                                                                           /decoder/transpconvs.5/ConvTranspose      522.77           1.6918             1.6919      2.9
+[10/18/2026-18:45:21] [I]                                                                          /decoder/stages.5/convs/convs.0/all_modules/conv/Conv      866.80           2.8052             2.8048      4.9
+[10/18/2026-18:45:21] [I]                                                         /decoder/stages.5/convs/convs.0/all_modules/norm/InstanceNormalization      226.09           0.7317             0.7316      1.3
+[10/18/2026-18:45:21] [I]                                                              PWN(/decoder/stages.5/convs/convs.0/all_modules/nonlin/LeakyRelu)      147.10           0.4761             0.4757      0.8
+[10/18/2026-18:45:21] [I]                                                                          /decoder/stages.5/convs/convs.1/all_modules/conv/Conv      491.61           1.5910             1.5910      2.8
+[10/18/2026-18:45:21] [I]                                                         /decoder/stages.5/convs/convs.1/all_modules/norm/InstanceNormalization      222.22           0.7191             0.7190      1.2
+[10/18/2026-18:45:21] [I]                                                              PWN(/decoder/stages.5/convs/convs.1/all_modules/nonlin/LeakyRelu)      143.72           0.4651             0.4650      0.8
+[10/18/2026-18:45:21] [I]                                                                                                     /decoder/seg_layers.5/Conv      125.95           0.4076             0.4077      0.7
+[10/18/2026-18:45:21] [I]                                                                                                                          Total    17822.19          57.6770            57.6665    100.0
+[10/18/2026-18:45:21] [I] 
+&&&& PASSED TensorRT.trtexec [TensorRT v8502] # /usr/src/tensorrt/bin/trtexec --loadEngine=model_fp32.engine --iterations=300 --warmUp=500 --dumpProfile --separateProfileRun --exportProfile=perfil_fp32.json
