@@ -1,0 +1,3106 @@
+{"Layers": [{
+  "Name": "/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "input",
+    "Location": "Device",
+    "Dimensions": [1,1,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 32,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 288},
+  "Bias": {"Type": "Float", "Count": 32},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "ampere_scudnn_128x32_relu_small_nn_v1",
+  "TacticValue": "0xa8609adc4e0ceb90",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.0/stages.0.0/convs/convs.0/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_Mov_myl1_0",
+  "LayerType": "kgen",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_2",
+    "Dimensions": [32],
+    "Format/Datatype": "Int32"
+  }],
+  "TacticName": "__myl_Mov_0xd240238e520981c5808f4b74e15ca0dd",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.0/stages.0.0/convs/convs.0/all_modules/norm/InstanceNormalization]"
+},{
+  "Name": "__myl_Mov_myl1_1",
+  "LayerType": "kgen",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_3",
+    "Dimensions": [32],
+    "Format/Datatype": "Int32"
+  }],
+  "TacticName": "__myl_Mov_0xd240238e520981c5808f4b74e15ca0dd",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.0/stages.0.0/convs/convs.0/all_modules/norm/InstanceNormalization]"
+},{
+  "Name": "__myl_CasSubMulAddSqrDivMulAddCasMulMaxMeaMea_myl1_2",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,32,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,32,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_3",
+    "Dimensions": [32],
+    "Format/Datatype": "Int32"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_2",
+    "Dimensions": [32],
+    "Format/Datatype": "Int32"
+  },
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[encoder.stages.0.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor.../encoder/stages.0/stages.0.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye159",
+    "Dimensions": [512,2],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye169",
+    "Dimensions": [512,2],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasSubMulAddSqrDivMulAddCasMulMaxMeaMea_0x1c300b668630ae62bc62106c02531622",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.0/stages.0.0/convs/convs.0/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /encoder/stages.0/stages.0.0/convs/convs.0/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.0.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor.../encoder/stages.0/stages.0.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[encoder.stages.0.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor.../encoder/stages.0/stages.0.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Channel major FP32 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Channel major FP32 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 32,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 9216},
+  "Bias": {"Type": "Float", "Count": 32},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize256x64x32_stage3_warpsize4x2x1_g1_tensor16x8x8",
+  "TacticValue": "0x009385d9017d87ea",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_Mov_myl5_0",
+  "LayerType": "kgen",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_2",
+    "Dimensions": [32],
+    "Format/Datatype": "Int32"
+  }],
+  "TacticName": "__myl_Mov_0xd240238e520981c5808f4b74e15ca0dd",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/norm/InstanceNormalization]"
+},{
+  "Name": "__myl_Mov_myl5_1",
+  "LayerType": "kgen",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_3",
+    "Dimensions": [32],
+    "Format/Datatype": "Int32"
+  }],
+  "TacticName": "__myl_Mov_0xd240238e520981c5808f4b74e15ca0dd",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/norm/InstanceNormalization]"
+},{
+  "Name": "__myl_CasSubMulAddSqrDivMulAddCasMulMaxMeaMea_myl5_2",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,32,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,32,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_3",
+    "Dimensions": [32],
+    "Format/Datatype": "Int32"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_2",
+    "Dimensions": [32],
+    "Format/Datatype": "Int32"
+  },
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye159",
+    "Dimensions": [512,2],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye169",
+    "Dimensions": [512,2],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasSubMulAddSqrDivMulAddCasMulMaxMeaMea_0x1c300b668630ae62bc62106c02531622",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 18432},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize256x64x32_stage3_warpsize4x2x1_g1_tensor16x8x8",
+  "TacticValue": "0x009385d9017d87ea",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl8_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0xb0b8e4a52c1eeec67bdfdd1eb2d57a85",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.1/stages.1.0/convs/convs.0/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /encoder/stages.1/stages.1.0/convs/convs.0/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 36864},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize256x64x32_stage3_warpsize4x2x1_g1_tensor16x8x8_t1r3s3_alignc4",
+  "TacticValue": "0xe827e2035205730f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl11_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0xb0b8e4a52c1eeec67bdfdd1eb2d57a85",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.2/stages.2.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.2/stages.2.0/convs/convs.0/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.2/stages.2.0/convs/convs.0/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 73728},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x8_t1r3s3",
+  "TacticValue": "0xd7390b594d1ce947",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.2/stages.2.0/convs/convs.0/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl14_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,128,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,128,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[encoder.stages.2.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_15.../encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0x3e5b9f8313a42cac2d50df6dd205e21e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.2/stages.2.0/convs/convs.0/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.2.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_15.../encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[encoder.stages.2.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_15.../encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 147456},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x8_t1r3s3",
+  "TacticValue": "0xd7390b594d1ce947",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.2/stages.2.0/convs/convs.1/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl17_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,128,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,128,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0x3e5b9f8313a42cac2d50df6dd205e21e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.2/stages.2.0/convs/convs.1/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.3/stages.3.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.3/stages.3.0/convs/convs.0/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.3/stages.3.0/convs/convs.0/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 294912},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x8_t1r3s3",
+  "TacticValue": "0x6f57319253e043c7",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.3/stages.3.0/convs/convs.0/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl20_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,256,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,256,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[encoder.stages.3.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_23.../encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0xfe591b2b22aa09c4e5b620199d05ff53",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.3/stages.3.0/convs/convs.0/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.3.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_23.../encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[encoder.stages.3.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_23.../encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Channel major FP32 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.3/stages.3.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Channel major FP32 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.3/stages.3.0/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.3/stages.3.0/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 589824},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x8",
+  "TacticValue": "0xcd6c525a3239bae9",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.3/stages.3.0/convs/convs.1/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl24_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,256,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,256,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0xfe591b2b22aa09c4e5b620199d05ff53",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.3/stages.3.0/convs/convs.1/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.4/stages.4.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.4/stages.4.0/convs/convs.0/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.4/stages.4.0/convs/convs.0/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 1179648},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x8_alignc4",
+  "TacticValue": "0xbf7080aca6804022",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.4/stages.4.0/convs/convs.0/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl27_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[encoder.stages.4.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_31.../encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0xabb45ee3069d13a978b779979020c55f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.4/stages.4.0/convs/convs.0/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.4.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_31.../encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[encoder.stages.4.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_31.../encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 2359296},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x8",
+  "TacticValue": "0xcd6c525a3239bae9",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.4/stages.4.0/convs/convs.1/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl30_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0xabb45ee3069d13a978b779979020c55f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.4/stages.4.0/convs/convs.1/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 2359296},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x8_t1r3s3_alignc4",
+  "TacticValue": "0x2bf0858f240ff918",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl33_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0x77f886d2bc9b171859b9bbf05a9ddcb3",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 2359296},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x8_t1r3s3_alignc4",
+  "TacticValue": "0x2bf0858f240ff918",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl36_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0x77f886d2bc9b171859b9bbf05a9ddcb3",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 2359296},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize64x128x32_stage5_warpsize2x2x1_g1_tensor16x8x8",
+  "TacticValue": "0x65f71607d20d5438",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/conv/Conv]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to {ForeignNode[encoder.stages.6.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_47.../encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[encoder.stages.6.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_47.../encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl40_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[encoder.stages.6.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_47.../encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[encoder.stages.6.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_47.../encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0xbdfd2a26b6428126d8995d5ab765946c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.6.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_47.../encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[encoder.stages.6.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_47.../encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 2359296},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x8_t1r3s3_alignc4",
+  "TacticValue": "0x0184e974dcc2b593",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.6/stages.6.0/convs/convs.1/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl43_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[encoder.stages.6.0.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_51.../encoder/stages.6/stages.6.0/convs/convs.1/all_modules/nonlin/LeakyRelu]}",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0xbdfd2a26b6428126d8995d5ab765946c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /encoder/stages.6/stages.6.0/convs/convs.1/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /encoder/stages.6/stages.6.0/convs/convs.1/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.6.0.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_51.../encoder/stages.6/stages.6.0/convs/convs.1/all_modules/nonlin/LeakyRelu]}",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[encoder.stages.6.0.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_51.../encoder/stages.6/stages.6.0/convs/convs.1/all_modules/nonlin/LeakyRelu]}",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/decoder/transpconvs.0/ConvTranspose",
+  "LayerType": "CaskDeconvolutionV2",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [2,2],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 1048576},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_deconv_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize64x128x32_stage5_warpsize2x2x1_g1_tensor16x8x8_strided",
+  "TacticValue": "0xa261f3129a32c982",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/transpconvs.0/ConvTranspose]"
+},{
+  "Name": "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "CONCAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/Concat]"
+},{
+  "Name": "/decoder/stages.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/Concat_output_0",
+    "Location": "Device",
+    "Dimensions": [1,1024,10,10],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 4718592},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x8_t1r3s3_alignc4",
+  "TacticValue": "0x2bf0858f240ff918",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.0/convs/convs.0/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl48_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/decoder/stages.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0x77f886d2bc9b171859b9bbf05a9ddcb3",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.0/convs/convs.0/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /decoder/stages.0/convs/convs.0/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.0/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/decoder/stages.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.0/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 2359296},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x8_t1r3s3_alignc4",
+  "TacticValue": "0x2bf0858f240ff918",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.0/convs/convs.1/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl51_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/decoder/stages.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0x77f886d2bc9b171859b9bbf05a9ddcb3",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.0/convs/convs.1/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /decoder/stages.0/convs/convs.1/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /decoder/transpconvs.1/ConvTranspose",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/transpconvs.1/ConvTranspose",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/decoder/transpconvs.1/ConvTranspose",
+  "LayerType": "CaskDeconvolutionV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/transpconvs.1/ConvTranspose",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_1_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [2,2],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 1048576},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_deconv_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided",
+  "TacticValue": "0xa17395d1f0a7b52b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/transpconvs.1/ConvTranspose]"
+},{
+  "Name": "/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_1_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "CONCAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/Concat_1]"
+},{
+  "Name": "/decoder/stages.1/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/Concat_1_output_0",
+    "Location": "Device",
+    "Dimensions": [1,1024,20,20],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.1/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 4718592},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x8_t1r3s3",
+  "TacticValue": "0x2f3dd4e092216107",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.1/convs/convs.0/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl56_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/decoder/stages.1/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[decoder.stages.1.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_63.../decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0xabb45ee3069d13a978b779979020c55f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.1/convs/convs.0/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.1.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_63.../decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[decoder.stages.1.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_63.../decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/decoder/stages.1/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.1/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 2359296},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x8",
+  "TacticValue": "0xcd6c525a3239bae9",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.1/convs/convs.1/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl59_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,512,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/decoder/stages.1/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[decoder.stages.1.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_67.../decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu]}",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0xabb45ee3069d13a978b779979020c55f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.1/convs/convs.1/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.1.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_67.../decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu]}",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[decoder.stages.1.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_67.../decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu]}",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/decoder/transpconvs.2/ConvTranspose",
+  "LayerType": "CaskDeconvolutionV2",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [2,2],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 524288},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_deconv_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x8_strided",
+  "TacticValue": "0xf6f4a3d8ec94d0f1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/transpconvs.2/ConvTranspose]"
+},{
+  "Name": "/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "CONCAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/Concat_2]"
+},{
+  "Name": "/decoder/stages.2/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,40,40],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.2/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 1179648},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x8_t1r3s3",
+  "TacticValue": "0x6f57319253e043c7",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.2/convs/convs.0/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl64_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,256,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,256,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/decoder/stages.2/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[decoder.stages.2.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_71.../decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0xfe591b2b22aa09c4e5b620199d05ff53",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.2/convs/convs.0/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.2.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_71.../decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[decoder.stages.2.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_71.../decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Channel major FP32 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.2/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Channel major FP32 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.2/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/decoder/stages.2/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.2/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.2/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 589824},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x8",
+  "TacticValue": "0xcd6c525a3239bae9",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.2/convs/convs.1/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl68_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,256,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,256,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/decoder/stages.2/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[decoder.stages.2.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_75.../decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu]}",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0xfe591b2b22aa09c4e5b620199d05ff53",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.2/convs/convs.1/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.2.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_75.../decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu]}",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[decoder.stages.2.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_75.../decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu]}",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Channel major FP32 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /decoder/transpconvs.3/ConvTranspose",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Channel major FP32 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/transpconvs.3/ConvTranspose",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/decoder/transpconvs.3/ConvTranspose",
+  "LayerType": "CaskDeconvolutionV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/transpconvs.3/ConvTranspose",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_3_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [2,2],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 131072},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_deconv_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided",
+  "TacticValue": "0xa17395d1f0a7b52b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/transpconvs.3/ConvTranspose]"
+},{
+  "Name": "/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_3_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "CONCAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/Concat_3]"
+},{
+  "Name": "/decoder/stages.3/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/Concat_3_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,80,80],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.3/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 294912},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x8_t1r3s3_alignc4",
+  "TacticValue": "0xc50ec1760635de6f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.3/convs/convs.0/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl74_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,128,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,128,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/decoder/stages.3/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[decoder.stages.3.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_79.../decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0x3e5b9f8313a42cac2d50df6dd205e21e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.3/convs/convs.0/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.3.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_79.../decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[decoder.stages.3.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_79.../decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/decoder/stages.3/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.3/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 147456},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x8_t1r3s3",
+  "TacticValue": "0xd7390b594d1ce947",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.3/convs/convs.1/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl77_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,128,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,128,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/decoder/stages.3/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[decoder.stages.3.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_83.../decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu]}",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0x3e5b9f8313a42cac2d50df6dd205e21e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.3/convs/convs.1/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.3.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_83.../decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu]}",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[decoder.stages.3.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_83.../decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu]}",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/decoder/transpconvs.4/ConvTranspose",
+  "LayerType": "CaskDeconvolutionV2",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_4_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [2,2],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 32768},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_deconv_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x2x1_g1_tensor16x8x8_strided",
+  "TacticValue": "0xf32895c9f4659506",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/transpconvs.4/ConvTranspose]"
+},{
+  "Name": "/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_4_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "CONCAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/Concat_4]"
+},{
+  "Name": "/decoder/stages.4/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/Concat_4_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,160,160],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.4/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 73728},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize256x64x32_stage3_warpsize4x2x1_g1_tensor16x8x8",
+  "TacticValue": "0x009385d9017d87ea",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.4/convs/convs.0/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl82_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/decoder/stages.4/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.4/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0xb0b8e4a52c1eeec67bdfdd1eb2d57a85",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.4/convs/convs.0/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /decoder/stages.4/convs/convs.0/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.4/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.4/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.4/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/decoder/stages.4/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.4/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.4/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 36864},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize256x64x32_stage3_warpsize4x2x1_g1_tensor16x8x8_t1r3s3_alignc4",
+  "TacticValue": "0xe827e2035205730f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.4/convs/convs.1/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl85_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "/decoder/stages.4/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.4/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_0xb0b8e4a52c1eeec67bdfdd1eb2d57a85",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.4/convs/convs.1/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /decoder/stages.4/convs/convs.1/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /decoder/transpconvs.5/ConvTranspose",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.4/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/transpconvs.5/ConvTranspose",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/decoder/transpconvs.5/ConvTranspose",
+  "LayerType": "CaskDeconvolutionV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/transpconvs.5/ConvTranspose",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_5_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [2,2],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 32,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 8192},
+  "Bias": {"Type": "Float", "Count": 32},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_deconv_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x2x1_g1_tensor16x8x8_strided",
+  "TacticValue": "0xf32895c9f4659506",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/transpconvs.5/ConvTranspose]"
+},{
+  "Name": "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_5_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "CONCAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/Concat_5]"
+},{
+  "Name": "/decoder/stages.5/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/Concat_5_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,320,320],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.5/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 32,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 18432},
+  "Bias": {"Type": "Float", "Count": 32},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize256x64x32_stage3_warpsize4x2x1_g1_tensor16x8x8",
+  "TacticValue": "0x009385d9017d87ea",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.5/convs/convs.0/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_Mov_myl90_0",
+  "LayerType": "kgen",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_2",
+    "Dimensions": [32],
+    "Format/Datatype": "Int32"
+  }],
+  "TacticName": "__myl_Mov_0xd240238e520981c5808f4b74e15ca0dd",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.5/convs/convs.0/all_modules/norm/InstanceNormalization]"
+},{
+  "Name": "__myl_Mov_myl90_1",
+  "LayerType": "kgen",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_3",
+    "Dimensions": [32],
+    "Format/Datatype": "Int32"
+  }],
+  "TacticName": "__myl_Mov_0xd240238e520981c5808f4b74e15ca0dd",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.5/convs/convs.0/all_modules/norm/InstanceNormalization]"
+},{
+  "Name": "__myl_CasSubMulAddSqrDivMulAddCasMulMaxMeaMea_myl90_2",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,32,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,32,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_3",
+    "Dimensions": [32],
+    "Format/Datatype": "Int32"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_2",
+    "Dimensions": [32],
+    "Format/Datatype": "Int32"
+  },
+  {
+    "Name": "/decoder/stages.5/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[decoder.stages.5.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_95.../decoder/stages.5/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye159",
+    "Dimensions": [512,2],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye169",
+    "Dimensions": [512,2],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasSubMulAddSqrDivMulAddCasMulMaxMeaMea_0x1c300b668630ae62bc62106c02531622",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.5/convs/convs.0/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /decoder/stages.5/convs/convs.0/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.5.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_95.../decoder/stages.5/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to {ForeignNode[decoder.stages.5.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_95.../decoder/stages.5/convs/convs.0/all_modules/nonlin/LeakyRelu]}",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.5/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Channel major FP32 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.5/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.5/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Channel major FP32 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.5/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/decoder/stages.5/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.5/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.5/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 32,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 9216},
+  "Bias": {"Type": "Float", "Count": 32},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize256x64x32_stage3_warpsize4x2x1_g1_tensor16x8x8",
+  "TacticValue": "0x009385d9017d87ea",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.5/convs/convs.1/all_modules/conv/Conv]"
+},{
+  "Name": "__myl_Mov_myl94_0",
+  "LayerType": "kgen",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_2",
+    "Dimensions": [32],
+    "Format/Datatype": "Int32"
+  }],
+  "TacticName": "__myl_Mov_0xd240238e520981c5808f4b74e15ca0dd",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.5/convs/convs.1/all_modules/norm/InstanceNormalization]"
+},{
+  "Name": "__myl_Mov_myl94_1",
+  "LayerType": "kgen",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_3",
+    "Dimensions": [32],
+    "Format/Datatype": "Int32"
+  }],
+  "TacticName": "__myl_Mov_0xd240238e520981c5808f4b74e15ca0dd",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.5/convs/convs.1/all_modules/norm/InstanceNormalization]"
+},{
+  "Name": "__myl_CasSubMulAddSqrDivMulAddCasMulMaxMeaMea_myl94_2",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye149_dconst",
+    "Dimensions": [1,32,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye144_dconst",
+    "Dimensions": [1,32,1,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_3",
+    "Dimensions": [32],
+    "Format/Datatype": "Int32"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_2",
+    "Dimensions": [32],
+    "Format/Datatype": "Int32"
+  },
+  {
+    "Name": "/decoder/stages.5/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.5/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye159",
+    "Dimensions": [512,2],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye169",
+    "Dimensions": [512,2],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CasSubMulAddSqrDivMulAddCasMulMaxMeaMea_0x1c300b668630ae62bc62106c02531622",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/stages.5/convs/convs.1/all_modules/norm/InstanceNormalization]\u001f[ONNX Layer: /decoder/stages.5/convs/convs.1/all_modules/nonlin/LeakyRelu]"
+},{
+  "Name": "/decoder/seg_layers.5/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.5/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "output",
+    "Location": "Device",
+    "Dimensions": [1,4,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 4,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 128},
+  "Bias": {"Type": "Float", "Count": 4},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nchwkrsc_nchw_tilesize128x32x16_stage2_warpsize2x2x1_g1_tensor16x8x8_simple_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0xb2c8ebee321e63d6",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /decoder/seg_layers.5/Conv]"
+}],
+"Bindings": ["input"
+,"output"
+]}

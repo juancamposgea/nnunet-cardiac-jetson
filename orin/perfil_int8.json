@@ -1,0 +1,112 @@
+[
+  { "count" : 347 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.0/stages.0.0/convs/convs.0/all_modules/conv/Conv", "timeMs" : 7.34301, "averageMs" : 0.0211614, "medianMs" : 0.02064, "percentage" : 0.199869 }
+, { "name" : "/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/conv/Conv", "timeMs" : 86.613, "averageMs" : 0.249605, "medianMs" : 0.249472, "percentage" : 2.35752 }
+, { "name" : "__myl_Mov_myl2_0", "timeMs" : 2.06355, "averageMs" : 0.00594684, "medianMs" : 0.005888, "percentage" : 0.0561678 }
+, { "name" : "__myl_Mov_myl2_1", "timeMs" : 1.84074, "averageMs" : 0.00530471, "medianMs" : 0.005248, "percentage" : 0.050103 }
+, { "name" : "__myl_CasSubMulAddSqrDivMulAddCasMulMaxMeaMea_myl2_2", "timeMs" : 156.128, "averageMs" : 0.449937, "medianMs" : 0.449504, "percentage" : 4.24965 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.0.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor.../encoder/stages.0/stages.0.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}", "timeMs" : 73.5468, "averageMs" : 0.211951, "medianMs" : 0.211904, "percentage" : 2.00187 }
+, { "name" : "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/conv/Conv", "timeMs" : 127.758, "averageMs" : 0.368179, "medianMs" : 0.36784, "percentage" : 3.47744 }
+, { "name" : "__myl_Mov_myl5_0", "timeMs" : 2.00422, "averageMs" : 0.00577586, "medianMs" : 0.005792, "percentage" : 0.054553 }
+, { "name" : "__myl_Mov_myl5_1", "timeMs" : 1.82486, "averageMs" : 0.00525898, "medianMs" : 0.005248, "percentage" : 0.049671 }
+, { "name" : "__myl_CasSubMulAddSqrDivMulAddCasMulMaxMeaMea_myl5_2", "timeMs" : 155.763, "averageMs" : 0.448884, "medianMs" : 0.448384, "percentage" : 4.23971 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.0.0.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_3.../encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu]}", "timeMs" : 73.4531, "averageMs" : 0.21168, "medianMs" : 0.211744, "percentage" : 1.99932 }
+, { "name" : "/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv", "timeMs" : 35.8593, "averageMs" : 0.103341, "medianMs" : 0.103392, "percentage" : 0.976055 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to {ForeignNode[encoder.stages.1.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_7.../encoder/stages.1/stages.1.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}", "timeMs" : 37.4893, "averageMs" : 0.108038, "medianMs" : 0.107968, "percentage" : 1.02042 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl9_0", "timeMs" : 60.9042, "averageMs" : 0.175516, "medianMs" : 0.175424, "percentage" : 1.65775 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.1.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_7.../encoder/stages.1/stages.1.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}", "timeMs" : 39.9243, "averageMs" : 0.115056, "medianMs" : 0.115008, "percentage" : 1.0867 }
+, { "name" : "/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/conv/Conv", "timeMs" : 84.3979, "averageMs" : 0.243222, "medianMs" : 0.243136, "percentage" : 2.29723 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl12_0", "timeMs" : 59.9828, "averageMs" : 0.172861, "medianMs" : 0.1728, "percentage" : 1.63267 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.1.0.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_11.../encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu]}", "timeMs" : 40.0478, "averageMs" : 0.115412, "medianMs" : 0.115424, "percentage" : 1.09006 }
+, { "name" : "/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/conv/Conv", "timeMs" : 25.5676, "averageMs" : 0.0736819, "medianMs" : 0.073664, "percentage" : 0.695925 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to {ForeignNode[encoder.stages.2.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_15.../encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}", "timeMs" : 19.7678, "averageMs" : 0.0569678, "medianMs" : 0.05696, "percentage" : 0.538061 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl16_0", "timeMs" : 28.0395, "averageMs" : 0.0808054, "medianMs" : 0.080736, "percentage" : 0.763206 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.2.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_15.../encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}", "timeMs" : 19.9292, "averageMs" : 0.0574328, "medianMs" : 0.057376, "percentage" : 0.542453 }
+, { "name" : "/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/conv/Conv", "timeMs" : 36.557, "averageMs" : 0.105351, "medianMs" : 0.105312, "percentage" : 0.995044 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to {ForeignNode[encoder.stages.2.0.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_19.../encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu]}", "timeMs" : 18.62, "averageMs" : 0.0536598, "medianMs" : 0.053632, "percentage" : 0.506817 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl20_0", "timeMs" : 27.9348, "averageMs" : 0.0805037, "medianMs" : 0.080416, "percentage" : 0.760357 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.2.0.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_19.../encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu]}", "timeMs" : 20.7841, "averageMs" : 0.0598967, "medianMs" : 0.059872, "percentage" : 0.565723 }
+, { "name" : "/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/conv/Conv", "timeMs" : 41.094, "averageMs" : 0.118427, "medianMs" : 0.118496, "percentage" : 1.11854 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl23_0", "timeMs" : 14.1119, "averageMs" : 0.0406682, "medianMs" : 0.040736, "percentage" : 0.384111 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.3.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_23.../encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}", "timeMs" : 10.9448, "averageMs" : 0.0315412, "medianMs" : 0.03152, "percentage" : 0.297906 }
+, { "name" : "/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/conv/Conv", "timeMs" : 36.3758, "averageMs" : 0.104829, "medianMs" : 0.104768, "percentage" : 0.990112 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to {ForeignNode[encoder.stages.3.0.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_27.../encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu]}", "timeMs" : 10.5024, "averageMs" : 0.0302662, "medianMs" : 0.030272, "percentage" : 0.285864 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl27_0", "timeMs" : 13.9327, "averageMs" : 0.0401518, "medianMs" : 0.040064, "percentage" : 0.379233 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.3.0.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_27.../encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu]}", "timeMs" : 11.1809, "averageMs" : 0.0322217, "medianMs" : 0.032192, "percentage" : 0.304334 }
+, { "name" : "/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/conv/Conv", "timeMs" : 32.7577, "averageMs" : 0.0944026, "medianMs" : 0.0944, "percentage" : 0.891632 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl30_0", "timeMs" : 6.75789, "averageMs" : 0.0194752, "medianMs" : 0.019488, "percentage" : 0.183943 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.4.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_31.../encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}", "timeMs" : 7.61642, "averageMs" : 0.0219493, "medianMs" : 0.021888, "percentage" : 0.207311 }
+, { "name" : "/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/conv/Conv", "timeMs" : 37.5616, "averageMs" : 0.108247, "medianMs" : 0.108256, "percentage" : 1.02239 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl33_0", "timeMs" : 6.64212, "averageMs" : 0.0191415, "medianMs" : 0.019104, "percentage" : 0.180792 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.4.0.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_35.../encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu]}", "timeMs" : 7.60304, "averageMs" : 0.0219108, "medianMs" : 0.021824, "percentage" : 0.206947 }
+, { "name" : "/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/conv/Conv", "timeMs" : 24.4447, "averageMs" : 0.0704459, "medianMs" : 0.070432, "percentage" : 0.665361 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl36_0", "timeMs" : 4.79401, "averageMs" : 0.0138156, "medianMs" : 0.013888, "percentage" : 0.130488 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/conv/Conv", "timeMs" : 4.52729, "averageMs" : 0.013047, "medianMs" : 0.012992, "percentage" : 0.123228 }
+, { "name" : "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/conv/Conv", "timeMs" : 19.5816, "averageMs" : 0.0564311, "medianMs" : 0.056416, "percentage" : 0.532991 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to {ForeignNode[encoder.stages.5.0.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_43.../encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu]}", "timeMs" : 4.68899, "averageMs" : 0.0135129, "medianMs" : 0.0136, "percentage" : 0.12763 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl40_0", "timeMs" : 4.64912, "averageMs" : 0.013398, "medianMs" : 0.013408, "percentage" : 0.126544 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.5.0.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_43.../encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu]}", "timeMs" : 4.3818, "averageMs" : 0.0126277, "medianMs" : 0.012576, "percentage" : 0.119268 }
+, { "name" : "/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/conv/Conv", "timeMs" : 13.7727, "averageMs" : 0.0396908, "medianMs" : 0.039648, "percentage" : 0.374879 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to {ForeignNode[encoder.stages.6.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_47.../encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}", "timeMs" : 3.27962, "averageMs" : 0.00945134, "medianMs" : 0.009504, "percentage" : 0.0892679 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl44_0", "timeMs" : 2.93245, "averageMs" : 0.00845086, "medianMs" : 0.008384, "percentage" : 0.0798183 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.6.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_47.../encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}", "timeMs" : 3.34039, "averageMs" : 0.00962648, "medianMs" : 0.009632, "percentage" : 0.090922 }
+, { "name" : "/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/conv/Conv", "timeMs" : 12.4548, "averageMs" : 0.0358927, "medianMs" : 0.035904, "percentage" : 0.339007 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to {ForeignNode[encoder.stages.6.0.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_51.../encoder/stages.6/stages.6.0/convs/convs.1/all_modules/nonlin/LeakyRelu]}", "timeMs" : 3.08451, "averageMs" : 0.00888908, "medianMs" : 0.008928, "percentage" : 0.0839573 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl48_0", "timeMs" : 3.10573, "averageMs" : 0.00895022, "medianMs" : 0.00896, "percentage" : 0.0845348 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.6.0.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_51.../encoder/stages.6/stages.6.0/convs/convs.1/all_modules/nonlin/LeakyRelu]}", "timeMs" : 3.14425, "averageMs" : 0.00906125, "medianMs" : 0.009024, "percentage" : 0.0855835 }
+, { "name" : "/decoder/transpconvs.0/ConvTranspose", "timeMs" : 9.0402, "averageMs" : 0.0260524, "medianMs" : 0.026016, "percentage" : 0.246065 }
+, { "name" : "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy", "timeMs" : 2.99242, "averageMs" : 0.00862368, "medianMs" : 0.008608, "percentage" : 0.0814506 }
+, { "name" : "/decoder/stages.0/convs/convs.0/all_modules/conv/Conv", "timeMs" : 33.769, "averageMs" : 0.097317, "medianMs" : 0.097312, "percentage" : 0.919159 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl53_0", "timeMs" : 4.79372, "averageMs" : 0.0138148, "medianMs" : 0.013856, "percentage" : 0.13048 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.0/convs/convs.1/all_modules/conv/Conv", "timeMs" : 4.80323, "averageMs" : 0.0138422, "medianMs" : 0.01376, "percentage" : 0.130739 }
+, { "name" : "/decoder/stages.0/convs/convs.1/all_modules/conv/Conv", "timeMs" : 19.6222, "averageMs" : 0.0565481, "medianMs" : 0.056512, "percentage" : 0.534096 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to {ForeignNode[decoder.stages.0.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_59.../decoder/stages.0/convs/convs.1/all_modules/nonlin/LeakyRelu]}", "timeMs" : 4.68656, "averageMs" : 0.0135059, "medianMs" : 0.013504, "percentage" : 0.127563 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl57_0", "timeMs" : 4.75385, "averageMs" : 0.0136999, "medianMs" : 0.013824, "percentage" : 0.129395 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.0.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_59.../decoder/stages.0/convs/convs.1/all_modules/nonlin/LeakyRelu]}", "timeMs" : 4.38071, "averageMs" : 0.0126245, "medianMs" : 0.012608, "percentage" : 0.119238 }
+, { "name" : "/decoder/transpconvs.1/ConvTranspose", "timeMs" : 10.436, "averageMs" : 0.0300749, "medianMs" : 0.030048, "percentage" : 0.284058 }
+, { "name" : "/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy", "timeMs" : 4.73226, "averageMs" : 0.0136376, "medianMs" : 0.0136, "percentage" : 0.128807 }
+, { "name" : "/decoder/stages.1/convs/convs.0/all_modules/conv/Conv", "timeMs" : 68.5759, "averageMs" : 0.197625, "medianMs" : 0.197632, "percentage" : 1.86657 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl62_0", "timeMs" : 6.68704, "averageMs" : 0.019271, "medianMs" : 0.0192, "percentage" : 0.182015 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.1.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_63.../decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu]}", "timeMs" : 7.7689, "averageMs" : 0.0223887, "medianMs" : 0.022304, "percentage" : 0.211462 }
+, { "name" : "/decoder/stages.1/convs/convs.1/all_modules/conv/Conv", "timeMs" : 37.6325, "averageMs" : 0.108451, "medianMs" : 0.108448, "percentage" : 1.02432 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl65_0", "timeMs" : 6.64803, "averageMs" : 0.0191586, "medianMs" : 0.019136, "percentage" : 0.180953 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.1.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_67.../decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu]}", "timeMs" : 7.65213, "averageMs" : 0.0220522, "medianMs" : 0.021984, "percentage" : 0.208283 }
+, { "name" : "/decoder/transpconvs.2/ConvTranspose", "timeMs" : 16.5956, "averageMs" : 0.0478258, "medianMs" : 0.047776, "percentage" : 0.451714 }
+, { "name" : "/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy", "timeMs" : 7.50858, "averageMs" : 0.0216385, "medianMs" : 0.021632, "percentage" : 0.204376 }
+, { "name" : "/decoder/stages.2/convs/convs.0/all_modules/conv/Conv", "timeMs" : 78.3361, "averageMs" : 0.225752, "medianMs" : 0.225696, "percentage" : 2.13223 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl70_0", "timeMs" : 14.9297, "averageMs" : 0.043025, "medianMs" : 0.04304, "percentage" : 0.40637 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.2.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_71.../decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu]}", "timeMs" : 11.1861, "averageMs" : 0.0322367, "medianMs" : 0.032224, "percentage" : 0.304476 }
+, { "name" : "/decoder/stages.2/convs/convs.1/all_modules/conv/Conv", "timeMs" : 36.5581, "averageMs" : 0.105355, "medianMs" : 0.105344, "percentage" : 0.995076 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to {ForeignNode[decoder.stages.2.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_75.../decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu]}", "timeMs" : 10.5196, "averageMs" : 0.0303159, "medianMs" : 0.030176, "percentage" : 0.286333 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl74_0", "timeMs" : 14.1309, "averageMs" : 0.040723, "medianMs" : 0.040608, "percentage" : 0.384628 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /decoder/transpconvs.3/ConvTranspose", "timeMs" : 11.1417, "averageMs" : 0.0321085, "medianMs" : 0.032096, "percentage" : 0.303265 }
+, { "name" : "/decoder/transpconvs.3/ConvTranspose", "timeMs" : 20.4355, "averageMs" : 0.0588921, "medianMs" : 0.058912, "percentage" : 0.556235 }
+, { "name" : "/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy", "timeMs" : 13.0395, "averageMs" : 0.0375779, "medianMs" : 0.037568, "percentage" : 0.354923 }
+, { "name" : "/decoder/stages.3/convs/convs.0/all_modules/conv/Conv", "timeMs" : 87.2609, "averageMs" : 0.251472, "medianMs" : 0.25152, "percentage" : 2.37515 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl79_0", "timeMs" : 27.1089, "averageMs" : 0.0781236, "medianMs" : 0.078144, "percentage" : 0.737877 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.3.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_79.../decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu]}", "timeMs" : 20.1105, "averageMs" : 0.0579554, "medianMs" : 0.057952, "percentage" : 0.547389 }
+, { "name" : "/decoder/stages.3/convs/convs.1/all_modules/conv/Conv", "timeMs" : 36.5471, "averageMs" : 0.105323, "medianMs" : 0.10528, "percentage" : 0.994775 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to {ForeignNode[decoder.stages.3.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_83.../decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu]}", "timeMs" : 18.8203, "averageMs" : 0.0542371, "medianMs" : 0.054176, "percentage" : 0.512269 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl83_0", "timeMs" : 27.9221, "averageMs" : 0.0804671, "medianMs" : 0.080448, "percentage" : 0.760011 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /decoder/transpconvs.4/ConvTranspose", "timeMs" : 20.7153, "averageMs" : 0.0596983, "medianMs" : 0.059744, "percentage" : 0.56385 }
+, { "name" : "/decoder/transpconvs.4/ConvTranspose", "timeMs" : 38.2952, "averageMs" : 0.110361, "medianMs" : 0.1104, "percentage" : 1.04236 }
+, { "name" : "/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy", "timeMs" : 21.661, "averageMs" : 0.0624236, "medianMs" : 0.0624, "percentage" : 0.58959 }
+, { "name" : "/decoder/stages.4/convs/convs.0/all_modules/conv/Conv", "timeMs" : 107.919, "averageMs" : 0.311005, "medianMs" : 0.310592, "percentage" : 2.93744 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl88_0", "timeMs" : 60.1641, "averageMs" : 0.173383, "medianMs" : 0.17328, "percentage" : 1.63761 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.4.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_87.../decoder/stages.4/convs/convs.0/all_modules/nonlin/LeakyRelu]}", "timeMs" : 40.0532, "averageMs" : 0.115427, "medianMs" : 0.115328, "percentage" : 1.09021 }
+, { "name" : "/decoder/stages.4/convs/convs.1/all_modules/conv/Conv", "timeMs" : 84.2973, "averageMs" : 0.242932, "medianMs" : 0.242848, "percentage" : 2.29449 }
+, { "name" : "__myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl91_0", "timeMs" : 59.9872, "averageMs" : 0.172874, "medianMs" : 0.172832, "percentage" : 1.63279 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.4.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_91.../decoder/stages.4/convs/convs.1/all_modules/nonlin/LeakyRelu]}", "timeMs" : 40.0999, "averageMs" : 0.115562, "medianMs" : 0.11552, "percentage" : 1.09148 }
+, { "name" : "/decoder/transpconvs.5/ConvTranspose", "timeMs" : 73.903, "averageMs" : 0.212977, "medianMs" : 0.212928, "percentage" : 2.01157 }
+, { "name" : "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy", "timeMs" : 40.5678, "averageMs" : 0.11691, "medianMs" : 0.116928, "percentage" : 1.10421 }
+, { "name" : "/decoder/stages.5/convs/convs.0/all_modules/conv/Conv", "timeMs" : 165.883, "averageMs" : 0.478048, "medianMs" : 0.47776, "percentage" : 4.51516 }
+, { "name" : "__myl_Mov_myl96_0", "timeMs" : 1.98106, "averageMs" : 0.0057091, "medianMs" : 0.005696, "percentage" : 0.0539224 }
+, { "name" : "__myl_Mov_myl96_1", "timeMs" : 1.76003, "averageMs" : 0.00507213, "medianMs" : 0.004992, "percentage" : 0.0479063 }
+, { "name" : "__myl_CasSubMulAddSqrDivMulAddCasMulMaxMeaMea_myl96_2", "timeMs" : 155.184, "averageMs" : 0.447217, "medianMs" : 0.446976, "percentage" : 4.22396 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.5.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_95.../decoder/stages.5/convs/convs.0/all_modules/nonlin/LeakyRelu]}", "timeMs" : 73.1099, "averageMs" : 0.210691, "medianMs" : 0.210592, "percentage" : 1.98998 }
+, { "name" : "/decoder/stages.5/convs/convs.1/all_modules/conv/Conv", "timeMs" : 127.72, "averageMs" : 0.368068, "medianMs" : 0.367808, "percentage" : 3.4764 }
+, { "name" : "__myl_Mov_myl99_0", "timeMs" : 1.91117, "averageMs" : 0.00550768, "medianMs" : 0.005504, "percentage" : 0.05202 }
+, { "name" : "__myl_Mov_myl99_1", "timeMs" : 1.73981, "averageMs" : 0.00501385, "medianMs" : 0.004992, "percentage" : 0.0473558 }
+, { "name" : "__myl_CasSubMulAddSqrDivMulAddCasMulMaxMeaMea_myl99_2", "timeMs" : 155.024, "averageMs" : 0.446756, "medianMs" : 0.446688, "percentage" : 4.21961 }
+, { "name" : "/decoder/seg_layers.5/Conv", "timeMs" : 117.396, "averageMs" : 0.338317, "medianMs" : 0.338304, "percentage" : 3.1954 }
+]
