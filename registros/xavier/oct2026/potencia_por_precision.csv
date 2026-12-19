@@ -1,0 +1,5 @@
+precision,n_muestras,pot_media_W,pot_max_W,pot_cpu_gpu_cv_W,pot_soc_W,gpu_media_pct,temp_media_C,duracion_s,pot_sobre_reposo_W
+reposo,39,5.24,5.89,0.76,1.43,0.0,44.5,,0.0
+fp32,306,11.22,18.6,5.12,2.1,39.6,47.3,157.56,5.98
+fp16,225,8.63,15.28,3.31,1.79,24.1,45.9,115.54,3.39
+int8,221,8.09,14.3,2.88,1.74,19.9,45.8,113.97,2.85

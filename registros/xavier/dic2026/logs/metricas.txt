@@ -1,0 +1,15 @@
+
+[int8_orig_minmax] 0 predicciones encontradas
+[int8_orig_minmax] No hay predicciones, se omite.
+
+[int8_orig_percentil] 848 predicciones encontradas
+[int8_orig_percentil] Dice medio -> VI: 0.8989, MYO: 0.8422, VD: 0.8722
+[int8_orig_percentil] MAE de Fraccion de Eyeccion: 4.55 puntos porcentuales (sobre 32 pacientes)
+
+[int8_v2_entropy] 848 predicciones encontradas
+[int8_v2_entropy] Dice medio -> VI: 0.8414, MYO: 0.7832, VD: 0.7525
+[int8_v2_entropy] MAE de Fraccion de Eyeccion: 7.27 puntos porcentuales (sobre 32 pacientes)
+
+[int8_v3_entropy] 848 predicciones encontradas
+[int8_v3_entropy] Dice medio -> VI: 0.8385, MYO: 0.7760, VD: 0.7236
+[int8_v3_entropy] MAE de Fraccion de Eyeccion: 7.37 puntos porcentuales (sobre 32 pacientes)

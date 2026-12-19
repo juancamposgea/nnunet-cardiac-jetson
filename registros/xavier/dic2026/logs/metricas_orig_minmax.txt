@@ -1,0 +1,4 @@
+
+[int8_orig_minmax] 848 predicciones encontradas
+[int8_orig_minmax] Dice medio -> VI: 0.8988, MYO: 0.8395, VD: 0.8772
+[int8_orig_minmax] MAE de Fraccion de Eyeccion: 4.21 puntos porcentuales (sobre 32 pacientes)

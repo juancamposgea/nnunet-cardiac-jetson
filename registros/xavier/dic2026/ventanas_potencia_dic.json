@@ -1,0 +1,35 @@
+[
+  {
+    "etiqueta": "reposo",
+    "inicio": "12-18-2026 15:52:32",
+    "fin": "12-18-2026 15:52:52"
+  },
+  {
+    "etiqueta": "fp16_articulo",
+    "inicio": "12-18-2026 15:54:12",
+    "fin": "12-18-2026 15:56:11",
+    "n_volumenes": 50,
+    "duracion_s": 118.39
+  },
+  {
+    "etiqueta": "int8_articulo",
+    "inicio": "12-18-2026 15:56:34",
+    "fin": "12-18-2026 15:58:25",
+    "n_volumenes": 50,
+    "duracion_s": 111.19
+  },
+  {
+    "etiqueta": "int8_minmax",
+    "inicio": "12-18-2026 15:58:50",
+    "fin": "12-18-2026 16:00:34",
+    "n_volumenes": 50,
+    "duracion_s": 104.6
+  },
+  {
+    "etiqueta": "int8_percentil",
+    "inicio": "12-18-2026 16:00:58",
+    "fin": "12-18-2026 16:02:50",
+    "n_volumenes": 50,
+    "duracion_s": 111.81
+  }
+]

@@ -1,0 +1,64 @@
+556 volumenes en /mnt/ssd/juan/datos/pacientes_timing_20; motores: {'fp16_articulo': '../model_fp16.engine', 'int8_articulo': '../model_int8.engine', 'int8_minmax': 'model_int8_orig_minmax.engine', 'int8_percentil': 'model_int8_orig_percentil.engine'}
+[12/18/2026-16:04:16] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+
+=== fp16_articulo (../model_fp16.engine) carga 12.343 s
+  [fp16_articulo] 50/556
+  [fp16_articulo] 100/556
+  [fp16_articulo] 150/556
+  [fp16_articulo] 200/556
+  [fp16_articulo] 250/556
+  [fp16_articulo] 300/556
+  [fp16_articulo] 350/556
+  [fp16_articulo] 400/556
+  [fp16_articulo] 450/556
+  [fp16_articulo] 500/556
+  [fp16_articulo] 550/556
+  [fp16_articulo] 556/556
+[12/18/2026-16:27:38] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+
+=== int8_articulo (../model_int8.engine) carga 0.18 s
+  [int8_articulo] 50/556
+  [int8_articulo] 100/556
+  [int8_articulo] 150/556
+  [int8_articulo] 200/556
+  [int8_articulo] 250/556
+  [int8_articulo] 300/556
+  [int8_articulo] 350/556
+  [int8_articulo] 400/556
+  [int8_articulo] 450/556
+  [int8_articulo] 500/556
+  [int8_articulo] 550/556
+  [int8_articulo] 556/556
+
+=== int8_minmax (model_int8_orig_minmax.engine) carga 0.35 s
+  [int8_minmax] 50/556
+  [int8_minmax] 100/556
+  [int8_minmax] 150/556
+  [int8_minmax] 200/556
+  [int8_minmax] 250/556
+  [int8_minmax] 300/556
+  [int8_minmax] 350/556
+  [int8_minmax] 400/556
+  [int8_minmax] 450/556
+  [int8_minmax] 500/556
+  [int8_minmax] 550/556
+  [int8_minmax] 556/556
+[12/18/2026-17:10:48] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+
+=== int8_percentil (model_int8_orig_percentil.engine) carga 0.21 s
+  [int8_percentil] 50/556
+  [int8_percentil] 100/556
+  [int8_percentil] 150/556
+  [int8_percentil] 200/556
+  [int8_percentil] 250/556
+  [int8_percentil] 300/556
+  [int8_percentil] 350/556
+  [int8_percentil] 400/556
+  [int8_percentil] 450/556
+  [int8_percentil] 500/556
+  [int8_percentil] 550/556
+  [int8_percentil] 556/556
+fp16_articulo: 556 volumenes, mediana 2.711 s/volumen, total 1353.4 s
+int8_articulo: 556 volumenes, mediana 2.538 s/volumen, total 1257.2 s
+int8_minmax: 556 volumenes, mediana 2.495 s/volumen, total 1256.7 s
+int8_percentil: 556 volumenes, mediana 2.603 s/volumen, total 1277.8 s

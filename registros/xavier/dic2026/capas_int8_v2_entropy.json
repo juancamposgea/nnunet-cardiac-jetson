@@ -1,0 +1,3458 @@
+{"Layers": [{
+  "Name": "/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "input",
+    "Location": "Device",
+    "Dimensions": [1,1,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 32,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 288},
+  "Bias": {"Type": "Float", "Count": 32},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "volta_scudnn_128x32_relu_small_nn_v1",
+  "TacticValue": "0xc939b7b0a4d5a05f"
+},{
+  "Name": "/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "PWN(/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x0000000000000002"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 32,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 9216},
+  "Bias": {"Type": "Float", "Count": 32},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "volta_fp32_icudnn_int8x4_128x32_relu_small_nn_v1",
+  "TacticValue": "0x170705f9b2fc8d53"
+},{
+  "Name": "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "PWN(/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x0000000000000002"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 18432},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "volta_fp32_icudnn_int8x4_128x64_relu_small_nn_v1",
+  "TacticValue": "0x8043a36cf1a04b28"
+},{
+  "Name": "/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "PWN(/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x000000000000000a"
+},{
+  "Name": "/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 36864},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "volta_int8_i8816cudnn_int8_256x64_ldg16_relu_singleBuffer_small_nt_v1",
+  "TacticValue": "0xe2d109eeee82572b"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "PWN(/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to PWN(/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x0000000000000005"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to PWN(/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to PWN(/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_4_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/Concat_4_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 73728},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3",
+  "TacticValue": "0xb0fb91837c1c9335"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.2/stages.2.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.2/stages.2.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.2/stages.2.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "PWN(/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x0000000000000015"
+},{
+  "Name": "/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 147456},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3",
+  "TacticValue": "0xb0fb91837c1c9335"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.2/stages.2.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.2/stages.2.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.2/stages.2.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "PWN(/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_3_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x000000000000000a"
+},{
+  "Name": "/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/Concat_3_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 294912},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3",
+  "TacticValue": "0xb0fb91837c1c9335"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.3/stages.3.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.3/stages.3.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.3/stages.3.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "PWN(/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x000000000000000b"
+},{
+  "Name": "/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 589824},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3",
+  "TacticValue": "0xb0fb91837c1c9335"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.3/stages.3.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.3/stages.3.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.3/stages.3.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "PWN(/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x000000000000000a"
+},{
+  "Name": "/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 1179648},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16",
+  "TacticValue": "0x83db2d84ddcf6f8a"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.4/stages.4.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.4/stages.4.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003e8"
+},{
+  "Name": "/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.4/stages.4.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "PWN(/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x000000000000000a"
+},{
+  "Name": "/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 2359296},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16",
+  "TacticValue": "0x83db2d84ddcf6f8a"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.4/stages.4.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.4/stages.4.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003e8"
+},{
+  "Name": "/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.4/stages.4.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "PWN(/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_1_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x000000000000000a"
+},{
+  "Name": "/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/Concat_1_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 2359296},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3",
+  "TacticValue": "0x1bd0f0758ec63797"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003e8"
+},{
+  "Name": "/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "PWN(/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x000000000000001a"
+},{
+  "Name": "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 2359296},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3",
+  "TacticValue": "0x1bd0f0758ec63797"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003e8"
+},{
+  "Name": "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "PWN(/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x000000000000001a"
+},{
+  "Name": "/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 2359296},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize32x32x64_stage1_warpsize2x1x1_g1_tensor8x8x16_t1r3s3",
+  "TacticValue": "0x344ce00b2d153626"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003e8"
+},{
+  "Name": "/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "PWN(/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x000000000000000b"
+},{
+  "Name": "/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 2359296},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize32x32x64_stage1_warpsize2x1x1_g1_tensor8x8x16",
+  "TacticValue": "0x551019d863857d01"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003e8"
+},{
+  "Name": "/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "PWN(/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x000000000000000b"
+},{
+  "Name": "/decoder/transpconvs.0/ConvTranspose",
+  "LayerType": "CaskDeconvolutionV2",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,5,5],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_deconv_implicit_gemm_interleaved_indexed_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_n_32_nchw_vect_c_32_tilesize32x32x64_stage1_warpsize2x1x1_g1_tensor8x8x16_strided",
+  "TacticValue": "0xd3cc8713d373da7a"
+},{
+  "Name": "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "CONCAT",
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "/decoder/stages.0/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/Concat_output_0",
+    "Location": "Device",
+    "Dimensions": [1,1024,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 4718592},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor8x8x16",
+  "TacticValue": "0x8c37460b1f7e32de"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.0/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003e8"
+},{
+  "Name": "/decoder/stages.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /decoder/stages.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to /decoder/stages.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /decoder/stages.0/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.0/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "PWN(/decoder/stages.0/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.0/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x000000000000001a"
+},{
+  "Name": "/decoder/stages.0/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 2359296},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3",
+  "TacticValue": "0x1bd0f0758ec63797"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.0/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003e8"
+},{
+  "Name": "/decoder/stages.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /decoder/stages.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to /decoder/stages.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /decoder/stages.0/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.0/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "PWN(/decoder/stages.0/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.0/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x000000000000001a"
+},{
+  "Name": "/decoder/transpconvs.1/ConvTranspose",
+  "LayerType": "CaskDeconvolutionV2",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,10,10],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_1_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_deconv_implicit_gemm_interleaved_indexed_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_n_32_nchw_vect_c_32_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_strided",
+  "TacticValue": "0x317c63e1a9c18b89"
+},{
+  "Name": "/decoder/stages.1/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/Concat_1_output_0",
+    "Location": "Device",
+    "Dimensions": [1,1024,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.1/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 4718592},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3",
+  "TacticValue": "0xb0fb91837c1c9335"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.1/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.1/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.1/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003e8"
+},{
+  "Name": "/decoder/stages.1/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.1/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.1/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.1/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "PWN(/decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x000000000000000a"
+},{
+  "Name": "/decoder/stages.1/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.1/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 2359296},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16",
+  "TacticValue": "0x83db2d84ddcf6f8a"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.1/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.1/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.1/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003e8"
+},{
+  "Name": "/decoder/stages.1/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.1/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.1/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.1/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "PWN(/decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x000000000000000a"
+},{
+  "Name": "/decoder/transpconvs.2/ConvTranspose",
+  "LayerType": "CaskDeconvolutionV2",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,20,20],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_deconv_implicit_gemm_interleaved_indexed_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_n_32_nchw_vect_c_32_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_strided",
+  "TacticValue": "0x317c63e1a9c18b89"
+},{
+  "Name": "/decoder/stages.2/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,512,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.2/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 1179648},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16",
+  "TacticValue": "0x83db2d84ddcf6f8a"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.2/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.2/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.2/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "/decoder/stages.2/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.2/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.2/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.2/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "PWN(/decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x000000000000000b"
+},{
+  "Name": "/decoder/stages.2/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.2/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 589824},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3",
+  "TacticValue": "0xb0fb91837c1c9335"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.2/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.2/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.2/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "/decoder/stages.2/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.2/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.2/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.2/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "PWN(/decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x000000000000000b"
+},{
+  "Name": "/decoder/transpconvs.3/ConvTranspose",
+  "LayerType": "CaskDeconvolutionV2",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,40,40],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_3_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_deconv_implicit_gemm_interleaved_indexed_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_n_32_nchw_vect_c_32_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_strided",
+  "TacticValue": "0x317c63e1a9c18b89"
+},{
+  "Name": "/decoder/stages.3/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/Concat_3_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.3/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 294912},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3",
+  "TacticValue": "0xb0fb91837c1c9335"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.3/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.3/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.3/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "/decoder/stages.3/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.3/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.3/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.3/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "PWN(/decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x0000000000000015"
+},{
+  "Name": "/decoder/stages.3/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.3/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 147456},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3",
+  "TacticValue": "0xb0fb91837c1c9335"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.3/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.3/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.3/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "/decoder/stages.3/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.3/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.3/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.3/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "PWN(/decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x0000000000000015"
+},{
+  "Name": "/decoder/transpconvs.4/ConvTranspose",
+  "LayerType": "CaskDeconvolutionV2",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,80,80],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_4_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_deconv_implicit_gemm_interleaved_indexed_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_n_32_nchw_vect_c_32_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor8x8x16_strided",
+  "TacticValue": "0x2f0de3608aa5f38d"
+},{
+  "Name": "/decoder/stages.4/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/Concat_4_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.4/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 73728},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "volta_int8_i8816cudnn_int8_256x64_ldg16_relu_singleBuffer_small_nt_v1",
+  "TacticValue": "0xe2d109eeee82572b"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.4/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.4/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.4/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "/decoder/stages.4/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.4/convs/convs.0/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.4/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.4/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.4/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/decoder/stages.4/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "PWN(/decoder/stages.4/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/decoder/stages.4/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.4/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x000000000000000a"
+},{
+  "Name": "/decoder/stages.4/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.4/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.4/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 36864},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "volta_int8_i8816cudnn_int8_256x64_ldg16_relu_singleBuffer_small_nt_v1",
+  "TacticValue": "0xe2d109eeee82572b"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.4/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.4/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.4/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "/decoder/stages.4/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.4/convs/convs.1/all_modules/norm/InstanceNormalization",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.4/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.4/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.4/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/decoder/stages.4/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea"
+},{
+  "Name": "PWN(/decoder/stages.4/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/decoder/stages.4/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.4/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x000000000000000a"
+},{
+  "Name": "/decoder/transpconvs.5/ConvTranspose",
+  "LayerType": "CaskDeconvolutionV2",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.4/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,160,160],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /decoder/transpconvs.5/ConvTranspose",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "sm72_xmma_deconv_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_n_32_nchw_vect_c_32_tilesize64x32x64_stage1_warpsize2x1x1_g1_tensor8x8x16",
+  "TacticValue": "0x0b5b1d2a7ccc4016"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to /decoder/transpconvs.5/ConvTranspose",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /decoder/transpconvs.5/ConvTranspose",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_5_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/Concat_5_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "CONCAT",
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "/decoder/stages.5/convs/convs.0/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/Concat_5_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,320,320],
+    "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.5/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 32,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 18432},
+  "Bias": {"Type": "Float", "Count": 32},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "volta_fp32_icudnn_int8x4_128x32_relu_small_nn_v1",
+  "TacticValue": "0x170705f9b2fc8d53"
+},{
+  "Name": "/decoder/stages.5/convs/convs.0/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.5/convs/convs.0/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.5/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "PWN(/decoder/stages.5/convs/convs.0/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.5/convs/convs.0/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.5/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x0000000000000002"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.5/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.5/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.5/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "/decoder/stages.5/convs/convs.1/all_modules/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /decoder/stages.5/convs/convs.1/all_modules/conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.5/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 32,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 9216},
+  "Bias": {"Type": "Float", "Count": 32},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "volta_fp32_icudnn_int8x4_128x32_relu_small_nn_v1",
+  "TacticValue": "0x170705f9b2fc8d53"
+},{
+  "Name": "/decoder/stages.5/convs/convs.1/all_modules/norm/InstanceNormalization",
+  "LayerType": "PluginV2",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.5/convs/convs.1/all_modules/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.5/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000"
+},{
+  "Name": "PWN(/decoder/stages.5/convs/convs.1/all_modules/nonlin/LeakyRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.5/convs/convs.1/all_modules/norm/InstanceNormalization_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/decoder/stages.5/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 1,
+  "InputArgs": ["arg0"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 4,
+  "Literals": ["0.000000e+00f", "1.000000e+00f", "1.000000e-02f", "0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iCmpLT(arg0, literal0);", "auto const var1 = pwgen::iMul(arg0, literal2);", "auto const var2 = pwgen::iSelect(var0, var1, arg0);"],
+  "TacticValue": "0x0000000000000002"
+},{
+  "Name": "/decoder/seg_layers.5/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/decoder/stages.5/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "output",
+    "Location": "Device",
+    "Dimensions": [1,4,320,320],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 4,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 128},
+  "Bias": {"Type": "Float", "Count": 4},
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "HasBias": 1,
+  "HasReLU": 0,
+  "TacticName": "volta_scudnn_128x32_relu_interior_nn_v1",
+  "TacticValue": "0x25eed4cfa195d49d"
+}],
+"Bindings": ["input"
+,"output"
+]}
