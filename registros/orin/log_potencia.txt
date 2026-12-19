@@ -1,0 +1,30 @@
+nohup: ignoring input
+[10/06/2026-21:40:18] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+[10/06/2026-21:43:20] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+[10/06/2026-21:45:56] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+556 volumenes en la carpeta -> se usan 100 (1 de cada 5) por precision
+
+Reposo de 20 s (no toques nada) ...
+
+=== fp32: model_fp32.engine ===
+  25/100
+  50/100
+  75/100
+  100/100
+  ventana 10-06-2026 21:40:25 -> 10-06-2026 21:43:05 (159.9 s, 1.599 s/volumen)
+
+=== fp16: model_fp16.engine ===
+  25/100
+  50/100
+  75/100
+  100/100
+  ventana 10-06-2026 21:43:25 -> 10-06-2026 21:45:41 (136.2 s, 1.362 s/volumen)
+
+=== int8: model_int8.engine ===
+  25/100
+  50/100
+  75/100
+  100/100
+  ventana 10-06-2026 21:46:02 -> 10-06-2026 21:48:17 (135.6 s, 1.356 s/volumen)
+
+Ventanas guardadas en ventanas_potencia.json. Ahora para tegrastats (Ctrl+C) y ejecuta el paso 4.

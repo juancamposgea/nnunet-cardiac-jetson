@@ -1,0 +1,162 @@
+nohup: ignoring input
+[09/15/2026-13:58:10] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+[09/15/2026-14:21:38] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+[09/15/2026-14:42:36] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+848 volumenes encontrados en imagesVal_3D
+
+============================================================
+=== Precision: fp32 (model_fp32.engine) ===
+============================================================
+Tiempo de carga del engine: 2.453s
+  [fp32] 20/848 completados (ultimo: A5C2D2_t19, 1.990s)
+  [fp32] 40/848 completados (ultimo: A9F3T5_t14, 1.419s)
+  [fp32] 60/848 completados (ultimo: B0H7V0_t09, 1.169s)
+  [fp32] 80/848 completados (ultimo: C4E9I1_t04, 1.099s)
+  [fp32] 100/848 completados (ultimo: C4E9I1_t24, 1.132s)
+  [fp32] 120/848 completados (ultimo: C5L0R0_t19, 2.098s)
+  [fp32] 140/848 completados (ultimo: C6E0F9_t09, 1.093s)
+  [fp32] 160/848 completados (ultimo: C8I7P7_t04, 1.298s)
+  [fp32] 180/848 completados (ultimo: C8I7P7_t24, 1.292s)
+  [fp32] 200/848 completados (ultimo: C8J7L5_t14, 1.173s)
+  [fp32] 220/848 completados (ultimo: D1H6U2_t09, 1.271s)
+  [fp32] 240/848 completados (ultimo: D1R0Y5_t04, 1.282s)
+  [fp32] 260/848 completados (ultimo: D1R0Y5_t24, 1.273s)
+  [fp32] 280/848 completados (ultimo: D1S5T8_t19, 1.867s)
+  [fp32] 300/848 completados (ultimo: D2U0V0_t11, 1.466s)
+  [fp32] 320/848 completados (ultimo: D5G3W8_t06, 1.461s)
+  [fp32] 340/848 completados (ultimo: D6N7Q8_t01, 1.545s)
+  [fp32] 360/848 completados (ultimo: D6N7Q8_t21, 1.563s)
+  [fp32] 380/848 completados (ultimo: D7M8P9_t16, 1.352s)
+  [fp32] 400/848 completados (ultimo: D7T3V8_t11, 1.404s)
+  [fp32] 420/848 completados (ultimo: D8O0W2_t06, 1.227s)
+  [fp32] 440/848 completados (ultimo: E1L8Y4_t01, 2.276s)
+  [fp32] 460/848 completados (ultimo: E1L8Y4_t21, 2.259s)
+  [fp32] 480/848 completados (ultimo: E3F2U7_t16, 1.364s)
+  [fp32] 500/848 completados (ultimo: E4O8P3_t11, 1.250s)
+  [fp32] 520/848 completados (ultimo: G7Q2W0_t01, 1.235s)
+  [fp32] 540/848 completados (ultimo: G7Q2W0_t21, 1.272s)
+  [fp32] 560/848 completados (ultimo: H3R6S9_t11, 1.376s)
+  [fp32] 580/848 completados (ultimo: H6P7T1_t06, 2.137s)
+  [fp32] 600/848 completados (ultimo: I4L4V7_t00, 1.700s)
+  [fp32] 620/848 completados (ultimo: I4L4V7_t20, 1.725s)
+  [fp32] 640/848 completados (ultimo: I7W4Y8_t16, 1.259s)
+  [fp32] 660/848 completados (ultimo: J6M5O2_t06, 1.997s)
+  [fp32] 680/848 completados (ultimo: J6M5O2_t26, 2.010s)
+  [fp32] 700/848 completados (ultimo: K3R0Y7_t12, 1.252s)
+  [fp32] 720/848 completados (ultimo: K5K6N1_t02, 2.148s)
+  [fp32] 740/848 completados (ultimo: K5K6N1_t22, 2.128s)
+  [fp32] 760/848 completados (ultimo: K5M7V5_t17, 2.349s)
+  [fp32] 780/848 completados (ultimo: K9N0W0_t11, 1.236s)
+  [fp32] 800/848 completados (ultimo: N2O7U5_t01, 3.398s)
+  [fp32] 820/848 completados (ultimo: O7Q7U3_t01, 2.091s)
+  [fp32] 840/848 completados (ultimo: O7Q7U3_t21, 2.143s)
+  [fp32] 848/848 completados (ultimo: O7Q7U3_t29, 2.098s)
+Precision fp32 completada. Segmentaciones en: segmentaciones_fp32/
+
+============================================================
+=== Precision: fp16 (model_fp16.engine) ===
+============================================================
+Tiempo de carga del engine: 0.909s
+  [fp16] 20/848 completados (ultimo: A5C2D2_t19, 1.697s)
+  [fp16] 40/848 completados (ultimo: A9F3T5_t14, 1.264s)
+  [fp16] 60/848 completados (ultimo: B0H7V0_t09, 1.048s)
+  [fp16] 80/848 completados (ultimo: C4E9I1_t04, 1.001s)
+  [fp16] 100/848 completados (ultimo: C4E9I1_t24, 1.017s)
+  [fp16] 120/848 completados (ultimo: C5L0R0_t19, 1.940s)
+  [fp16] 140/848 completados (ultimo: C6E0F9_t09, 1.010s)
+  [fp16] 160/848 completados (ultimo: C8I7P7_t04, 1.182s)
+  [fp16] 180/848 completados (ultimo: C8I7P7_t24, 1.144s)
+  [fp16] 200/848 completados (ultimo: C8J7L5_t14, 1.018s)
+  [fp16] 220/848 completados (ultimo: D1H6U2_t09, 1.144s)
+  [fp16] 240/848 completados (ultimo: D1R0Y5_t04, 1.143s)
+  [fp16] 260/848 completados (ultimo: D1R0Y5_t24, 1.086s)
+  [fp16] 280/848 completados (ultimo: D1S5T8_t19, 1.646s)
+  [fp16] 300/848 completados (ultimo: D2U0V0_t11, 1.254s)
+  [fp16] 320/848 completados (ultimo: D5G3W8_t06, 1.322s)
+  [fp16] 340/848 completados (ultimo: D6N7Q8_t01, 1.397s)
+  [fp16] 360/848 completados (ultimo: D6N7Q8_t21, 1.453s)
+  [fp16] 380/848 completados (ultimo: D7M8P9_t16, 1.229s)
+  [fp16] 400/848 completados (ultimo: D7T3V8_t11, 1.223s)
+  [fp16] 420/848 completados (ultimo: D8O0W2_t06, 1.160s)
+  [fp16] 440/848 completados (ultimo: E1L8Y4_t01, 1.996s)
+  [fp16] 460/848 completados (ultimo: E1L8Y4_t21, 1.915s)
+  [fp16] 480/848 completados (ultimo: E3F2U7_t16, 1.223s)
+  [fp16] 500/848 completados (ultimo: E4O8P3_t11, 1.167s)
+  [fp16] 520/848 completados (ultimo: G7Q2W0_t01, 1.128s)
+  [fp16] 540/848 completados (ultimo: G7Q2W0_t21, 1.132s)
+  [fp16] 560/848 completados (ultimo: H3R6S9_t11, 1.203s)
+  [fp16] 580/848 completados (ultimo: H6P7T1_t06, 1.942s)
+  [fp16] 600/848 completados (ultimo: I4L4V7_t00, 1.465s)
+  [fp16] 620/848 completados (ultimo: I4L4V7_t20, 1.453s)
+  [fp16] 640/848 completados (ultimo: I7W4Y8_t16, 1.130s)
+  [fp16] 660/848 completados (ultimo: J6M5O2_t06, 1.826s)
+  [fp16] 680/848 completados (ultimo: J6M5O2_t26, 1.819s)
+  [fp16] 700/848 completados (ultimo: K3R0Y7_t12, 1.148s)
+  [fp16] 720/848 completados (ultimo: K5K6N1_t02, 1.811s)
+  [fp16] 740/848 completados (ultimo: K5K6N1_t22, 1.798s)
+  [fp16] 760/848 completados (ultimo: K5M7V5_t17, 2.125s)
+  [fp16] 780/848 completados (ultimo: K9N0W0_t11, 1.142s)
+  [fp16] 800/848 completados (ultimo: N2O7U5_t01, 2.969s)
+  [fp16] 820/848 completados (ultimo: O7Q7U3_t01, 1.875s)
+  [fp16] 840/848 completados (ultimo: O7Q7U3_t21, 1.895s)
+  [fp16] 848/848 completados (ultimo: O7Q7U3_t29, 1.945s)
+Precision fp16 completada. Segmentaciones en: segmentaciones_fp16/
+
+============================================================
+=== Precision: int8 (model_int8.engine) ===
+============================================================
+Tiempo de carga del engine: 0.542s
+  [int8] 20/848 completados (ultimo: A5C2D2_t19, 1.681s)
+  [int8] 40/848 completados (ultimo: A9F3T5_t14, 1.290s)
+  [int8] 60/848 completados (ultimo: B0H7V0_t09, 1.089s)
+  [int8] 80/848 completados (ultimo: C4E9I1_t04, 1.058s)
+  [int8] 100/848 completados (ultimo: C4E9I1_t24, 0.959s)
+  [int8] 120/848 completados (ultimo: C5L0R0_t19, 1.850s)
+  [int8] 140/848 completados (ultimo: C6E0F9_t09, 0.980s)
+  [int8] 160/848 completados (ultimo: C8I7P7_t04, 1.155s)
+  [int8] 180/848 completados (ultimo: C8I7P7_t24, 1.218s)
+  [int8] 200/848 completados (ultimo: C8J7L5_t14, 1.060s)
+  [int8] 220/848 completados (ultimo: D1H6U2_t09, 1.133s)
+  [int8] 240/848 completados (ultimo: D1R0Y5_t04, 1.172s)
+  [int8] 260/848 completados (ultimo: D1R0Y5_t24, 1.176s)
+  [int8] 280/848 completados (ultimo: D1S5T8_t19, 1.618s)
+  [int8] 300/848 completados (ultimo: D2U0V0_t11, 1.267s)
+  [int8] 320/848 completados (ultimo: D5G3W8_t06, 1.293s)
+  [int8] 340/848 completados (ultimo: D6N7Q8_t01, 1.379s)
+  [int8] 360/848 completados (ultimo: D6N7Q8_t21, 1.444s)
+  [int8] 380/848 completados (ultimo: D7M8P9_t16, 1.258s)
+  [int8] 400/848 completados (ultimo: D7T3V8_t11, 1.217s)
+  [int8] 420/848 completados (ultimo: D8O0W2_t06, 1.170s)
+  [int8] 440/848 completados (ultimo: E1L8Y4_t01, 1.987s)
+  [int8] 460/848 completados (ultimo: E1L8Y4_t21, 1.963s)
+  [int8] 480/848 completados (ultimo: E3F2U7_t16, 1.215s)
+  [int8] 500/848 completados (ultimo: E4O8P3_t11, 1.085s)
+  [int8] 520/848 completados (ultimo: G7Q2W0_t01, 1.153s)
+  [int8] 540/848 completados (ultimo: G7Q2W0_t21, 1.109s)
+  [int8] 560/848 completados (ultimo: H3R6S9_t11, 1.161s)
+  [int8] 580/848 completados (ultimo: H6P7T1_t06, 1.898s)
+  [int8] 600/848 completados (ultimo: I4L4V7_t00, 1.491s)
+  [int8] 620/848 completados (ultimo: I4L4V7_t20, 1.498s)
+  [int8] 640/848 completados (ultimo: I7W4Y8_t16, 1.168s)
+  [int8] 660/848 completados (ultimo: J6M5O2_t06, 1.796s)
+  [int8] 680/848 completados (ultimo: J6M5O2_t26, 1.766s)
+  [int8] 700/848 completados (ultimo: K3R0Y7_t12, 1.163s)
+  [int8] 720/848 completados (ultimo: K5K6N1_t02, 1.856s)
+  [int8] 740/848 completados (ultimo: K5K6N1_t22, 1.881s)
+  [int8] 760/848 completados (ultimo: K5M7V5_t17, 2.106s)
+  [int8] 780/848 completados (ultimo: K9N0W0_t11, 1.161s)
+  [int8] 800/848 completados (ultimo: N2O7U5_t01, 2.937s)
+  [int8] 820/848 completados (ultimo: O7Q7U3_t01, 1.912s)
+  [int8] 840/848 completados (ultimo: O7Q7U3_t21, 1.913s)
+  [int8] 848/848 completados (ultimo: O7Q7U3_t29, 1.877s)
+Precision int8 completada. Segmentaciones en: segmentaciones_int8/
+
+============================================================
+RESUMEN FINAL
+============================================================
+fp32: 848 OK, 0 errores, tiempo medio = 1.600s/volumen
+fp16: 848 OK, 0 errores, tiempo medio = 1.424s/volumen
+int8: 848 OK, 0 errores, tiempo medio = 1.419s/volumen
+
+Resultados de tiempos guardados en: resultados_tiempos_test_completo.json
+Segmentaciones guardadas en: segmentaciones_fp32/, segmentaciones_fp16/, segmentaciones_int8/

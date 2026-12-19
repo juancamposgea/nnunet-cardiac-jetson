@@ -1,0 +1,10 @@
+engine,categoria,n_capas,ms_por_inferencia,pct_total
+perfil_fp32,Convoluciones,33,15.1498,71.3
+perfil_fp32,Normalizacion + activacion,34,3.164,14.9
+perfil_fp32,Reformateo y copias,37,2.9357,13.8
+perfil_fp16,Convoluciones,33,7.0148,64.5
+perfil_fp16,Normalizacion + activacion,74,3.3458,30.8
+perfil_fp16,Reformateo y copias,19,0.5122,4.7
+perfil_int8,Convoluciones,33,5.1441,48.6
+perfil_int8,Normalizacion + activacion,34,3.1647,29.9
+perfil_int8,Reformateo y copias,42,2.2788,21.5

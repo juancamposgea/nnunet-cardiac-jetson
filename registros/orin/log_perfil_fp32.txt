@@ -1,0 +1,227 @@
+&&&& RUNNING TensorRT.trtexec [TensorRT v100300] # /usr/src/tensorrt/bin/trtexec --loadEngine=model_fp32.engine --iterations=300 --warmUp=500 --dumpProfile --separateProfileRun --exportProfile=perfil_fp32.json
+[10/07/2026-19:24:03] [I] === Model Options ===
+[10/07/2026-19:24:03] [I] Format: *
+[10/07/2026-19:24:03] [I] Model: 
+[10/07/2026-19:24:03] [I] Output:
+[10/07/2026-19:24:03] [I] 
+[10/07/2026-19:24:03] [I] === System Options ===
+[10/07/2026-19:24:03] [I] Device: 0
+[10/07/2026-19:24:03] [I] DLACore: 
+[10/07/2026-19:24:03] [I] Plugins:
+[10/07/2026-19:24:03] [I] setPluginsToSerialize:
+[10/07/2026-19:24:03] [I] dynamicPlugins:
+[10/07/2026-19:24:03] [I] ignoreParsedPluginLibs: 0
+[10/07/2026-19:24:03] [I] 
+[10/07/2026-19:24:03] [I] === Inference Options ===
+[10/07/2026-19:24:03] [I] Batch: Explicit
+[10/07/2026-19:24:03] [I] Input inference shapes: model
+[10/07/2026-19:24:03] [I] Iterations: 300
+[10/07/2026-19:24:03] [I] Duration: 3s (+ 500ms warm up)
+[10/07/2026-19:24:03] [I] Sleep time: 0ms
+[10/07/2026-19:24:03] [I] Idle time: 0ms
+[10/07/2026-19:24:03] [I] Inference Streams: 1
+[10/07/2026-19:24:03] [I] ExposeDMA: Disabled
+[10/07/2026-19:24:03] [I] Data transfers: Enabled
+[10/07/2026-19:24:03] [I] Spin-wait: Disabled
+[10/07/2026-19:24:03] [I] Multithreading: Disabled
+[10/07/2026-19:24:03] [I] CUDA Graph: Disabled
+[10/07/2026-19:24:03] [I] Separate profiling: Enabled
+[10/07/2026-19:24:03] [I] Time Deserialize: Disabled
+[10/07/2026-19:24:03] [I] Time Refit: Disabled
+[10/07/2026-19:24:03] [I] NVTX verbosity: 0
+[10/07/2026-19:24:03] [I] Persistent Cache Ratio: 0
+[10/07/2026-19:24:03] [I] Optimization Profile Index: 0
+[10/07/2026-19:24:03] [I] Weight Streaming Budget: 100.000000%
+[10/07/2026-19:24:03] [I] Inputs:
+[10/07/2026-19:24:03] [I] Debug Tensor Save Destinations:
+[10/07/2026-19:24:03] [I] === Reporting Options ===
+[10/07/2026-19:24:03] [I] Verbose: Disabled
+[10/07/2026-19:24:03] [I] Averages: 10 inferences
+[10/07/2026-19:24:03] [I] Percentiles: 90,95,99
+[10/07/2026-19:24:03] [I] Dump refittable layers:Disabled
+[10/07/2026-19:24:03] [I] Dump output: Disabled
+[10/07/2026-19:24:03] [I] Profile: Enabled
+[10/07/2026-19:24:03] [I] Export timing to JSON file: 
+[10/07/2026-19:24:03] [I] Export output to JSON file: 
+[10/07/2026-19:24:03] [I] Export profile to JSON file: perfil_fp32.json
+[10/07/2026-19:24:03] [I] 
+[10/07/2026-19:24:03] [I] === Device Information ===
+[10/07/2026-19:24:03] [I] Available Devices: 
+[10/07/2026-19:24:03] [I]   Device 0: "Orin" UUID: GPU-c83d3d69-8ff1-591e-bf2e-ad3ecc1f846e
+[10/07/2026-19:24:03] [I] Selected Device: Orin
+[10/07/2026-19:24:03] [I] Selected Device ID: 0
+[10/07/2026-19:24:03] [I] Selected Device UUID: GPU-c83d3d69-8ff1-591e-bf2e-ad3ecc1f846e
+[10/07/2026-19:24:03] [I] Compute Capability: 8.7
+[10/07/2026-19:24:03] [I] SMs: 8
+[10/07/2026-19:24:03] [I] Device Global Memory: 7619 MiB
+[10/07/2026-19:24:03] [I] Shared Memory per SM: 164 KiB
+[10/07/2026-19:24:03] [I] Memory Bus Width: 128 bits (ECC disabled)
+[10/07/2026-19:24:03] [I] Application Compute Clock Rate: 1.02 GHz
+[10/07/2026-19:24:03] [I] Application Memory Clock Rate: 0.918 GHz
+[10/07/2026-19:24:03] [I] 
+[10/07/2026-19:24:03] [I] Note: The application clock rates do not reflect the actual clock rates that the GPU is currently running at.
+[10/07/2026-19:24:03] [I] 
+[10/07/2026-19:24:03] [I] TensorRT version: 10.3.0
+[10/07/2026-19:24:03] [I] Loading standard plugins
+[10/07/2026-19:24:07] [I] [TRT] Loaded engine size: 129 MiB
+[10/07/2026-19:24:07] [W] [TRT] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+[10/07/2026-19:24:07] [I] Engine deserialized in 1.91745 sec.
+[10/07/2026-19:24:07] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +57, now: CPU 0, GPU 185 (MiB)
+[10/07/2026-19:24:07] [I] Setting persistentCacheLimit to 0 bytes.
+[10/07/2026-19:24:07] [I] Created execution context with device memory size: 55.6641 MiB
+[10/07/2026-19:24:07] [I] Using random values for input input
+[10/07/2026-19:24:07] [I] Input binding for input with dimensions 1x1x320x320 is created.
+[10/07/2026-19:24:07] [I] Output binding for output with dimensions 1x4x320x320 is created.
+[10/07/2026-19:24:07] [I] Starting inference
+[10/07/2026-19:24:14] [I] Warmup completed 20 queries over 500 ms
+[10/07/2026-19:24:14] [I] Timing trace has 300 queries over 6.38283 s
+[10/07/2026-19:24:14] [I] 
+[10/07/2026-19:24:14] [I] === Trace details ===
+[10/07/2026-19:24:14] [I] Trace averages of 10 runs:
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.2186 ms - Host latency: 21.3489 ms (enqueue 0.994696 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.229 ms - Host latency: 21.3671 ms (enqueue 1.08858 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.2368 ms - Host latency: 21.3712 ms (enqueue 1.01295 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.1834 ms - Host latency: 21.3157 ms (enqueue 1.00823 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.202 ms - Host latency: 21.3391 ms (enqueue 1.02273 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.1923 ms - Host latency: 21.3245 ms (enqueue 1.02054 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.1835 ms - Host latency: 21.3171 ms (enqueue 1.04104 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.19 ms - Host latency: 21.3217 ms (enqueue 0.998364 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.1983 ms - Host latency: 21.3349 ms (enqueue 1.01975 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.2042 ms - Host latency: 21.3375 ms (enqueue 1.01389 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.2072 ms - Host latency: 21.3409 ms (enqueue 1.04951 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.2021 ms - Host latency: 21.3367 ms (enqueue 1.0269 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.2081 ms - Host latency: 21.3409 ms (enqueue 1.02124 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.1914 ms - Host latency: 21.3248 ms (enqueue 1.03101 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.2038 ms - Host latency: 21.3362 ms (enqueue 1.02249 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.1935 ms - Host latency: 21.3278 ms (enqueue 1.021 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.1958 ms - Host latency: 21.3275 ms (enqueue 1.03015 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.1924 ms - Host latency: 21.3249 ms (enqueue 1.02378 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.2033 ms - Host latency: 21.3374 ms (enqueue 1.01787 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.1972 ms - Host latency: 21.3305 ms (enqueue 1.02427 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.1892 ms - Host latency: 21.3214 ms (enqueue 1.02178 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.2021 ms - Host latency: 21.3351 ms (enqueue 1.02324 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.2055 ms - Host latency: 21.339 ms (enqueue 1.02275 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.2183 ms - Host latency: 21.3501 ms (enqueue 1.02002 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.2084 ms - Host latency: 21.3422 ms (enqueue 1.01567 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.2104 ms - Host latency: 21.3421 ms (enqueue 1.0147 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.1926 ms - Host latency: 21.325 ms (enqueue 1.02031 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.2086 ms - Host latency: 21.3409 ms (enqueue 1.00937 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.2161 ms - Host latency: 21.3499 ms (enqueue 1.02402 ms)
+[10/07/2026-19:24:14] [I] Average on 10 runs - GPU latency: 21.1961 ms - Host latency: 21.3251 ms (enqueue 1.02017 ms)
+[10/07/2026-19:24:14] [I] 
+[10/07/2026-19:24:14] [I] === Performance summary ===
+[10/07/2026-19:24:14] [I] Throughput: 47.0011 qps
+[10/07/2026-19:24:14] [I] Latency: min = 21.1903 ms, max = 21.4429 ms, mean = 21.3359 ms, median = 21.3389 ms, percentile(90%) = 21.3749 ms, percentile(95%) = 21.3899 ms, percentile(99%) = 21.4227 ms
+[10/07/2026-19:24:14] [I] Enqueue Time: min = 0.972717 ms, max = 1.42505 ms, mean = 1.0227 ms, median = 1.01123 ms, percentile(90%) = 1.06299 ms, percentile(95%) = 1.0752 ms, percentile(99%) = 1.23608 ms
+[10/07/2026-19:24:14] [I] H2D Latency: min = 0.0328369 ms, max = 0.0632324 ms, mean = 0.0412296 ms, median = 0.0412598 ms, percentile(90%) = 0.0444336 ms, percentile(95%) = 0.0454102 ms, percentile(99%) = 0.0571289 ms
+[10/07/2026-19:24:14] [I] GPU Compute Time: min = 21.0594 ms, max = 21.307 ms, mean = 21.2027 ms, median = 21.2034 ms, percentile(90%) = 21.2418 ms, percentile(95%) = 21.2554 ms, percentile(99%) = 21.2892 ms
+[10/07/2026-19:24:14] [I] D2H Latency: min = 0.0698242 ms, max = 0.0979004 ms, mean = 0.0919747 ms, median = 0.0922852 ms, percentile(90%) = 0.09375 ms, percentile(95%) = 0.0939941 ms, percentile(99%) = 0.0960693 ms
+[10/07/2026-19:24:14] [I] Total Host Walltime: 6.38283 s
+[10/07/2026-19:24:14] [I] Total GPU Compute Time: 6.3608 s
+[10/07/2026-19:24:14] [I] Explanations of the performance metrics are printed in the verbose logs.
+[10/07/2026-19:24:14] [I] 
+[10/07/2026-19:24:21] [I] 
+[10/07/2026-19:24:21] [I] === Profile (324 iterations ) ===
+[10/07/2026-19:24:21] [I]    Time(ms)     Avg.(ms)   Median(ms)   Time(%)   Layer
+[10/07/2026-19:24:21] [I]       81.55       0.2517       0.2516       1.2   /encoder/stages.0/stages.0.0/convs/convs.0/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]        1.94       0.0060       0.0060       0.0   __myl_Mov_myl1_0
+[10/07/2026-19:24:21] [I]        1.76       0.0054       0.0053       0.0   __myl_Mov_myl1_1
+[10/07/2026-19:24:21] [I]      146.06       0.4508       0.4508       2.1   __myl_CasSubMulAddSqrDivMulAddCasMulMaxMeaMea_myl1_2
+[10/07/2026-19:24:21] [I]      111.30       0.3435       0.3439       1.6   Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.0.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor.../encoder/stages.0/stages.0.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}
+[10/07/2026-19:24:21] [I]      369.85       1.1415       1.1417       5.4   /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]        1.85       0.0057       0.0057       0.0   __myl_Mov_myl5_0
+[10/07/2026-19:24:21] [I]        1.68       0.0052       0.0052       0.0   __myl_Mov_myl5_1
+[10/07/2026-19:24:21] [I]      144.16       0.4449       0.4447       2.1   __myl_CasSubMulAddSqrDivMulAddCasMulMaxMeaMea_myl5_2
+[10/07/2026-19:24:21] [I]      110.82       0.3420       0.3419       1.6   Reformatting CopyNode for Input Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]      127.74       0.3943       0.3939       1.9   /encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]       56.39       0.1741       0.1741       0.8   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl8_0
+[10/07/2026-19:24:21] [I]       51.15       0.1579       0.1583       0.7   Reformatting CopyNode for Input Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]      188.16       0.5807       0.5812       2.7   /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]       56.33       0.1739       0.1739       0.8   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl11_0
+[10/07/2026-19:24:21] [I]       51.73       0.1597       0.1599       0.8   Reformatting CopyNode for Input Tensor 0 to /encoder/stages.2/stages.2.0/convs/convs.0/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]       85.10       0.2627       0.2625       1.2   /encoder/stages.2/stages.2.0/convs/convs.0/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]       25.68       0.0793       0.0792       0.4   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl14_0
+[10/07/2026-19:24:21] [I]       25.67       0.0792       0.0792       0.4   Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.2.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_15.../encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}
+[10/07/2026-19:24:21] [I]      139.56       0.4307       0.4306       2.0   /encoder/stages.2/stages.2.0/convs/convs.1/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]       25.50       0.0787       0.0787       0.4   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl17_0
+[10/07/2026-19:24:21] [I]       25.55       0.0789       0.0789       0.4   Reformatting CopyNode for Input Tensor 0 to /encoder/stages.3/stages.3.0/convs/convs.0/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]       69.23       0.2137       0.2135       1.0   /encoder/stages.3/stages.3.0/convs/convs.0/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]       13.69       0.0423       0.0422       0.2   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl20_0
+[10/07/2026-19:24:21] [I]       13.97       0.0431       0.0431       0.2   Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.3.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_23.../encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}
+[10/07/2026-19:24:21] [I]      127.61       0.3939       0.3936       1.9   /encoder/stages.3/stages.3.0/convs/convs.1/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]       13.70       0.0423       0.0422       0.2   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl24_0
+[10/07/2026-19:24:21] [I]       13.78       0.0425       0.0425       0.2   Reformatting CopyNode for Input Tensor 0 to /encoder/stages.4/stages.4.0/convs/convs.0/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]       64.81       0.2000       0.1998       0.9   /encoder/stages.4/stages.4.0/convs/convs.0/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]        6.29       0.0194       0.0194       0.1   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl27_0
+[10/07/2026-19:24:21] [I]        5.46       0.0168       0.0168       0.1   Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.4.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_31.../encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}
+[10/07/2026-19:24:21] [I]      121.71       0.3757       0.3756       1.8   /encoder/stages.4/stages.4.0/convs/convs.1/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]        6.31       0.0195       0.0194       0.1   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl30_0
+[10/07/2026-19:24:21] [I]        5.47       0.0169       0.0169       0.1   Reformatting CopyNode for Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]       54.47       0.1681       0.1681       0.8   /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]        4.35       0.0134       0.0133       0.1   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl33_0
+[10/07/2026-19:24:21] [I]        3.07       0.0095       0.0095       0.0   Reformatting CopyNode for Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]       49.13       0.1516       0.1516       0.7   /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]        4.41       0.0136       0.0136       0.1   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl36_0
+[10/07/2026-19:24:21] [I]        3.07       0.0095       0.0095       0.0   Reformatting CopyNode for Input Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]       45.76       0.1412       0.1412       0.7   /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]        2.71       0.0084       0.0084       0.0   Reformatting CopyNode for Input Tensor 0 to {ForeignNode[encoder.stages.6.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_47.../encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}
+[10/07/2026-19:24:21] [I]        2.91       0.0090       0.0090       0.0   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl40_0
+[10/07/2026-19:24:21] [I]        2.36       0.0073       0.0073       0.0   Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.6.0.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_47.../encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu]}
+[10/07/2026-19:24:21] [I]       38.30       0.1182       0.1182       0.6   /encoder/stages.6/stages.6.0/convs/convs.1/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]        2.91       0.0090       0.0090       0.0   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl43_0
+[10/07/2026-19:24:21] [I]        2.39       0.0074       0.0073       0.0   Reformatting CopyNode for Output Tensor 0 to {ForeignNode[encoder.stages.6.0.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_51.../encoder/stages.6/stages.6.0/convs/convs.1/all_modules/nonlin/LeakyRelu]}
+[10/07/2026-19:24:21] [I]       22.58       0.0697       0.0697       0.3   /decoder/transpconvs.0/ConvTranspose
+[10/07/2026-19:24:21] [I]        3.80       0.0117       0.0117       0.1   /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy
+[10/07/2026-19:24:21] [I]       95.64       0.2952       0.2954       1.4   /decoder/stages.0/convs/convs.0/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]        4.34       0.0134       0.0133       0.1   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl48_0
+[10/07/2026-19:24:21] [I]        3.08       0.0095       0.0095       0.0   Reformatting CopyNode for Input Tensor 0 to /decoder/stages.0/convs/convs.1/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]       49.15       0.1517       0.1517       0.7   /decoder/stages.0/convs/convs.1/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]        4.43       0.0137       0.0137       0.1   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl51_0
+[10/07/2026-19:24:21] [I]        3.09       0.0095       0.0096       0.0   Reformatting CopyNode for Input Tensor 0 to /decoder/transpconvs.1/ConvTranspose
+[10/07/2026-19:24:21] [I]       30.72       0.0948       0.0948       0.4   /decoder/transpconvs.1/ConvTranspose
+[10/07/2026-19:24:21] [I]        8.17       0.0252       0.0252       0.1   /encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy
+[10/07/2026-19:24:21] [I]      231.71       0.7151       0.7152       3.4   /decoder/stages.1/convs/convs.0/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]        6.35       0.0196       0.0196       0.1   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl56_0
+[10/07/2026-19:24:21] [I]        5.47       0.0169       0.0168       0.1   Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.1.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_63.../decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu]}
+[10/07/2026-19:24:21] [I]      121.96       0.3764       0.3764       1.8   /decoder/stages.1/convs/convs.1/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]        6.33       0.0195       0.0195       0.1   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl59_0
+[10/07/2026-19:24:21] [I]        5.58       0.0172       0.0172       0.1   Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.1.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_67.../decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu]}
+[10/07/2026-19:24:21] [I]       48.02       0.1482       0.1482       0.7   /decoder/transpconvs.2/ConvTranspose
+[10/07/2026-19:24:21] [I]       13.86       0.0428       0.0428       0.2   /encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy
+[10/07/2026-19:24:21] [I]      232.93       0.7189       0.7186       3.4   /decoder/stages.2/convs/convs.0/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]       13.70       0.0423       0.0422       0.2   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl64_0
+[10/07/2026-19:24:21] [I]       13.79       0.0426       0.0426       0.2   Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.2.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_71.../decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu]}
+[10/07/2026-19:24:21] [I]      127.62       0.3939       0.3934       1.9   /decoder/stages.2/convs/convs.1/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]       13.92       0.0429       0.0428       0.2   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl68_0
+[10/07/2026-19:24:21] [I]       13.81       0.0426       0.0426       0.2   Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.2.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_75.../decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu]}
+[10/07/2026-19:24:21] [I]       59.90       0.1849       0.1847       0.9   /decoder/transpconvs.3/ConvTranspose
+[10/07/2026-19:24:21] [I]       25.16       0.0776       0.0777       0.4   /encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy
+[10/07/2026-19:24:21] [I]      260.27       0.8033       0.8032       3.8   /decoder/stages.3/convs/convs.0/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]       25.28       0.0780       0.0780       0.4   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl74_0
+[10/07/2026-19:24:21] [I]       25.73       0.0794       0.0794       0.4   Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.3.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_79.../decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu]}
+[10/07/2026-19:24:21] [I]      139.03       0.4291       0.4289       2.0   /decoder/stages.3/convs/convs.1/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]       25.50       0.0787       0.0786       0.4   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl77_0
+[10/07/2026-19:24:21] [I]       25.69       0.0793       0.0793       0.4   Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.3.convs.1.norm.weight + ONNXTRT_unsqueezeTensor_83.../decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu]}
+[10/07/2026-19:24:21] [I]       86.47       0.2669       0.2666       1.3   /decoder/transpconvs.4/ConvTranspose
+[10/07/2026-19:24:21] [I]       51.30       0.1583       0.1588       0.7   /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy
+[10/07/2026-19:24:21] [I]      332.07       1.0249       1.0256       4.8   /decoder/stages.4/convs/convs.0/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]       56.54       0.1745       0.1745       0.8   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl82_0
+[10/07/2026-19:24:21] [I]       51.22       0.1581       0.1586       0.7   Reformatting CopyNode for Input Tensor 0 to /decoder/stages.4/convs/convs.1/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]      189.87       0.5860       0.5860       2.8   /decoder/stages.4/convs/convs.1/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]       56.37       0.1740       0.1740       0.8   __myl_CasMeaSubMulMeaAddSqrDivMulAddCasMulMax_myl85_0
+[10/07/2026-19:24:21] [I]       51.51       0.1590       0.1595       0.7   Reformatting CopyNode for Input Tensor 0 to /decoder/transpconvs.5/ConvTranspose
+[10/07/2026-19:24:21] [I]      227.61       0.7025       0.7023       3.3   /decoder/transpconvs.5/ConvTranspose
+[10/07/2026-19:24:21] [I]      109.67       0.3385       0.3390       1.6   /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy
+[10/07/2026-19:24:21] [I]      609.34       1.8807       1.8815       8.9   /decoder/stages.5/convs/convs.0/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]        1.84       0.0057       0.0057       0.0   __myl_Mov_myl90_0
+[10/07/2026-19:24:21] [I]        1.61       0.0050       0.0050       0.0   __myl_Mov_myl90_1
+[10/07/2026-19:24:21] [I]      144.79       0.4469       0.4469       2.1   __myl_CasSubMulAddSqrDivMulAddCasMulMaxMeaMea_myl90_2
+[10/07/2026-19:24:21] [I]      111.72       0.3448       0.3456       1.6   Reformatting CopyNode for Output Tensor 0 to {ForeignNode[decoder.stages.5.convs.0.norm.weight + ONNXTRT_unsqueezeTensor_95.../decoder/stages.5/convs/convs.0/all_modules/nonlin/LeakyRelu]}
+[10/07/2026-19:24:21] [I]      370.93       1.1448       1.1454       5.4   /decoder/stages.5/convs/convs.1/all_modules/conv/Conv
+[10/07/2026-19:24:21] [I]        1.80       0.0056       0.0055       0.0   __myl_Mov_myl94_0
+[10/07/2026-19:24:21] [I]        1.63       0.0050       0.0050       0.0   __myl_Mov_myl94_1
+[10/07/2026-19:24:21] [I]      144.79       0.4469       0.4468       2.1   __myl_CasSubMulAddSqrDivMulAddCasMulMaxMeaMea_myl94_2
+[10/07/2026-19:24:21] [I]      109.73       0.3387       0.3386       1.6   /decoder/seg_layers.5/Conv
+[10/07/2026-19:24:21] [I]     6884.83      21.2495      21.2496     100.0   Total
+[10/07/2026-19:24:21] [I] 
+&&&& PASSED TensorRT.trtexec [TensorRT v100300] # /usr/src/tensorrt/bin/trtexec --loadEngine=model_fp32.engine --iterations=300 --warmUp=500 --dumpProfile --separateProfileRun --exportProfile=perfil_fp32.json
