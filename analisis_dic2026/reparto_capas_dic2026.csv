@@ -1,6 +1,0 @@
-engine,n_capas_computo,pct_INT8,pct_FP16,pct_FP32,n_capas_con_pesos,pesos_pct_INT8,pesos_pct_FP16,pesos_pct_FP32,capas_tf32
-capas_int8_articulo,85,68.2,0.0,31.8,33,97.0,0.0,3.0,0
-capas_int8_orig_minmax,85,58.8,0.0,41.2,33,93.9,0.0,6.1,0
-capas_int8_orig_percentil,85,65.9,0.0,34.1,33,97.0,0.0,3.0,0
-capas_int8_v2_entropy,85,62.4,0.0,37.6,33,93.9,0.0,6.1,0
-capas_int8_v3_entropy,85,68.2,0.0,31.8,33,97.0,0.0,3.0,0
