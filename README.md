@@ -1,2 +1,59 @@
 # nnunet-cardiac-jetson
-Deployment and quantization of a 2D nnU-Net for cardiac MRI segmentation on NVIDIA Jetson Orin Nano and Xavier NX (TensorRT FP32/FP16/INT8)
+
+Código y registros del trabajo **«Despliegue y cuantización de un modelo nnU-Net de segmentación cardiaca en GPU embebidas NVIDIA Jetson: caracterización a nivel de sistema de la exactitud, el tiempo y la energía»** (artículo en preparación).
+
+Un nnU-Net v2 2D entrenado sobre M&Ms segmenta cine-resonancia cardiaca (ventrículo izquierdo, miocardio y ventrículo derecho). Se exporta a ONNX y se despliega con TensorRT en FP32, FP16 e INT8 sobre una Jetson Orin Nano y una Jetson Xavier NX, comparando con una Tesla T4 en Colab. Se mide calidad frente al experto (Dice y fracción de eyección), tiempo por estudio completo y energía.
+
+## Contenido
+
+```
+colab/        Notebook de entrenamiento, predicción de referencia, exportación a ONNX,
+              validaciones A y B, selección de cohortes y tiempos en la T4.
+              Incluye el trainer de 250 épocas y el script del reparto 120/30 por paciente.
+jetson/       Pipeline autónomo de inferencia (TensorRT + CUDA + NumPy), compilación del
+              motor INT8, segmentación de las cohortes, análisis de capas, perfil por capa
+              y medida de potencia. Versiones de la Xavier NX, válidas también en la Orin.
+  variantes_orin/        Los cinco scripts tal como se ejecutaron en la Orin Nano.
+  calibracion_dic2026/   Comparación de calibradores INT8 en la Xavier NX
+                         (entropía, MinMax, percentil y otros datos de calibración).
+analisis/     Métricas y fracción de eyección, análisis pareado INT8, bootstrap por paciente
+              (Tabla 6) y análisis de calibradores.
+  figuras/               Scripts y datos para regenerar las figuras del artículo.
+registros/    Registros de medida: tegrastats, tiempos por etapa (JSON), perfiles y capas
+              de los motores (trtexec), métricas por instante y por paciente (CSV).
+  orin/                  Orin Nano.
+  xavier/oct2026/        Xavier NX, campañas principales.
+  xavier/dic2026/        Xavier NX, calibradores y repetición de tiempos.
+  colab_dic2026/         Comparación del pipeline con nnU-Net (checkpoint, espejo, correcciones).
+  analisis_dic2026/      Resúmenes del análisis de calibradores.
+cohortes/     Pacientes de las cohortes de test (32), calibración (20) y tiempo (20),
+              con su partición de M&Ms, fabricante y centro.
+```
+
+El modelo ONNX se publica en una *Release* del repositorio, porque supera el límite de tamaño de GitHub para un archivo. La caché de calibración INT8 por entropía de la Xavier NX está en `registros/xavier/oct2026/calibracion_int8.cache`. Los motores `.engine` no se incluyen porque dependen de la placa y de la versión de TensorRT, y hay que compilarlos en cada una.
+
+## Datos
+
+Los datos proceden del reto [M&Ms](https://www.ub.edu/mnms/) (Campello *et al.*, IEEE TMI 2021) y se descargan de su fuente, aceptando su acuerdo de uso. Ese acuerdo no permite redistribuir ninguna parte del conjunto, así que este repositorio no contiene imágenes, anotaciones ni máscaras predichas: solo métricas por paciente e identificadores. Las figuras cualitativas (`analisis/figuras/scripts/f5.py`) necesitan los NIfTI de M&Ms, que se indican con las variables `MMS_NIFTI` y `MASCARAS_XAVIER`.
+
+Nomenclatura: la cohorte de test del artículo es la partición pública `Validation` de M&Ms (32 de sus 34 estudios); las cohortes de calibración y de tiempo salen de la partición `Testing`, barajada con semilla 42.
+
+## Entornos
+
+| | Tesla T4 | Jetson Orin Nano | Jetson Xavier NX |
+|---|---|---|---|
+| Software | Google Colab, PyTorch, nnU-Net v2 | Jetson Linux 36.4.7, TensorRT 10.3 | JetPack 5.1.6, TensorRT 8.5.2.2 |
+| Modo | — | 25 W, `jetson_clocks` | MODE_20W_6CORE, `jetson_clocks` |
+
+`registros/orin/pip_freeze_orin.txt` y `tensorrt_paquetes_orin.txt` recogen los paquetes de la Orin; `registros/xavier/oct2026/jetson_clocks_show.txt`, los relojes de la Xavier.
+
+## Reproducción
+
+1. **Colab** (`colab/entrenamiento_y_referencia.ipynb`): descarga de M&Ms, conversión a instantes 3D, entrenamiento, predicción de referencia, exportación a ONNX, validaciones A y B, y selección de las cohortes de calibración y de tiempo. Cada sección indica sus requisitos.
+2. **Jetson**: compilación de los motores en la placa, segmentación de las cohortes y medidas de tiempo, capas, perfil y potencia. El uso de cada script está en su cabecera.
+3. **Análisis**: `analisis/calcular_metricas_y_fe.py` sobre las máscaras de cada motor; `analisis/bootstrap_por_paciente.py` reproduce los intervalos de la Tabla 6 a partir de `registros/`.
+4. **Figuras**: `python3 analisis/figuras/scripts/f1.py` (y `f2.py`, `f3.py`, `f5.py`) escribe los PDF en `analisis/figuras/salida/`. Requiere numpy, scipy, matplotlib, Pillow y la fuente TeX Gyre Pagella.
+
+## Licencia
+
+Código bajo licencia MIT (ver `LICENSE`). El uso de los datos de M&Ms se rige por su propio acuerdo de uso.

@@ -1,0 +1,4 @@
+engine,n_capas_computo,pct_INT8,pct_FP16,pct_FP32,n_capas_con_pesos,pesos_pct_INT8,pesos_pct_FP16,pesos_pct_FP32,capas_tf32
+capas_fp32,59,0.0,0.0,100.0,33,0.0,0.0,100.0,32
+capas_fp16,83,0.0,97.6,2.4,33,0.0,100.0,0.0,0
+capas_int8,59,54.2,0.0,45.8,33,97.0,0.0,3.0,1
