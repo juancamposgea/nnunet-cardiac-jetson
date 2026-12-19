@@ -30,7 +30,7 @@ cohortes/     Pacientes de las cohortes de test (32), calibración (20) y tiempo
               con su partición de M&Ms, fabricante y centro.
 ```
 
-El modelo ONNX se publica en una *Release* del repositorio, porque supera el límite de tamaño de GitHub para un archivo. La caché de calibración INT8 por entropía de la Xavier NX está en `registros/xavier/oct2026/calibracion_int8.cache`. Los motores `.engine` no se incluyen porque dependen de la placa y de la versión de TensorRT, y hay que compilarlos en cada una.
+El modelo ONNX se publica en una *Release* del repositorio, porque supera el límite de tamaño de GitHub para un archivo. Las cachés de calibración INT8 están junto a los registros de cada placa: la de la Orin Nano en `registros/orin/calibracion_int8_orin_trt103.cache`, la de la Xavier NX usada en el artículo (entropía) en `registros/xavier/oct2026/calibracion_int8.cache`, y las de la comparación de calibradores (MinMax, percentil y las dos variantes de datos con entropía) en `registros/xavier/dic2026/`. Los motores `.engine` no se incluyen porque dependen de la placa y de la versión de TensorRT, y hay que compilarlos en cada una.
 
 ## Datos
 
