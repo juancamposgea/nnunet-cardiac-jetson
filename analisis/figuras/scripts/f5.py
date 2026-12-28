@@ -43,13 +43,13 @@ def line(ax,M,z,bb,c,lw,ls="-",k=1):
 def clean(ax):
     ax.set_xticks([]); ax.set_yticks([])
     for s in ax.spines.values(): s.set_visible(False)
-LEG=[Patch(fc=COL[1],alpha=.75,label="Cavidad del ventrículo izquierdo"),Patch(fc=COL[2],alpha=.75,label="Miocardio"),Patch(fc=COL[3],alpha=.75,label="Cavidad del ventrículo derecho")]
+LEG=[Patch(fc=COL[1],alpha=.75,label="Left ventricular cavity"),Patch(fc=COL[2],alpha=.75,label="Myocardium"),Patch(fc=COL[3],alpha=.75,label="Right ventricular cavity")]
 
 def fig_dataset():
     I=img(N+'img_C6E0F9_t00.nii.gz'); L=m(N+'lab_C6E0F9_t00.nii.gz'); z=5
     bb=bbox([L],z,38)
     fig,axes=plt.subplots(1,2,figsize=(W1*0.80,2.25))
-    for ax,t in zip(axes,("Corte de eje corto, sin anotar","Anotación experta")):
+    for ax,t in zip(axes,("Short-axis slice, not annotated","Expert annotation")):
         show(ax,I,z,bb); clean(ax); ax.set_title(t,pad=3)
     fill(axes[1],L,z,bb)
     fig.legend(handles=LEG,loc="lower center",ncol=3,handlelength=1.1,columnspacing=1.2,borderaxespad=0.1,fontsize=9)
@@ -59,7 +59,7 @@ def fig_dataset():
 def fig_paneles():
     I=img(N+'img_C4E9I1_t00.nii.gz'); z=5
     Ms=[m(N+'lab_C4E9I1_t00.nii.gz'),m(N+'colab_C4E9I1_t00.nii.gz'),m(N+'orin_fp32_C4E9I1_t00.nii.gz'),m(N+'orin_fp16_C4E9I1_t00.nii.gz'),m(N+'orin_int8_C4E9I1_t00.nii.gz')]
-    tit=["Anotación experta","Predictor de referencia\n(PyTorch, T4)","FP32","FP16","INT8"]
+    tit=["Expert annotation","Reference predictor\n(PyTorch, T4)","FP32","FP16","INT8"]
     bb=bbox([Ms[0]],z,14)
     def dmean(L,P): return np.mean([2*((L==k)&(P==k)).sum()/((L==k).sum()+(P==k).sum()) for k in (1,2,3)])
     fig,axes=plt.subplots(1,5,figsize=(W2,2.05))
@@ -67,15 +67,15 @@ def fig_paneles():
         show(ax,I,z,bb); fill(ax,M,z,bb,0.5); ax.set_xticks([]); ax.set_yticks([])
         for s in ax.spines.values(): s.set_visible(True); s.set_color("#D55E00" if t=="INT8" else "#999999"); s.set_linewidth(1.4 if t=="INT8" else 0.5)
         ax.set_title(t,pad=4,fontsize=9,fontweight="bold",linespacing=1.15)
-        ax.set_xlabel("" if i==0 else f"Dice medio {dmean(Ms[0],M):.3f}",fontsize=9,labelpad=3)
+        ax.set_xlabel("" if i==0 else f"Mean Dice {dmean(Ms[0],M):.3f}",fontsize=9,labelpad=3)
         if i: print(t.replace('\n',' '),round(dmean(Ms[0],M),3))
     fig.legend(handles=LEG,loc="lower center",ncol=3,handlelength=1.1,columnspacing=1.4,borderaxespad=0.1,fontsize=9)
     fig.subplots_adjust(left=0.005,right=0.995,top=0.84,bottom=0.19,wspace=0.04)
     fig.savefig(OUT+'fig_paneles.pdf',dpi=400); plt.close(fig); print('ok paneles')
 
 def fig_cualitativa():
-    casos=[("C6E0F9",0,8,5,"Caso representativo (C6E0F9)",20),("D1S5T8",23,14,5,"Caso difícil (D1S5T8)",30)]
-    fig,axes=plt.subplots(2,2,figsize=(W1*0.80,W1*0.80*1.0))
+    casos=[("C6E0F9",0,8,5,"Representative case (C6E0F9)",20),("D1S5T8",23,14,5,"Difficult case (D1S5T8)",30)]
+    fig,axes=plt.subplots(2,2,figsize=(W1*0.80,W1*0.80*1.03))
     for r,(pid,td,ts,z,nom,pad) in enumerate(casos):
         Ls=[m(N+f'lab_{pid}_t{t:02d}.nii.gz') for t in (td,ts)]
         bb=bbox(Ls,z,pad)
@@ -84,12 +84,11 @@ def fig_cualitativa():
             line(ax,L,z,bb,"#ffffff",1.7)
             line(ax,m(S+f'fp16/{pid}_t{t:02d}.nii.gz'),z,bb,C_FP16,1.2)
             line(ax,m(S+f'int8/{pid}_t{t:02d}.nii.gz'),z,bb,C_INT8,1.2,(0,(3,1.6)))
-            if r==0: ax.set_title(("Telediástole","Telesístole")[c],pad=3,fontweight="bold")
-            if c==0: ax.set_ylabel(nom,fontsize=9,labelpad=4)
-    hs=[Line2D([],[],color="#888888",lw=2.2,label="Anotación experta (blanco)"),Line2D([],[],color=C_FP16,lw=1.4,label="FP16"),Line2D([],[],color=C_INT8,lw=1.4,ls=(0,(3,1.6)),label="INT8")]
-    hs[0]=Line2D([],[],color="#000000",lw=2.2,label="Anotación experta")
+            if r==0: ax.set_title(("End-diastole","End-systole")[c],pad=3,fontweight="bold")
+    hs=[Line2D([],[],color="#888888",lw=2.2,label="Expert annotation (blanco)"),Line2D([],[],color=C_FP16,lw=1.4,label="FP16"),Line2D([],[],color=C_INT8,lw=1.4,ls=(0,(3,1.6)),label="INT8")]
+    hs[0]=Line2D([],[],color="#000000",lw=2.2,label="Expert annotation")
     leg=fig.legend(handles=hs,loc="lower center",ncol=3,handlelength=2.2,columnspacing=1.6,borderaxespad=0.1)
     leg.get_lines()[0].set_color("#ffffff"); leg.get_lines()[0].set_path_effects([__import__('matplotlib.patheffects',fromlist=['x']).withStroke(linewidth=3.2,foreground="#555555")])
-    fig.subplots_adjust(left=0.06,right=0.995,top=0.95,bottom=0.075,wspace=0.03,hspace=0.03)
+    fig.subplots_adjust(left=0.005,right=0.995,top=0.95,bottom=0.075,wspace=0.03,hspace=0.03)
     fig.savefig(OUT+'fig_cualitativa.pdf',dpi=400); plt.close(fig); print('ok cualitativa')
 fig_dataset(); fig_paneles(); fig_cualitativa()

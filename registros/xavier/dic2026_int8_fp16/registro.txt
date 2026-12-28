@@ -1,0 +1,65 @@
+nohup: ignoring input
+== dom 27 dic 2026 09:35:40 CET inicio
+== ficheros
+  OK     modelo ONNX
+  OK     pesos del ONNX
+  OK     motor FP16
+  OK     motor INT8 percentil de diciembre
+  OK     cortes de calibracion
+  OK     test: imagenes
+  OK     test: anotaciones
+  OK     pacientes de tiempo
+  OK     trtexec
+  OK     inferencia_jetson.py
+  OK     calcular_metricas_y_fe.py
+  OK     medir_potencia_por_precision.py
+  OK     analizar_capas_engine.py
+  cortes: 235 (235)   test: 848 (848)   tiempo: 556 (556)
+== condiciones
+NV Power Mode: MODE_20W_6CORE
+  OK     relojes fijados
+  OK     sin escritorio
+  OK     tegrastats en marcha
+Mem:          6,7Gi       394Mi       5,7Gi        34Mi       561Mi       6,1Gi
+Swap:         3,3Gi          0B       3,3Gi
+/dev/nvme0n1    458G   32G  404G   8% /mnt/ssd
+== TODO LISTO
+== dom 27 dic 2026 09:35:41 CET 1/7 compilar INT8 percentil + FP16
+Engine guardado: model_int8_percentil_fp16.engine (32.9 MiB) en 716 s
+tacticas descartadas por memoria: 40 (diciembre: 21)
+calibracion identica a la de diciembre
+== dom 27 dic 2026 09:49:06 CET 2/7 precision de cada capa
+==============================================================================
+RESUMEN (equivalente a la Tabla 8 del TFG de referencia; % sobre capas de computo)
+==============================================================================
+Engine                    INT8    FP16    FP32   | solo capas con pesos: INT8 / FP16 / FP32
+capas_int8_percentil_fp16   63.5%   22.4%   14.1%   |   90.9% /   9.1% /   0.0%
+
+Guardado: reparto_capas_resumen.csv
+Guardado: reparto_capas_detalle.csv
+== dom 27 dic 2026 09:51:17 CET 3/7 potencia (50 volumenes por motor)
+          precision  n_muestras  pot_media_W  pot_max_W  pot_cpu_gpu_cv_W  pot_soc_W  gpu_media_pct  temp_media_C duracion_s  pot_sobre_reposo_W
+             reposo          39         5.17       5.77              0.72       1.43            0.0          42.3                           0.00
+      fp16_articulo         296         7.88      15.13              2.80       1.68           16.8          44.9     153.07                2.71
+     int8_percentil         291         7.49      14.19              2.48       1.65           12.7          44.2     150.23                2.32
+int8_percentil_fp16         292         7.48      14.19              2.49       1.65           13.5          44.9     150.92                2.31
+
+Guardado: potencia_dic.csv
+== dom 27 dic 2026 10:01:19 CET 4/7 latencia
+fp16_articulo: [12/27/2026-10:01:34] [I] GPU Compute Time: min = 24.4561 ms, max = 24.8428 ms, mean = 24.5898 ms, median = 24.5872 ms, percentile(90%) = 24.6665 ms, percentile(95%) = 24.6877 ms, percentile(99%) = 24.7495 ms
+int8_percentil: [12/27/2026-10:01:47] [I] GPU Compute Time: min = 21.2563 ms, max = 21.5835 ms, mean = 21.3265 ms, median = 21.3203 ms, percentile(90%) = 21.3748 ms, percentile(95%) = 21.4019 ms, percentile(99%) = 21.4541 ms
+int8_percentil_fp16: [12/27/2026-10:02:00] [I] GPU Compute Time: min = 20.2024 ms, max = 20.5331 ms, mean = 20.3818 ms, median = 20.3848 ms, percentile(90%) = 20.4526 ms, percentile(95%) = 20.4629 ms, percentile(99%) = 20.5259 ms
+== dom 27 dic 2026 10:02:01 CET 5/7 segmentar los 848 volumenes de test
+[percentil_fp16] 848/848  (35.3 min)
+[percentil_fp16] terminado: segmentaciones_int8_percentil_fp16/
+errores: 0
+== dom 27 dic 2026 10:37:42 CET 6/7 Dice y FE
+
+[int8_percentil_fp16] 848 predicciones encontradas
+[int8_percentil_fp16] Dice medio -> VI: 0.8986, MYO: 0.8416, VD: 0.8721
+[int8_percentil_fp16] MAE de Fraccion de Eyeccion: 4.59 puntos porcentuales (sobre 32 pacientes)
+== dom 27 dic 2026 10:39:17 CET 7/7 tiempo por estudio (20 pacientes, tres motores)
+fp16_articulo: 556 volumenes, mediana 3.380 s/volumen, total 1710.7 s
+int8_percentil: 556 volumenes, mediana 3.116 s/volumen, total 1601.3 s
+int8_percentil_fp16: 556 volumenes, mediana 3.172 s/volumen, total 1592.6 s
+== dom 27 dic 2026 12:03:09 CET FIN

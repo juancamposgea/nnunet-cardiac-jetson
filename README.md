@@ -1,59 +1,67 @@
 # nnunet-cardiac-jetson
 
-Código y registros del trabajo **«Despliegue y cuantización de un modelo nnU-Net de segmentación cardiaca en GPU embebidas NVIDIA Jetson: caracterización a nivel de sistema de la exactitud, el tiempo y la energía»** (artículo en preparación).
+*Versión en español: [LEEME.md](LEEME.md).*
 
-Un nnU-Net v2 2D entrenado sobre M&Ms segmenta cine-resonancia cardiaca (ventrículo izquierdo, miocardio y ventrículo derecho). Se exporta a ONNX y se despliega con TensorRT en FP32, FP16 e INT8 sobre una Jetson Orin Nano y una Jetson Xavier NX, comparando con una Tesla T4 en Colab. Se mide calidad frente al experto (Dice y fracción de eyección), tiempo por estudio completo y energía.
+Code and measurement logs for **"Deployment and Quantization of an nnU-Net Cardiac Segmentation Model on NVIDIA Jetson Embedded GPUs: A System-Level Characterization of Accuracy, Time and Energy"** (manuscript in preparation).
 
-## Contenido
+A 2D nnU-Net v2 trained on M&Ms segments cardiac cine-MRI (left ventricle, myocardium and right ventricle). It is exported to ONNX and deployed with TensorRT in FP32, FP16 and INT8 on a Jetson Orin Nano and a Jetson Xavier NX, and compared with a cloud Tesla T4 (Google Colab). The measurements cover quality against the expert annotation (Dice and ejection fraction), time per complete study and energy.
+
+Folder names, code comments and log messages are in Spanish; the figures are produced with English labels.
+
+## Contents
 
 ```
-colab/        Notebook de entrenamiento, predicción de referencia, exportación a ONNX,
-              validaciones A y B, selección de cohortes y tiempos en la T4.
-              Incluye el trainer de 250 épocas y el script del reparto 120/30 por paciente.
-jetson/       Pipeline autónomo de inferencia (TensorRT + CUDA + NumPy), compilación del
-              motor INT8, segmentación de las cohortes, análisis de capas, perfil por capa
-              y medida de potencia. Versiones de la Xavier NX, válidas también en la Orin.
-  variantes_orin/        Los cinco scripts tal como se ejecutaron en la Orin Nano.
-  calibracion_dic2026/   Comparación de calibradores INT8 en la Xavier NX
-                         (entropía, MinMax, percentil y otros datos de calibración).
-analisis/     Métricas y fracción de eyección, análisis pareado INT8, bootstrap por paciente
-              (Tabla 6) y análisis de calibradores.
-  figuras/               Scripts y datos para regenerar las figuras del artículo.
-registros/    Registros de medida: tegrastats, tiempos por etapa (JSON), perfiles y capas
-              de los motores (trtexec), métricas por instante y por paciente (CSV).
+colab/        Training notebook, reference prediction, ONNX export, validations A and B,
+              cohort selection and timing on the T4. Includes the 250-epoch trainer and
+              the script for the patient-level 120/30 split.
+jetson/       Standalone inference pipeline, without nnU-Net (TensorRT; PyTorch only for GPU
+              memory; NumPy, SciPy and NiBabel on the host), INT8 engine compilation,
+              segmentation of the cohorts, layer analysis, per-layer profile and power
+              measurement. Xavier NX versions, also valid on the Orin Nano.
+  variantes_orin/        The five scripts exactly as run on the Orin Nano.
+  calibracion_dic2026/   Comparison of INT8 calibrators on the Xavier NX
+                         (entropy, MinMax, percentile and other calibration data).
+  int8_fp16_dic2026/     Percentile INT8 with FP16 enabled on the Xavier NX.
+analisis/     Metrics and ejection fraction, paired INT8 analysis, patient-level bootstrap
+              (Table 6) and calibrator analysis.
+  figuras/               Scripts and data to regenerate the figures of the article.
+  simulacion_umbrales/   CPU simulation of the INT8 calibration thresholds (Table 12).
+registros/    Measurement logs: tegrastats, stage times (JSON), engine profiles and layers
+              (trtexec), per-frame and per-patient metrics (CSV).
   orin/                  Orin Nano.
-  xavier/oct2026/        Xavier NX, campañas principales.
-  xavier/dic2026/        Xavier NX, calibradores y repetición de tiempos.
-  colab_dic2026/         Comparación del pipeline con nnU-Net (checkpoint, espejo, correcciones).
-  analisis_dic2026/      Resúmenes del análisis de calibradores.
-cohortes/     Pacientes de las cohortes de test (32), calibración (20) y tiempo (20),
-              con su partición de M&Ms, fabricante y centro.
+  xavier/oct2026/        Xavier NX, main campaigns.
+  xavier/dic2026/        Xavier NX, calibrators and repeated timing.
+  xavier/dic2026_int8_fp16/  Xavier NX, percentile INT8 with FP16 enabled.
+  colab_dic2026/         Comparison of the pipeline with nnU-Net (checkpoint, mirroring, corrections).
+  analisis_dic2026/      Summaries of the calibrator analysis.
+cohortes/     Patients in the test (32), calibration (20) and timing (20) cohorts, with their
+              M&Ms partition, vendor and center.
 ```
 
-El modelo ONNX se publica en una *Release* del repositorio, porque supera el límite de tamaño de GitHub para un archivo. Las cachés de calibración INT8 están junto a los registros de cada placa: la de la Orin Nano en `registros/orin/calibracion_int8_orin_trt103.cache`, la de la Xavier NX usada en el artículo (entropía) en `registros/xavier/oct2026/calibracion_int8.cache`, y las de la comparación de calibradores (MinMax, percentil y las dos variantes de datos con entropía) en `registros/xavier/dic2026/`. Los motores `.engine` no se incluyen porque dependen de la placa y de la versión de TensorRT, y hay que compilarlos en cada una.
+The ONNX model is published in a *Release* of this repository, because it exceeds GitHub's size limit for a single file. The INT8 calibration caches are next to the logs of each board: that of the Orin Nano in `registros/orin/calibracion_int8_orin_trt103.cache`; that of the Xavier NX used in the article (entropy) in `registros/xavier/oct2026/calibracion_int8.cache`; and those of the calibrator comparison (MinMax, percentile and the two entropy variants with other data) in `registros/xavier/dic2026/`. The `.engine` files are not included because they depend on the board and on the TensorRT version, and must be compiled on each one.
 
-## Datos
+## Data
 
-Los datos proceden del reto [M&Ms](https://www.ub.edu/mnms/) (Campello *et al.*, IEEE TMI 2021) y se descargan de su fuente, aceptando su acuerdo de uso. Ese acuerdo no permite redistribuir ninguna parte del conjunto, así que este repositorio no contiene imágenes, anotaciones ni máscaras predichas: solo métricas por paciente e identificadores. Las figuras cualitativas (`analisis/figuras/scripts/f5.py`) necesitan los NIfTI de M&Ms, que se indican con las variables `MMS_NIFTI` y `MASCARAS_XAVIER`.
+The data come from the [M&Ms](https://www.ub.edu/mnms/) challenge (Campello *et al.*, IEEE TMI 2021) and must be downloaded from their source after accepting its terms of use. Those terms do not allow any part of the dataset to be redistributed, so this repository contains no images, annotations or predicted masks: only per-patient metrics and identifiers. The qualitative figures (`analisis/figuras/scripts/f5.py`) need the M&Ms NIfTI files, whose location is given with the variables `MMS_NIFTI` and `MASCARAS_XAVIER`.
 
-Nomenclatura: la cohorte de test del artículo es la partición pública `Validation` de M&Ms (32 de sus 34 estudios); las cohortes de calibración y de tiempo salen de la partición `Testing`, barajada con semilla 42.
+Naming: the test cohort of the article is the public `Validation` partition of M&Ms (32 of its 34 studies); the calibration and timing cohorts are taken from the `Testing` partition, shuffled with seed 42.
 
-## Entornos
+## Environments
 
 | | Tesla T4 | Jetson Orin Nano | Jetson Xavier NX |
 |---|---|---|---|
 | Software | Google Colab, PyTorch, nnU-Net v2 | Jetson Linux 36.4.7, TensorRT 10.3 | JetPack 5.1.6, TensorRT 8.5.2.2 |
-| Modo | — | 25 W, `jetson_clocks` | MODE_20W_6CORE, `jetson_clocks` |
+| Mode | — | 25 W, `jetson_clocks` | MODE_20W_6CORE, `jetson_clocks` |
 
-`registros/orin/pip_freeze_orin.txt` y `tensorrt_paquetes_orin.txt` recogen los paquetes de la Orin; `registros/xavier/oct2026/jetson_clocks_show.txt`, los relojes de la Xavier.
+`registros/orin/pip_freeze_orin.txt` and `tensorrt_paquetes_orin.txt` list the packages of the Orin Nano; `registros/xavier/oct2026/jetson_clocks_show.txt`, the clocks of the Xavier NX.
 
-## Reproducción
+## Reproduction
 
-1. **Colab** (`colab/entrenamiento_y_referencia.ipynb`): descarga de M&Ms, conversión a instantes 3D, entrenamiento, predicción de referencia, exportación a ONNX, validaciones A y B, y selección de las cohortes de calibración y de tiempo. Cada sección indica sus requisitos.
-2. **Jetson**: compilación de los motores en la placa, segmentación de las cohortes y medidas de tiempo, capas, perfil y potencia. El uso de cada script está en su cabecera.
-3. **Análisis**: `analisis/calcular_metricas_y_fe.py` sobre las máscaras de cada motor; `analisis/bootstrap_por_paciente.py` reproduce los intervalos de la Tabla 6 a partir de `registros/`.
-4. **Figuras**: `python3 analisis/figuras/scripts/f1.py` (y `f2.py`, `f3.py`, `f5.py`) escribe los PDF en `analisis/figuras/salida/`. Requiere numpy, scipy, matplotlib, Pillow y la fuente TeX Gyre Pagella.
+1. **Colab** (`colab/entrenamiento_y_referencia.ipynb`): M&Ms download, conversion to 3D frames, training, reference prediction, ONNX export, validations A and B, and selection of the calibration and timing cohorts. Each section states its requirements.
+2. **Jetson**: engine compilation on the board, segmentation of the cohorts and measurement of time, layers, profile and power. The usage of each script is given in its header.
+3. **Analysis**: `analisis/calcular_metricas_y_fe.py` on the masks of each engine; `analisis/bootstrap_por_paciente.py` reproduces the intervals of Table 6 from `registros/`.
+4. **Figures**: `python3 analisis/figuras/scripts/f1.py` (and `f2.py`, `f3.py`, `f5.py`, `f6.py`) writes the PDF files to `analisis/figuras/salida/`. It requires numpy, scipy, matplotlib, Pillow and the TeX Gyre Pagella font.
 
-## Licencia
+## License
 
-Código bajo licencia MIT (ver `LICENSE`). El uso de los datos de M&Ms se rige por su propio acuerdo de uso.
+Code under the MIT license (see `LICENSE`). The use of the M&Ms data is governed by its own terms of use.

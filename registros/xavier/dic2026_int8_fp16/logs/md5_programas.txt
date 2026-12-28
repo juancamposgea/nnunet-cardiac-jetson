@@ -1,0 +1,3 @@
+94141ebf45e44ab9730d5e1baa33a130  /mnt/ssd/juan/despliegue/dic2026/inferencia_jetson.py
+5fecf8ca30a33fd6eb8043618932ce77  /mnt/ssd/juan/despliegue/dic2026/calcular_metricas_y_fe.py
+94ab26eed84a63f987ab95c1fbbca1e6  /mnt/ssd/juan/despliegue/dic2026/medir_potencia_por_precision.py

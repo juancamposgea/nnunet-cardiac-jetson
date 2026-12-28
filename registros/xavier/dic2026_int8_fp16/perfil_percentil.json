@@ -1,0 +1,146 @@
+[
+  { "count" : 324 }
+, { "name" : "/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/conv/Conv", "timeMs" : 121.351, "averageMs" : 0.374539, "medianMs" : 0.37392, "percentage" : 1.75065 }
+, { "name" : "/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 237.685, "averageMs" : 0.733595, "medianMs" : 0.733328, "percentage" : 3.42894 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to /encoder/stages.0/stages.0.0/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 96.3718, "averageMs" : 0.297444, "medianMs" : 0.297472, "percentage" : 1.3903 }
+, { "name" : "PWN(/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 42.7009, "averageMs" : 0.131793, "medianMs" : 0.131776, "percentage" : 0.616021 }
+, { "name" : "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/conv/Conv", "timeMs" : 233.705, "averageMs" : 0.721311, "medianMs" : 0.721232, "percentage" : 3.37152 }
+, { "name" : "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 238.272, "averageMs" : 0.735409, "medianMs" : 0.73528, "percentage" : 3.43742 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 96.6024, "averageMs" : 0.298156, "medianMs" : 0.298176, "percentage" : 1.39363 }
+, { "name" : "PWN(/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 44.7181, "averageMs" : 0.138019, "medianMs" : 0.13808, "percentage" : 0.645122 }
+, { "name" : "/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv", "timeMs" : 112.984, "averageMs" : 0.348716, "medianMs" : 0.348816, "percentage" : 1.62995 }
+, { "name" : "/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 111.252, "averageMs" : 0.34337, "medianMs" : 0.343632, "percentage" : 1.60496 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 56.9251, "averageMs" : 0.175695, "medianMs" : 0.175728, "percentage" : 0.821225 }
+, { "name" : "PWN(/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 22.7161, "averageMs" : 0.0701113, "medianMs" : 0.070144, "percentage" : 0.327711 }
+, { "name" : "/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/conv/Conv", "timeMs" : 74.3002, "averageMs" : 0.229322, "medianMs" : 0.22952, "percentage" : 1.07189 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 82.1663, "averageMs" : 0.2536, "medianMs" : 0.253632, "percentage" : 1.18536 }
+, { "name" : "/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 111.686, "averageMs" : 0.344709, "medianMs" : 0.344928, "percentage" : 1.61122 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 56.7261, "averageMs" : 0.17508, "medianMs" : 0.175072, "percentage" : 0.818354 }
+, { "name" : "PWN(/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 23.1216, "averageMs" : 0.0713629, "medianMs" : 0.071328, "percentage" : 0.333561 }
+, { "name" : "/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/conv/Conv", "timeMs" : 40.3076, "averageMs" : 0.124406, "medianMs" : 0.12424, "percentage" : 0.581494 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.2/stages.2.0/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 44.7526, "averageMs" : 0.138125, "medianMs" : 0.138192, "percentage" : 0.645619 }
+, { "name" : "/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 53.0011, "averageMs" : 0.163584, "medianMs" : 0.163584, "percentage" : 0.764616 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to /encoder/stages.2/stages.2.0/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 31.555, "averageMs" : 0.0973918, "medianMs" : 0.097232, "percentage" : 0.455225 }
+, { "name" : "PWN(/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 12.9554, "averageMs" : 0.0399859, "medianMs" : 0.039696, "percentage" : 0.1869 }
+, { "name" : "/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/conv/Conv", "timeMs" : 61.7622, "averageMs" : 0.190624, "medianMs" : 0.190624, "percentage" : 0.891007 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.2/stages.2.0/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 44.5155, "averageMs" : 0.137393, "medianMs" : 0.137456, "percentage" : 0.642198 }
+, { "name" : "/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 52.6914, "averageMs" : 0.162628, "medianMs" : 0.162512, "percentage" : 0.760148 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to /encoder/stages.2/stages.2.0/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 31.302, "averageMs" : 0.0966112, "medianMs" : 0.09656, "percentage" : 0.451576 }
+, { "name" : "PWN(/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 13.1972, "averageMs" : 0.0407321, "medianMs" : 0.040816, "percentage" : 0.190388 }
+, { "name" : "/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/conv/Conv", "timeMs" : 36.4462, "averageMs" : 0.112488, "medianMs" : 0.112544, "percentage" : 0.525788 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.3/stages.3.0/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 25.526, "averageMs" : 0.0787841, "medianMs" : 0.07872, "percentage" : 0.368249 }
+, { "name" : "/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 37.4903, "averageMs" : 0.115711, "medianMs" : 0.115712, "percentage" : 0.54085 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 18.6134, "averageMs" : 0.0574489, "medianMs" : 0.057184, "percentage" : 0.268525 }
+, { "name" : "PWN(/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 7.60509, "averageMs" : 0.0234725, "medianMs" : 0.022976, "percentage" : 0.109714 }
+, { "name" : "/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/conv/Conv", "timeMs" : 60.9401, "averageMs" : 0.188087, "medianMs" : 0.188112, "percentage" : 0.879147 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.3/stages.3.0/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 24.9907, "averageMs" : 0.0771317, "medianMs" : 0.077088, "percentage" : 0.360526 }
+, { "name" : "/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 37.1106, "averageMs" : 0.114539, "medianMs" : 0.114608, "percentage" : 0.535372 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 18.2977, "averageMs" : 0.0564743, "medianMs" : 0.056016, "percentage" : 0.26397 }
+, { "name" : "PWN(/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 8.26569, "averageMs" : 0.0255114, "medianMs" : 0.025504, "percentage" : 0.119244 }
+, { "name" : "/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/conv/Conv", "timeMs" : 40.8171, "averageMs" : 0.125979, "medianMs" : 0.125808, "percentage" : 0.588844 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.4/stages.4.0/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 15.6851, "averageMs" : 0.0484109, "medianMs" : 0.048448, "percentage" : 0.22628 }
+, { "name" : "/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 44.3351, "averageMs" : 0.136837, "medianMs" : 0.137088, "percentage" : 0.639597 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to /encoder/stages.4/stages.4.0/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 9.14176, "averageMs" : 0.0282153, "medianMs" : 0.028512, "percentage" : 0.131883 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 6.92509, "averageMs" : 0.0213737, "medianMs" : 0.020672, "percentage" : 0.0999041 }
+, { "name" : "PWN(/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 4.26163, "averageMs" : 0.0131532, "medianMs" : 0.013024, "percentage" : 0.0614801 }
+, { "name" : "/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/conv/Conv", "timeMs" : 74.3596, "averageMs" : 0.229505, "medianMs" : 0.227824, "percentage" : 1.07274 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.4/stages.4.0/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 15.4055, "averageMs" : 0.0475479, "medianMs" : 0.047648, "percentage" : 0.222246 }
+, { "name" : "/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 44.0907, "averageMs" : 0.136083, "medianMs" : 0.136304, "percentage" : 0.636071 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to /encoder/stages.4/stages.4.0/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 8.44166, "averageMs" : 0.0260545, "medianMs" : 0.025376, "percentage" : 0.121783 }
+, { "name" : "PWN(/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 6.36467, "averageMs" : 0.0196441, "medianMs" : 0.019584, "percentage" : 0.0918194 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to PWN(/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 6.71216, "averageMs" : 0.0207165, "medianMs" : 0.020224, "percentage" : 0.0968323 }
+, { "name" : "/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/conv/Conv", "timeMs" : 29.9989, "averageMs" : 0.0925893, "medianMs" : 0.092736, "percentage" : 0.432777 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 5.92771, "averageMs" : 0.0182954, "medianMs" : 0.018336, "percentage" : 0.0855156 }
+, { "name" : "/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 37.4214, "averageMs" : 0.115498, "medianMs" : 0.115808, "percentage" : 0.539856 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 9.48653, "averageMs" : 0.0292794, "medianMs" : 0.029216, "percentage" : 0.136857 }
+, { "name" : "PWN(/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 4.70519, "averageMs" : 0.0145222, "medianMs" : 0.014528, "percentage" : 0.067879 }
+, { "name" : "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/conv/Conv", "timeMs" : 28.7595, "averageMs" : 0.0887638, "medianMs" : 0.088656, "percentage" : 0.414896 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 5.99219, "averageMs" : 0.0184944, "medianMs" : 0.018432, "percentage" : 0.0864458 }
+, { "name" : "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 37.549, "averageMs" : 0.115892, "medianMs" : 0.116112, "percentage" : 0.541697 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 9.42202, "averageMs" : 0.0290803, "medianMs" : 0.029088, "percentage" : 0.135926 }
+, { "name" : "PWN(/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 4.84534, "averageMs" : 0.0149548, "medianMs" : 0.014688, "percentage" : 0.0699009 }
+, { "name" : "/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/conv/Conv", "timeMs" : 24.8687, "averageMs" : 0.0767553, "medianMs" : 0.07664, "percentage" : 0.358766 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 3.42691, "averageMs" : 0.0105769, "medianMs" : 0.01056, "percentage" : 0.0494381 }
+, { "name" : "/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 37.0519, "averageMs" : 0.114358, "medianMs" : 0.114496, "percentage" : 0.534526 }
+, { "name" : "PWN(/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 2.23456, "averageMs" : 0.00689679, "medianMs" : 0.00688, "percentage" : 0.0322367 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.1/all_modules/conv/Conv", "timeMs" : 3.4473, "averageMs" : 0.0106398, "medianMs" : 0.010592, "percentage" : 0.0497321 }
+, { "name" : "/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/conv/Conv", "timeMs" : 23.6069, "averageMs" : 0.0728607, "medianMs" : 0.072896, "percentage" : 0.340562 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 3.42653, "averageMs" : 0.0105757, "medianMs" : 0.01056, "percentage" : 0.0494326 }
+, { "name" : "/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 36.696, "averageMs" : 0.113259, "medianMs" : 0.113088, "percentage" : 0.529391 }
+, { "name" : "PWN(/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 2.25712, "averageMs" : 0.00696642, "medianMs" : 0.006944, "percentage" : 0.0325621 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /decoder/transpconvs.0/ConvTranspose", "timeMs" : 3.44806, "averageMs" : 0.0106422, "medianMs" : 0.010624, "percentage" : 0.0497432 }
+, { "name" : "/decoder/transpconvs.0/ConvTranspose", "timeMs" : 13.6435, "averageMs" : 0.0421094, "medianMs" : 0.041376, "percentage" : 0.196826 }
+, { "name" : "/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy", "timeMs" : 3.53037, "averageMs" : 0.0108962, "medianMs" : 0.01088, "percentage" : 0.0509305 }
+, { "name" : "/decoder/stages.0/convs/convs.0/all_modules/conv/Conv", "timeMs" : 52.6655, "averageMs" : 0.162548, "medianMs" : 0.162336, "percentage" : 0.759774 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.0/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 5.97164, "averageMs" : 0.018431, "medianMs" : 0.018384, "percentage" : 0.0861494 }
+, { "name" : "/decoder/stages.0/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 38.0566, "averageMs" : 0.117459, "medianMs" : 0.117088, "percentage" : 0.549021 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.0/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 9.48739, "averageMs" : 0.0292821, "medianMs" : 0.029248, "percentage" : 0.136869 }
+, { "name" : "PWN(/decoder/stages.0/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 4.7536, "averageMs" : 0.0146716, "medianMs" : 0.014688, "percentage" : 0.0685774 }
+, { "name" : "/decoder/stages.0/convs/convs.1/all_modules/conv/Conv", "timeMs" : 28.811, "averageMs" : 0.0889228, "medianMs" : 0.088768, "percentage" : 0.415639 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.0/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 5.98013, "averageMs" : 0.0184572, "medianMs" : 0.018464, "percentage" : 0.0862718 }
+, { "name" : "/decoder/stages.0/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 37.5761, "averageMs" : 0.115976, "medianMs" : 0.116208, "percentage" : 0.542089 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.0/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 9.42673, "averageMs" : 0.0290948, "medianMs" : 0.029152, "percentage" : 0.135994 }
+, { "name" : "PWN(/decoder/stages.0/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 3.61824, "averageMs" : 0.0111674, "medianMs" : 0.011104, "percentage" : 0.0521982 }
+, { "name" : "/decoder/transpconvs.1/ConvTranspose", "timeMs" : 21.7765, "averageMs" : 0.0672114, "medianMs" : 0.067072, "percentage" : 0.314157 }
+, { "name" : "/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy", "timeMs" : 4.98131, "averageMs" : 0.0153744, "medianMs" : 0.014784, "percentage" : 0.0718624 }
+, { "name" : "/decoder/stages.1/convs/convs.0/all_modules/conv/Conv", "timeMs" : 141.846, "averageMs" : 0.437796, "medianMs" : 0.429968, "percentage" : 2.04633 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.1/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 15.7059, "averageMs" : 0.048475, "medianMs" : 0.048384, "percentage" : 0.22658 }
+, { "name" : "/decoder/stages.1/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 45.3377, "averageMs" : 0.139931, "medianMs" : 0.140224, "percentage" : 0.654061 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to /decoder/stages.1/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 9.14832, "averageMs" : 0.0282356, "medianMs" : 0.028544, "percentage" : 0.131977 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 7.01132, "averageMs" : 0.0216399, "medianMs" : 0.022544, "percentage" : 0.101148 }
+, { "name" : "PWN(/decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 4.26413, "averageMs" : 0.0131609, "medianMs" : 0.013024, "percentage" : 0.0615161 }
+, { "name" : "/decoder/stages.1/convs/convs.1/all_modules/conv/Conv", "timeMs" : 73.9169, "averageMs" : 0.228139, "medianMs" : 0.222832, "percentage" : 1.06636 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.1/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 15.3534, "averageMs" : 0.047387, "medianMs" : 0.047504, "percentage" : 0.221494 }
+, { "name" : "/decoder/stages.1/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 44.0171, "averageMs" : 0.135855, "medianMs" : 0.136128, "percentage" : 0.635009 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to /decoder/stages.1/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 8.42396, "averageMs" : 0.0259999, "medianMs" : 0.025312, "percentage" : 0.121528 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 6.75843, "averageMs" : 0.0208594, "medianMs" : 0.020192, "percentage" : 0.0974999 }
+, { "name" : "PWN(/decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 4.42995, "averageMs" : 0.0136727, "medianMs" : 0.013184, "percentage" : 0.0639084 }
+, { "name" : "/decoder/transpconvs.2/ConvTranspose", "timeMs" : 30.6434, "averageMs" : 0.0945782, "medianMs" : 0.0944, "percentage" : 0.442074 }
+, { "name" : "/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy", "timeMs" : 7.55584, "averageMs" : 0.0233205, "medianMs" : 0.023184, "percentage" : 0.109004 }
+, { "name" : "/decoder/stages.2/convs/convs.0/all_modules/conv/Conv", "timeMs" : 115.338, "averageMs" : 0.355983, "medianMs" : 0.35568, "percentage" : 1.66392 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.2/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 25.7466, "averageMs" : 0.0794648, "medianMs" : 0.079456, "percentage" : 0.371431 }
+, { "name" : "/decoder/stages.2/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 37.9793, "averageMs" : 0.11722, "medianMs" : 0.117184, "percentage" : 0.547905 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 18.6426, "averageMs" : 0.0575389, "medianMs" : 0.057504, "percentage" : 0.268946 }
+, { "name" : "PWN(/decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 7.6184, "averageMs" : 0.0235136, "medianMs" : 0.023088, "percentage" : 0.109906 }
+, { "name" : "/decoder/stages.2/convs/convs.1/all_modules/conv/Conv", "timeMs" : 60.832, "averageMs" : 0.187753, "medianMs" : 0.187584, "percentage" : 0.877588 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.2/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 25.1043, "averageMs" : 0.0774823, "medianMs" : 0.077488, "percentage" : 0.362165 }
+, { "name" : "/decoder/stages.2/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 37.282, "averageMs" : 0.115068, "medianMs" : 0.11504, "percentage" : 0.537846 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 18.2496, "averageMs" : 0.056326, "medianMs" : 0.056128, "percentage" : 0.263277 }
+, { "name" : "PWN(/decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 7.83213, "averageMs" : 0.0241732, "medianMs" : 0.024896, "percentage" : 0.11299 }
+, { "name" : "/decoder/transpconvs.3/ConvTranspose", "timeMs" : 35.313, "averageMs" : 0.108991, "medianMs" : 0.10896, "percentage" : 0.50944 }
+, { "name" : "/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy", "timeMs" : 12.4517, "averageMs" : 0.0384313, "medianMs" : 0.038656, "percentage" : 0.179634 }
+, { "name" : "/decoder/stages.3/convs/convs.0/all_modules/conv/Conv", "timeMs" : 113.661, "averageMs" : 0.350807, "medianMs" : 0.3492, "percentage" : 1.63973 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.3/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 44.5592, "averageMs" : 0.137528, "medianMs" : 0.137504, "percentage" : 0.642829 }
+, { "name" : "/decoder/stages.3/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 53.4506, "averageMs" : 0.164971, "medianMs" : 0.165024, "percentage" : 0.771101 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to /decoder/stages.3/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 31.5833, "averageMs" : 0.0974794, "medianMs" : 0.097232, "percentage" : 0.455634 }
+, { "name" : "PWN(/decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 12.9985, "averageMs" : 0.0401188, "medianMs" : 0.039808, "percentage" : 0.187522 }
+, { "name" : "/decoder/stages.3/convs/convs.1/all_modules/conv/Conv", "timeMs" : 61.6978, "averageMs" : 0.190425, "medianMs" : 0.1904, "percentage" : 0.890078 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.3/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 44.2928, "averageMs" : 0.136706, "medianMs" : 0.1368, "percentage" : 0.638987 }
+, { "name" : "/decoder/stages.3/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 52.6434, "averageMs" : 0.16248, "medianMs" : 0.162528, "percentage" : 0.759455 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to /decoder/stages.3/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 31.2403, "averageMs" : 0.0964206, "medianMs" : 0.0964, "percentage" : 0.450685 }
+, { "name" : "PWN(/decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 12.9199, "averageMs" : 0.0398763, "medianMs" : 0.03952, "percentage" : 0.186388 }
+, { "name" : "/decoder/transpconvs.4/ConvTranspose", "timeMs" : 49.1187, "averageMs" : 0.151601, "medianMs" : 0.1516, "percentage" : 0.708606 }
+, { "name" : "/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy", "timeMs" : 22.2686, "averageMs" : 0.0687302, "medianMs" : 0.068896, "percentage" : 0.321256 }
+, { "name" : "/decoder/stages.4/convs/convs.0/all_modules/conv/Conv", "timeMs" : 122.729, "averageMs" : 0.378795, "medianMs" : 0.377664, "percentage" : 1.77055 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.4/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 82.1705, "averageMs" : 0.253613, "medianMs" : 0.25376, "percentage" : 1.18543 }
+, { "name" : "/decoder/stages.4/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 111.164, "averageMs" : 0.343097, "medianMs" : 0.343568, "percentage" : 1.60369 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.4/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 56.7887, "averageMs" : 0.175274, "medianMs" : 0.175184, "percentage" : 0.819258 }
+, { "name" : "PWN(/decoder/stages.4/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 22.5828, "averageMs" : 0.0697001, "medianMs" : 0.069696, "percentage" : 0.325789 }
+, { "name" : "/decoder/stages.4/convs/convs.1/all_modules/conv/Conv", "timeMs" : 73.9618, "averageMs" : 0.228277, "medianMs" : 0.22848, "percentage" : 1.067 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.4/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 81.8089, "averageMs" : 0.252496, "medianMs" : 0.252512, "percentage" : 1.18021 }
+, { "name" : "/decoder/stages.4/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 111.306, "averageMs" : 0.343536, "medianMs" : 0.34368, "percentage" : 1.60574 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.4/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 56.5692, "averageMs" : 0.174596, "medianMs" : 0.174464, "percentage" : 0.81609 }
+, { "name" : "PWN(/decoder/stages.4/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 22.4269, "averageMs" : 0.0692188, "medianMs" : 0.0692, "percentage" : 0.32354 }
+, { "name" : "/decoder/transpconvs.5/ConvTranspose", "timeMs" : 94.7002, "averageMs" : 0.292284, "medianMs" : 0.292352, "percentage" : 1.36618 }
+, { "name" : "/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy", "timeMs" : 45.4364, "averageMs" : 0.140236, "medianMs" : 0.14024, "percentage" : 0.655484 }
+, { "name" : "/decoder/stages.5/convs/convs.0/all_modules/conv/Conv", "timeMs" : 161.462, "averageMs" : 0.498339, "medianMs" : 0.498352, "percentage" : 2.32932 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /decoder/stages.5/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 231.181, "averageMs" : 0.71352, "medianMs" : 0.71344, "percentage" : 3.33511 }
+, { "name" : "/decoder/stages.5/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 236.367, "averageMs" : 0.729528, "medianMs" : 0.729616, "percentage" : 3.40993 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to /decoder/stages.5/convs/convs.0/all_modules/norm/InstanceNormalization", "timeMs" : 96.4337, "averageMs" : 0.297635, "medianMs" : 0.297504, "percentage" : 1.39119 }
+, { "name" : "PWN(/decoder/stages.5/convs/convs.0/all_modules/nonlin/LeakyRelu)", "timeMs" : 42.6763, "averageMs" : 0.131717, "medianMs" : 0.13168, "percentage" : 0.615666 }
+, { "name" : "/decoder/stages.5/convs/convs.1/all_modules/conv/Conv", "timeMs" : 233.007, "averageMs" : 0.719158, "medianMs" : 0.71904, "percentage" : 3.36146 }
+, { "name" : "/decoder/stages.5/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 233.092, "averageMs" : 0.719421, "medianMs" : 0.719008, "percentage" : 3.36269 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to /decoder/stages.5/convs/convs.1/all_modules/norm/InstanceNormalization", "timeMs" : 94.0862, "averageMs" : 0.29039, "medianMs" : 0.29024, "percentage" : 1.35733 }
+, { "name" : "PWN(/decoder/stages.5/convs/convs.1/all_modules/nonlin/LeakyRelu)", "timeMs" : 40.5482, "averageMs" : 0.125149, "medianMs" : 0.125088, "percentage" : 0.584965 }
+, { "name" : "/decoder/seg_layers.5/Conv", "timeMs" : 77.9957, "averageMs" : 0.240728, "medianMs" : 0.240736, "percentage" : 1.1252 }
+]

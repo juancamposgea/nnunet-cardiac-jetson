@@ -1,0 +1,149 @@
+engine,capa,tipo,clase,dtypes_in,dtypes_out,tactica
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /encoder/stages.0/stages.0.0/convs/convs.0/all_modules/conv/Conv,Reformat,REFORMAT,FP32,FP16,
+capas_int8_percentil_fp16,/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/conv/Conv,CaskConvolution,FP16,FP16,FP16,sm70_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x16x64_stage1_warpsize4x1x1_g1_tensor8x8x4_alignc8
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /encoder/stages.0/stages.0.0/convs/convs.0/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,FP16,FP16,
+capas_int8_percentil_fp16,/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/norm/InstanceNormalization,PluginV2,FP16,FP16,FP16,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP16,FP16,
+capas_int8_percentil_fp16,PWN(/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/nonlin/LeakyRelu),PointWiseV2,FP16,FP16,FP16,
+capas_int8_percentil_fp16,/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/conv/Conv,CaskConvolution,FP16,FP16,FP16,sm70_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage1_warpsize4x1x1_g1_tensor8x8x4_t1r3s3
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,FP16,FP16,
+capas_int8_percentil_fp16,/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/norm/InstanceNormalization,PluginV2,FP16,FP16,FP16,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP16,INT8,
+capas_int8_percentil_fp16,PWN(/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv,CaskConvolution,INT8,INT8,FP32,volta_fp32_i8816cudnn_int8_256x64_ldg16_relu_singleBuffer_medium_nt_v1
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.0/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,FP32,FP16,
+capas_int8_percentil_fp16,/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/norm/InstanceNormalization,PluginV2,FP16,FP16,FP16,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP16,INT8,
+capas_int8_percentil_fp16,PWN(/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/conv/Conv,CaskConvolution,INT8,INT8,FP32,volta_fp32_i8816cudnn_int8_256x64_ldg16_relu_singleBuffer_small_nt_v1
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,FP32,FP16,
+capas_int8_percentil_fp16,/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/norm/InstanceNormalization,PluginV2,FP16,FP16,FP16,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP16,INT8,
+capas_int8_percentil_fp16,PWN(/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/conv/Conv,CaskConvolution,INT8,INT8,INT8,sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /encoder/stages.2/stages.2.0/convs/convs.0/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,INT8,FP16,
+capas_int8_percentil_fp16,/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/norm/InstanceNormalization,PluginV2,FP16,FP16,FP16,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP16,INT8,
+capas_int8_percentil_fp16,PWN(/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/conv/Conv,CaskConvolution,INT8,INT8,FP32,volta_fp32_i8816cudnn_int8_128x128_ldg16_relu_small_nt_v1
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /encoder/stages.2/stages.2.0/convs/convs.1/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,FP32,FP16,
+capas_int8_percentil_fp16,/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/norm/InstanceNormalization,PluginV2,FP16,FP16,FP16,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP16,INT8,
+capas_int8_percentil_fp16,PWN(/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/conv/Conv,CaskConvolution,INT8,INT8,INT8,sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /encoder/stages.3/stages.3.0/convs/convs.0/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,INT8,FP32,
+capas_int8_percentil_fp16,/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/norm/InstanceNormalization,PluginV2,FP32,FP32,FP32,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP32,INT8,
+capas_int8_percentil_fp16,PWN(/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/conv/Conv,CaskConvolution,INT8,INT8,INT8,sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /encoder/stages.3/stages.3.0/convs/convs.1/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,INT8,FP32,
+capas_int8_percentil_fp16,/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/norm/InstanceNormalization,PluginV2,FP32,FP32,FP32,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP32,INT8,
+capas_int8_percentil_fp16,PWN(/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/conv/Conv,CaskConvolution,INT8,INT8,INT8,sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /encoder/stages.4/stages.4.0/convs/convs.0/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,INT8,FP32,
+capas_int8_percentil_fp16,/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/norm/InstanceNormalization,PluginV2,FP32,FP32,FP32,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP32,INT8,
+capas_int8_percentil_fp16,PWN(/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /encoder/stages.4/stages.4.0/convs/convs.1/all_modules/conv/Conv,Reformat,REFORMAT,INT8,INT8,
+capas_int8_percentil_fp16,/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/conv/Conv,CaskConvolution,INT8,INT8,INT8,sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /encoder/stages.4/stages.4.0/convs/convs.1/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,INT8,FP32,
+capas_int8_percentil_fp16,/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/norm/InstanceNormalization,PluginV2,FP32,FP32,FP32,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP32,INT8,
+capas_int8_percentil_fp16,PWN(/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,Reformatting CopyNode for Output Tensor 0 to PWN(/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,INT8,INT8,
+capas_int8_percentil_fp16,/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/conv/Conv,CaskConvolution,INT8,INT8,INT8,sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,INT8,FP32,
+capas_int8_percentil_fp16,/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/norm/InstanceNormalization,PluginV2,FP32,FP32,FP32,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP32,INT8,
+capas_int8_percentil_fp16,PWN(/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/conv/Conv,CaskConvolution,INT8,INT8,INT8,sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,INT8,FP32,
+capas_int8_percentil_fp16,/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/norm/InstanceNormalization,PluginV2,FP32,FP32,FP32,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP32,INT8,
+capas_int8_percentil_fp16,PWN(/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/conv/Conv,CaskConvolution,INT8,INT8,INT8,sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize32x32x64_stage1_warpsize2x1x1_g1_tensor8x8x16_t1r3s3
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,INT8,FP16,
+capas_int8_percentil_fp16,/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/norm/InstanceNormalization,PluginV2,FP16,FP16,FP16,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP16,INT8,
+capas_int8_percentil_fp16,PWN(/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/conv/Conv,CaskConvolution,INT8,INT8,INT8,sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize32x32x64_stage1_warpsize2x1x1_g1_tensor8x8x16_t1r3s3
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /encoder/stages.6/stages.6.0/convs/convs.1/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,INT8,FP16,
+capas_int8_percentil_fp16,/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/norm/InstanceNormalization,PluginV2,FP16,FP16,FP16,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP16,INT8,
+capas_int8_percentil_fp16,PWN(/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/decoder/transpconvs.0/ConvTranspose,CaskDeconvolutionV2,INT8,INT8,INT8,sm72_xmma_deconv_implicit_gemm_interleaved_indexed_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_n_32_nchw_vect_c_32_tilesize32x32x64_stage1_warpsize2x1x1_g1_tensor8x8x16_strided
+capas_int8_percentil_fp16,/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy,Reformat,REFORMAT,INT8,INT8,
+capas_int8_percentil_fp16,/decoder/stages.0/convs/convs.0/all_modules/conv/Conv,CaskConvolution,INT8,INT8,INT8,sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /decoder/stages.0/convs/convs.0/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,INT8,FP32,
+capas_int8_percentil_fp16,/decoder/stages.0/convs/convs.0/all_modules/norm/InstanceNormalization,PluginV2,FP32,FP32,FP32,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.0/convs/convs.0/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP32,INT8,
+capas_int8_percentil_fp16,PWN(/decoder/stages.0/convs/convs.0/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/decoder/stages.0/convs/convs.1/all_modules/conv/Conv,CaskConvolution,INT8,INT8,INT8,sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /decoder/stages.0/convs/convs.1/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,INT8,FP32,
+capas_int8_percentil_fp16,/decoder/stages.0/convs/convs.1/all_modules/norm/InstanceNormalization,PluginV2,FP32,FP32,FP32,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.0/convs/convs.1/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP32,INT8,
+capas_int8_percentil_fp16,PWN(/decoder/stages.0/convs/convs.1/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/decoder/transpconvs.1/ConvTranspose,CaskDeconvolutionV2,INT8,INT8,INT8,sm72_xmma_deconv_implicit_gemm_interleaved_indexed_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_n_32_nchw_vect_c_32_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_strided
+capas_int8_percentil_fp16,/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy,Reformat,REFORMAT,INT8,INT8,
+capas_int8_percentil_fp16,/decoder/stages.1/convs/convs.0/all_modules/conv/Conv,CaskConvolution,INT8,INT8,INT8,sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /decoder/stages.1/convs/convs.0/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,INT8,FP32,
+capas_int8_percentil_fp16,/decoder/stages.1/convs/convs.0/all_modules/norm/InstanceNormalization,PluginV2,FP32,FP32,FP32,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP32,INT8,
+capas_int8_percentil_fp16,PWN(/decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /decoder/stages.1/convs/convs.1/all_modules/conv/Conv,Reformat,REFORMAT,INT8,INT8,
+capas_int8_percentil_fp16,/decoder/stages.1/convs/convs.1/all_modules/conv/Conv,CaskConvolution,INT8,INT8,INT8,sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /decoder/stages.1/convs/convs.1/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,INT8,FP32,
+capas_int8_percentil_fp16,/decoder/stages.1/convs/convs.1/all_modules/norm/InstanceNormalization,PluginV2,FP32,FP32,FP32,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP32,INT8,
+capas_int8_percentil_fp16,PWN(/decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /decoder/transpconvs.2/ConvTranspose,Reformat,REFORMAT,INT8,INT8,
+capas_int8_percentil_fp16,/decoder/transpconvs.2/ConvTranspose,CaskDeconvolutionV2,INT8,INT8,INT8,sm72_xmma_deconv_implicit_gemm_interleaved_indexed_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_n_32_nchw_vect_c_32_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_strided
+capas_int8_percentil_fp16,/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy,Reformat,REFORMAT,INT8,INT8,
+capas_int8_percentil_fp16,/decoder/stages.2/convs/convs.0/all_modules/conv/Conv,CaskConvolution,INT8,INT8,INT8,sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /decoder/stages.2/convs/convs.0/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,INT8,FP32,
+capas_int8_percentil_fp16,/decoder/stages.2/convs/convs.0/all_modules/norm/InstanceNormalization,PluginV2,FP32,FP32,FP32,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP32,INT8,
+capas_int8_percentil_fp16,PWN(/decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/decoder/stages.2/convs/convs.1/all_modules/conv/Conv,CaskConvolution,INT8,INT8,INT8,sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /decoder/stages.2/convs/convs.1/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,INT8,FP32,
+capas_int8_percentil_fp16,/decoder/stages.2/convs/convs.1/all_modules/norm/InstanceNormalization,PluginV2,FP32,FP32,FP32,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP32,INT8,
+capas_int8_percentil_fp16,PWN(/decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/decoder/transpconvs.3/ConvTranspose,CaskDeconvolutionV2,INT8,INT8,INT8,sm72_xmma_deconv_implicit_gemm_interleaved_indexed_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_n_32_nchw_vect_c_32_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_strided
+capas_int8_percentil_fp16,/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy,Reformat,REFORMAT,INT8,INT8,
+capas_int8_percentil_fp16,/decoder/stages.3/convs/convs.0/all_modules/conv/Conv,CaskConvolution,INT8,INT8,INT8,sm72_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r3s3
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /decoder/stages.3/convs/convs.0/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,INT8,FP16,
+capas_int8_percentil_fp16,/decoder/stages.3/convs/convs.0/all_modules/norm/InstanceNormalization,PluginV2,FP16,FP16,FP16,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP16,INT8,
+capas_int8_percentil_fp16,PWN(/decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/decoder/stages.3/convs/convs.1/all_modules/conv/Conv,CaskConvolution,INT8,INT8,FP32,volta_fp32_i8816cudnn_int8_128x128_ldg16_relu_small_nt_v1
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /decoder/stages.3/convs/convs.1/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,FP32,FP16,
+capas_int8_percentil_fp16,/decoder/stages.3/convs/convs.1/all_modules/norm/InstanceNormalization,PluginV2,FP16,FP16,FP16,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP16,INT8,
+capas_int8_percentil_fp16,PWN(/decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/decoder/transpconvs.4/ConvTranspose,CaskDeconvolutionV2,INT8,INT8,INT8,sm72_xmma_deconv_implicit_gemm_interleaved_indexed_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_n_32_nchw_vect_c_32_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor8x8x16_strided
+capas_int8_percentil_fp16,/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy,Reformat,REFORMAT,INT8,INT8,
+capas_int8_percentil_fp16,/decoder/stages.4/convs/convs.0/all_modules/conv/Conv,CaskConvolution,INT8,INT8,FP32,volta_fp32_i8816cudnn_int8_256x64_ldg16_relu_singleBuffer_small_nt_v1
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /decoder/stages.4/convs/convs.0/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,FP32,FP16,
+capas_int8_percentil_fp16,/decoder/stages.4/convs/convs.0/all_modules/norm/InstanceNormalization,PluginV2,FP16,FP16,FP16,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.4/convs/convs.0/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP16,INT8,
+capas_int8_percentil_fp16,PWN(/decoder/stages.4/convs/convs.0/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/decoder/stages.4/convs/convs.1/all_modules/conv/Conv,CaskConvolution,INT8,INT8,FP32,volta_fp32_i8816cudnn_int8_256x64_ldg16_relu_singleBuffer_small_nt_v1
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /decoder/stages.4/convs/convs.1/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,FP32,FP16,
+capas_int8_percentil_fp16,/decoder/stages.4/convs/convs.1/all_modules/norm/InstanceNormalization,PluginV2,FP16,FP16,FP16,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.4/convs/convs.1/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP16,INT8,
+capas_int8_percentil_fp16,PWN(/decoder/stages.4/convs/convs.1/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/decoder/transpconvs.5/ConvTranspose,CaskDeconvolutionV2,INT8,INT8,INT8,sm72_xmma_deconv_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_n_32_nchw_vect_c_32_tilesize64x32x64_stage1_warpsize2x1x1_g1_tensor8x8x16
+capas_int8_percentil_fp16,/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy,Reformat,REFORMAT,INT8,INT8,
+capas_int8_percentil_fp16,/decoder/stages.5/convs/convs.0/all_modules/conv/Conv,CaskConvolution,INT8,INT8,FP32,volta_fp32_i8816cudnn_int8_256x64_ldg16_relu_singleBuffer_medium_nt_v1
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /decoder/stages.5/convs/convs.0/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,FP32,FP16,
+capas_int8_percentil_fp16,/decoder/stages.5/convs/convs.0/all_modules/norm/InstanceNormalization,PluginV2,FP16,FP16,FP16,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.5/convs/convs.0/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP16,FP16,
+capas_int8_percentil_fp16,PWN(/decoder/stages.5/convs/convs.0/all_modules/nonlin/LeakyRelu),PointWiseV2,FP16,FP16,FP16,
+capas_int8_percentil_fp16,/decoder/stages.5/convs/convs.1/all_modules/conv/Conv,CaskConvolution,FP16,FP16,FP16,sm70_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage1_warpsize4x1x1_g1_tensor8x8x4_t1r3s3
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to /decoder/stages.5/convs/convs.1/all_modules/norm/InstanceNormalization,Reformat,REFORMAT,FP16,FP16,
+capas_int8_percentil_fp16,/decoder/stages.5/convs/convs.1/all_modules/norm/InstanceNormalization,PluginV2,FP16,FP16,FP16,
+capas_int8_percentil_fp16,Reformatting CopyNode for Input Tensor 0 to PWN(/decoder/stages.5/convs/convs.1/all_modules/nonlin/LeakyRelu),Reformat,REFORMAT,FP16,INT8,
+capas_int8_percentil_fp16,PWN(/decoder/stages.5/convs/convs.1/all_modules/nonlin/LeakyRelu),PointWiseV2,INT8,INT8,INT8,
+capas_int8_percentil_fp16,/decoder/seg_layers.5/Conv,CaskConvolution,INT8,INT8,FP32,volta_fp32_icudnn_int8x4_128x32_relu_interior_nn_v1

@@ -1,0 +1,47 @@
+556 volumenes en /mnt/ssd/juan/datos/pacientes_timing_20; motores: {'fp16_articulo': '/mnt/ssd/juan/despliegue/model_fp16.engine', 'int8_percentil': '/mnt/ssd/juan/despliegue/dic2026/model_int8_orig_percentil.engine', 'int8_percentil_fp16': 'model_int8_percentil_fp16.engine'}
+[12/27/2026-10:39:36] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+
+=== fp16_articulo (/mnt/ssd/juan/despliegue/model_fp16.engine) carga 14.104 s
+  [fp16_articulo] 50/556
+  [fp16_articulo] 100/556
+  [fp16_articulo] 150/556
+  [fp16_articulo] 200/556
+  [fp16_articulo] 250/556
+  [fp16_articulo] 300/556
+  [fp16_articulo] 350/556
+  [fp16_articulo] 400/556
+  [fp16_articulo] 450/556
+  [fp16_articulo] 500/556
+  [fp16_articulo] 550/556
+  [fp16_articulo] 556/556
+
+=== int8_percentil (/mnt/ssd/juan/despliegue/dic2026/model_int8_orig_percentil.engine) carga 0.209 s
+  [int8_percentil] 50/556
+  [int8_percentil] 100/556
+  [int8_percentil] 150/556
+  [int8_percentil] 200/556
+  [int8_percentil] 250/556
+  [int8_percentil] 300/556
+  [int8_percentil] 350/556
+  [int8_percentil] 400/556
+  [int8_percentil] 450/556
+  [int8_percentil] 500/556
+  [int8_percentil] 550/556
+  [int8_percentil] 556/556
+
+=== int8_percentil_fp16 (model_int8_percentil_fp16.engine) carga 0.184 s
+  [int8_percentil_fp16] 50/556
+  [int8_percentil_fp16] 100/556
+  [int8_percentil_fp16] 150/556
+  [int8_percentil_fp16] 200/556
+  [int8_percentil_fp16] 250/556
+  [int8_percentil_fp16] 300/556
+  [int8_percentil_fp16] 350/556
+  [int8_percentil_fp16] 400/556
+  [int8_percentil_fp16] 450/556
+  [int8_percentil_fp16] 500/556
+  [int8_percentil_fp16] 550/556
+  [int8_percentil_fp16] 556/556
+fp16_articulo: 556 volumenes, mediana 3.380 s/volumen, total 1710.7 s
+int8_percentil: 556 volumenes, mediana 3.116 s/volumen, total 1601.3 s
+int8_percentil_fp16: 556 volumenes, mediana 3.172 s/volumen, total 1592.6 s

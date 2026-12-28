@@ -1,0 +1,514 @@
+[12/27/2026-09:36:20] [TRT] [I] [MemUsageChange] Init CUDA: CPU +187, GPU +0, now: CPU 298, GPU 1579 (MiB)
+[12/27/2026-09:36:24] [TRT] [I] [MemUsageChange] Init builder kernel library: CPU +106, GPU +135, now: CPU 427, GPU 1736 (MiB)
+[12/27/2026-09:37:05] [TRT] [I] [MemUsageChange] Init cuBLAS/cuBLASLt: CPU +0, GPU +8, now: CPU 1438, GPU 3963 (MiB)
+[12/27/2026-09:37:05] [TRT] [I] [MemUsageChange] Init cuDNN: CPU +0, GPU +9, now: CPU 1438, GPU 3972 (MiB)
+[12/27/2026-09:37:05] [TRT] [I] Timing cache disabled. Turning it on will improve builder speed.
+[12/27/2026-09:37:27] [TRT] [I] Total Activation Memory: 7498457088
+[12/27/2026-09:37:27] [TRT] [I] Detected 1 inputs and 1 output network tensors.
+NvMapMemAllocInternalTagged: 1074810371 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1074810371 error 12
+NvMapMemHandleAlloc: error 0
+[12/27/2026-09:37:28] [TRT] [I] Total Host Persistent Memory: 42864
+[12/27/2026-09:37:28] [TRT] [I] Total Device Persistent Memory: 0
+[12/27/2026-09:37:28] [TRT] [I] Total Scratch Memory: 19660800
+[12/27/2026-09:37:28] [TRT] [I] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 18 MiB, GPU 192 MiB
+[12/27/2026-09:37:28] [TRT] [I] [BlockAssignment] Started assigning block shifts. This will take 110 steps to complete.
+[12/27/2026-09:37:29] [TRT] [I] [BlockAssignment] Algorithm ShiftNTopDown took 25.2365ms to assign 9 blocks to 110 nodes requiring 68202496 bytes.
+[12/27/2026-09:37:29] [TRT] [I] Total Activation Memory: 68202496
+[12/27/2026-09:37:29] [TRT] [I] [MemUsageChange] Init cuBLAS/cuBLASLt: CPU +0, GPU +0, now: CPU 1694, GPU 5041 (MiB)
+[12/27/2026-09:37:29] [TRT] [I] [MemUsageChange] Init cuDNN: CPU +0, GPU +0, now: CPU 1694, GPU 5041 (MiB)
+[12/27/2026-09:37:29] [TRT] [I] [MemUsageChange] Init cuBLAS/cuBLASLt: CPU +0, GPU +0, now: CPU 1694, GPU 5041 (MiB)
+[12/27/2026-09:37:29] [TRT] [I] [MemUsageChange] Init cuDNN: CPU +0, GPU +0, now: CPU 1694, GPU 5041 (MiB)
+[12/27/2026-09:37:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +65, now: CPU 0, GPU 193 (MiB)
+[12/27/2026-09:37:29] [TRT] [I] Starting Calibration.
+[12/27/2026-09:37:32] [TRT] [I]   Calibrated batch 0 in 3.03935 seconds.
+[12/27/2026-09:37:33] [TRT] [I]   Calibrated batch 1 in 0.361703 seconds.
+[12/27/2026-09:37:33] [TRT] [I]   Calibrated batch 2 in 0.352287 seconds.
+[12/27/2026-09:37:33] [TRT] [I]   Calibrated batch 3 in 0.35024 seconds.
+[12/27/2026-09:37:34] [TRT] [I]   Calibrated batch 4 in 0.343338 seconds.
+[12/27/2026-09:37:34] [TRT] [I]   Calibrated batch 5 in 0.342362 seconds.
+[12/27/2026-09:37:35] [TRT] [I]   Calibrated batch 6 in 0.339027 seconds.
+[12/27/2026-09:37:35] [TRT] [I]   Calibrated batch 7 in 0.33803 seconds.
+[12/27/2026-09:37:35] [TRT] [I]   Calibrated batch 8 in 0.337836 seconds.
+[12/27/2026-09:37:36] [TRT] [I]   Calibrated batch 9 in 0.339861 seconds.
+[12/27/2026-09:37:36] [TRT] [I]   Calibrated batch 10 in 0.351154 seconds.
+[12/27/2026-09:37:36] [TRT] [I]   Calibrated batch 11 in 0.349604 seconds.
+[12/27/2026-09:37:37] [TRT] [I]   Calibrated batch 12 in 0.347666 seconds.
+[12/27/2026-09:37:37] [TRT] [I]   Calibrated batch 13 in 0.343583 seconds.
+[12/27/2026-09:37:37] [TRT] [I]   Calibrated batch 14 in 0.344982 seconds.
+[12/27/2026-09:37:38] [TRT] [I]   Calibrated batch 15 in 0.33806 seconds.
+[12/27/2026-09:37:38] [TRT] [I]   Calibrated batch 16 in 0.338745 seconds.
+[12/27/2026-09:37:38] [TRT] [I]   Calibrated batch 17 in 0.343401 seconds.
+[12/27/2026-09:37:39] [TRT] [I]   Calibrated batch 18 in 0.341962 seconds.
+[12/27/2026-09:37:39] [TRT] [I]   Calibrated batch 19 in 0.342465 seconds.
+[12/27/2026-09:37:39] [TRT] [I]   Calibrated batch 20 in 0.347086 seconds.
+[12/27/2026-09:37:40] [TRT] [I]   Calibrated batch 21 in 0.343493 seconds.
+[12/27/2026-09:37:40] [TRT] [I]   Calibrated batch 22 in 0.344938 seconds.
+[12/27/2026-09:37:40] [TRT] [I]   Calibrated batch 23 in 0.34035 seconds.
+[12/27/2026-09:37:41] [TRT] [I]   Calibrated batch 24 in 0.337195 seconds.
+[12/27/2026-09:37:41] [TRT] [I]   Calibrated batch 25 in 0.336103 seconds.
+[12/27/2026-09:37:41] [TRT] [I]   Calibrated batch 26 in 0.337697 seconds.
+[12/27/2026-09:37:42] [TRT] [I]   Calibrated batch 27 in 0.338428 seconds.
+[12/27/2026-09:37:42] [TRT] [I]   Calibrated batch 28 in 0.336657 seconds.
+[12/27/2026-09:37:43] [TRT] [I]   Calibrated batch 29 in 0.339203 seconds.
+[12/27/2026-09:37:43] [TRT] [I]   Calibrated batch 30 in 0.337303 seconds.
+[12/27/2026-09:37:43] [TRT] [I]   Calibrated batch 31 in 0.33658 seconds.
+[12/27/2026-09:37:44] [TRT] [I]   Calibrated batch 32 in 0.336465 seconds.
+[12/27/2026-09:37:44] [TRT] [I]   Calibrated batch 33 in 0.344952 seconds.
+[12/27/2026-09:37:44] [TRT] [I]   Calibrated batch 34 in 0.34505 seconds.
+[12/27/2026-09:37:45] [TRT] [I]   Calibrated batch 35 in 0.340903 seconds.
+[12/27/2026-09:37:45] [TRT] [I]   Calibrated batch 36 in 0.341429 seconds.
+[12/27/2026-09:37:45] [TRT] [I]   Calibrated batch 37 in 0.339327 seconds.
+[12/27/2026-09:37:46] [TRT] [I]   Calibrated batch 38 in 0.339221 seconds.
+[12/27/2026-09:37:46] [TRT] [I]   Calibrated batch 39 in 0.341114 seconds.
+[12/27/2026-09:37:46] [TRT] [I]   Calibrated batch 40 in 0.338746 seconds.
+[12/27/2026-09:37:47] [TRT] [I]   Calibrated batch 41 in 0.336952 seconds.
+[12/27/2026-09:37:47] [TRT] [I]   Calibrated batch 42 in 0.341607 seconds.
+[12/27/2026-09:37:47] [TRT] [I]   Calibrated batch 43 in 0.340622 seconds.
+[12/27/2026-09:37:48] [TRT] [I]   Calibrated batch 44 in 0.338168 seconds.
+[12/27/2026-09:37:48] [TRT] [I]   Calibrated batch 45 in 0.343525 seconds.
+[12/27/2026-09:37:48] [TRT] [I]   Calibrated batch 46 in 0.34837 seconds.
+[12/27/2026-09:37:49] [TRT] [I]   Calibrated batch 47 in 0.347136 seconds.
+[12/27/2026-09:37:49] [TRT] [I]   Calibrated batch 48 in 0.347345 seconds.
+[12/27/2026-09:37:49] [TRT] [I]   Calibrated batch 49 in 0.344125 seconds.
+[12/27/2026-09:37:50] [TRT] [I]   Calibrated batch 50 in 0.347808 seconds.
+[12/27/2026-09:37:50] [TRT] [I]   Calibrated batch 51 in 0.343302 seconds.
+[12/27/2026-09:37:51] [TRT] [I]   Calibrated batch 52 in 0.343786 seconds.
+[12/27/2026-09:37:51] [TRT] [I]   Calibrated batch 53 in 0.342741 seconds.
+[12/27/2026-09:37:51] [TRT] [I]   Calibrated batch 54 in 0.335857 seconds.
+[12/27/2026-09:37:52] [TRT] [I]   Calibrated batch 55 in 0.337224 seconds.
+[12/27/2026-09:37:52] [TRT] [I]   Calibrated batch 56 in 0.342446 seconds.
+[12/27/2026-09:37:52] [TRT] [I]   Calibrated batch 57 in 0.345413 seconds.
+[12/27/2026-09:37:53] [TRT] [I]   Calibrated batch 58 in 0.343534 seconds.
+[12/27/2026-09:37:53] [TRT] [I]   Calibrated batch 59 in 0.340163 seconds.
+[12/27/2026-09:37:53] [TRT] [I]   Calibrated batch 60 in 0.341448 seconds.
+[12/27/2026-09:37:54] [TRT] [I]   Calibrated batch 61 in 0.337563 seconds.
+[12/27/2026-09:37:54] [TRT] [I]   Calibrated batch 62 in 0.337334 seconds.
+[12/27/2026-09:37:54] [TRT] [I]   Calibrated batch 63 in 0.337609 seconds.
+[12/27/2026-09:37:55] [TRT] [I]   Calibrated batch 64 in 0.336914 seconds.
+[12/27/2026-09:37:55] [TRT] [I]   Calibrated batch 65 in 0.342081 seconds.
+[12/27/2026-09:37:55] [TRT] [I]   Calibrated batch 66 in 0.347314 seconds.
+[12/27/2026-09:37:56] [TRT] [I]   Calibrated batch 67 in 0.356042 seconds.
+[12/27/2026-09:37:56] [TRT] [I]   Calibrated batch 68 in 0.356304 seconds.
+[12/27/2026-09:37:56] [TRT] [I]   Calibrated batch 69 in 0.355794 seconds.
+[12/27/2026-09:37:57] [TRT] [I]   Calibrated batch 70 in 0.364318 seconds.
+[12/27/2026-09:37:57] [TRT] [I]   Calibrated batch 71 in 0.356783 seconds.
+[12/27/2026-09:37:58] [TRT] [I]   Calibrated batch 72 in 0.360164 seconds.
+[12/27/2026-09:37:58] [TRT] [I]   Calibrated batch 73 in 0.36147 seconds.
+[12/27/2026-09:37:58] [TRT] [I]   Calibrated batch 74 in 0.361595 seconds.
+[12/27/2026-09:37:59] [TRT] [I]   Calibrated batch 75 in 0.358632 seconds.
+[12/27/2026-09:37:59] [TRT] [I]   Calibrated batch 76 in 0.342247 seconds.
+[12/27/2026-09:37:59] [TRT] [I]   Calibrated batch 77 in 0.347448 seconds.
+[12/27/2026-09:38:00] [TRT] [I]   Calibrated batch 78 in 0.339004 seconds.
+[12/27/2026-09:38:00] [TRT] [I]   Calibrated batch 79 in 0.335294 seconds.
+[12/27/2026-09:38:00] [TRT] [I]   Calibrated batch 80 in 0.336136 seconds.
+[12/27/2026-09:38:01] [TRT] [I]   Calibrated batch 81 in 0.335913 seconds.
+[12/27/2026-09:38:01] [TRT] [I]   Calibrated batch 82 in 0.333994 seconds.
+[12/27/2026-09:38:01] [TRT] [I]   Calibrated batch 83 in 0.334901 seconds.
+[12/27/2026-09:38:02] [TRT] [I]   Calibrated batch 84 in 0.33414 seconds.
+[12/27/2026-09:38:02] [TRT] [I]   Calibrated batch 85 in 0.332491 seconds.
+[12/27/2026-09:38:02] [TRT] [I]   Calibrated batch 86 in 0.332462 seconds.
+[12/27/2026-09:38:03] [TRT] [I]   Calibrated batch 87 in 0.332179 seconds.
+[12/27/2026-09:38:03] [TRT] [I]   Calibrated batch 88 in 0.334468 seconds.
+[12/27/2026-09:38:03] [TRT] [I]   Calibrated batch 89 in 0.337128 seconds.
+[12/27/2026-09:38:04] [TRT] [I]   Calibrated batch 90 in 0.336757 seconds.
+[12/27/2026-09:38:04] [TRT] [I]   Calibrated batch 91 in 0.330743 seconds.
+[12/27/2026-09:38:04] [TRT] [I]   Calibrated batch 92 in 0.333817 seconds.
+[12/27/2026-09:38:05] [TRT] [I]   Calibrated batch 93 in 0.33085 seconds.
+[12/27/2026-09:38:05] [TRT] [I]   Calibrated batch 94 in 0.331042 seconds.
+[12/27/2026-09:38:05] [TRT] [I]   Calibrated batch 95 in 0.327301 seconds.
+[12/27/2026-09:38:06] [TRT] [I]   Calibrated batch 96 in 0.327702 seconds.
+[12/27/2026-09:38:06] [TRT] [I]   Calibrated batch 97 in 0.328259 seconds.
+[12/27/2026-09:38:06] [TRT] [I]   Calibrated batch 98 in 0.328366 seconds.
+[12/27/2026-09:38:07] [TRT] [I]   Calibrated batch 99 in 0.329482 seconds.
+[12/27/2026-09:38:07] [TRT] [I]   Calibrated batch 100 in 0.329773 seconds.
+[12/27/2026-09:38:07] [TRT] [I]   Calibrated batch 101 in 0.350841 seconds.
+[12/27/2026-09:38:08] [TRT] [I]   Calibrated batch 102 in 0.34301 seconds.
+[12/27/2026-09:38:08] [TRT] [I]   Calibrated batch 103 in 0.357397 seconds.
+[12/27/2026-09:38:09] [TRT] [I]   Calibrated batch 104 in 0.356972 seconds.
+[12/27/2026-09:38:09] [TRT] [I]   Calibrated batch 105 in 0.355407 seconds.
+[12/27/2026-09:38:09] [TRT] [I]   Calibrated batch 106 in 0.354607 seconds.
+[12/27/2026-09:38:10] [TRT] [I]   Calibrated batch 107 in 0.354231 seconds.
+[12/27/2026-09:38:10] [TRT] [I]   Calibrated batch 108 in 0.352572 seconds.
+[12/27/2026-09:38:10] [TRT] [I]   Calibrated batch 109 in 0.35184 seconds.
+[12/27/2026-09:38:11] [TRT] [I]   Calibrated batch 110 in 0.352711 seconds.
+[12/27/2026-09:38:11] [TRT] [I]   Calibrated batch 111 in 0.351635 seconds.
+[12/27/2026-09:38:11] [TRT] [I]   Calibrated batch 112 in 0.350969 seconds.
+[12/27/2026-09:38:12] [TRT] [I]   Calibrated batch 113 in 0.350666 seconds.
+[12/27/2026-09:38:12] [TRT] [I]   Calibrated batch 114 in 0.371041 seconds.
+[12/27/2026-09:38:12] [TRT] [I]   Calibrated batch 115 in 0.372236 seconds.
+[12/27/2026-09:38:13] [TRT] [I]   Calibrated batch 116 in 0.372205 seconds.
+[12/27/2026-09:38:13] [TRT] [I]   Calibrated batch 117 in 0.373228 seconds.
+[12/27/2026-09:38:14] [TRT] [I]   Calibrated batch 118 in 0.373843 seconds.
+[12/27/2026-09:38:14] [TRT] [I]   Calibrated batch 119 in 0.376289 seconds.
+[12/27/2026-09:38:14] [TRT] [I]   Calibrated batch 120 in 0.376473 seconds.
+[12/27/2026-09:38:15] [TRT] [I]   Calibrated batch 121 in 0.378718 seconds.
+[12/27/2026-09:38:15] [TRT] [I]   Calibrated batch 122 in 0.379984 seconds.
+[12/27/2026-09:38:16] [TRT] [I]   Calibrated batch 123 in 0.375827 seconds.
+[12/27/2026-09:38:16] [TRT] [I]   Calibrated batch 124 in 0.375081 seconds.
+[12/27/2026-09:38:16] [TRT] [I]   Calibrated batch 125 in 0.37153 seconds.
+[12/27/2026-09:38:17] [TRT] [I]   Calibrated batch 126 in 0.361849 seconds.
+[12/27/2026-09:38:17] [TRT] [I]   Calibrated batch 127 in 0.358072 seconds.
+[12/27/2026-09:38:17] [TRT] [I]   Calibrated batch 128 in 0.360898 seconds.
+[12/27/2026-09:38:18] [TRT] [I]   Calibrated batch 129 in 0.358882 seconds.
+[12/27/2026-09:38:18] [TRT] [I]   Calibrated batch 130 in 0.358305 seconds.
+[12/27/2026-09:38:18] [TRT] [I]   Calibrated batch 131 in 0.352945 seconds.
+[12/27/2026-09:38:19] [TRT] [I]   Calibrated batch 132 in 0.352924 seconds.
+[12/27/2026-09:38:19] [TRT] [I]   Calibrated batch 133 in 0.351118 seconds.
+[12/27/2026-09:38:20] [TRT] [I]   Calibrated batch 134 in 0.350253 seconds.
+[12/27/2026-09:38:20] [TRT] [I]   Calibrated batch 135 in 0.354586 seconds.
+[12/27/2026-09:38:20] [TRT] [I]   Calibrated batch 136 in 0.34933 seconds.
+[12/27/2026-09:38:21] [TRT] [I]   Calibrated batch 137 in 0.351975 seconds.
+[12/27/2026-09:38:21] [TRT] [I]   Calibrated batch 138 in 0.353272 seconds.
+[12/27/2026-09:38:21] [TRT] [I]   Calibrated batch 139 in 0.3515 seconds.
+[12/27/2026-09:38:22] [TRT] [I]   Calibrated batch 140 in 0.372836 seconds.
+[12/27/2026-09:38:22] [TRT] [I]   Calibrated batch 141 in 0.369102 seconds.
+[12/27/2026-09:38:22] [TRT] [I]   Calibrated batch 142 in 0.367099 seconds.
+[12/27/2026-09:38:23] [TRT] [I]   Calibrated batch 143 in 0.3656 seconds.
+[12/27/2026-09:38:23] [TRT] [I]   Calibrated batch 144 in 0.365916 seconds.
+[12/27/2026-09:38:24] [TRT] [I]   Calibrated batch 145 in 0.358751 seconds.
+[12/27/2026-09:38:24] [TRT] [I]   Calibrated batch 146 in 0.347081 seconds.
+[12/27/2026-09:38:24] [TRT] [I]   Calibrated batch 147 in 0.342172 seconds.
+[12/27/2026-09:38:25] [TRT] [I]   Calibrated batch 148 in 0.342067 seconds.
+[12/27/2026-09:38:25] [TRT] [I]   Calibrated batch 149 in 0.336658 seconds.
+[12/27/2026-09:38:25] [TRT] [I]   Calibrated batch 150 in 0.326936 seconds.
+[12/27/2026-09:38:26] [TRT] [I]   Calibrated batch 151 in 0.333765 seconds.
+[12/27/2026-09:38:26] [TRT] [I]   Calibrated batch 152 in 0.330108 seconds.
+[12/27/2026-09:38:26] [TRT] [I]   Calibrated batch 153 in 0.32726 seconds.
+[12/27/2026-09:38:27] [TRT] [I]   Calibrated batch 154 in 0.327201 seconds.
+[12/27/2026-09:38:27] [TRT] [I]   Calibrated batch 155 in 0.329339 seconds.
+[12/27/2026-09:38:27] [TRT] [I]   Calibrated batch 156 in 0.3269 seconds.
+[12/27/2026-09:38:28] [TRT] [I]   Calibrated batch 157 in 0.327821 seconds.
+[12/27/2026-09:38:28] [TRT] [I]   Calibrated batch 158 in 0.33025 seconds.
+[12/27/2026-09:38:28] [TRT] [I]   Calibrated batch 159 in 0.346113 seconds.
+[12/27/2026-09:38:29] [TRT] [I]   Calibrated batch 160 in 0.381871 seconds.
+[12/27/2026-09:38:29] [TRT] [I]   Calibrated batch 161 in 0.368795 seconds.
+[12/27/2026-09:38:30] [TRT] [I]   Calibrated batch 162 in 0.363152 seconds.
+[12/27/2026-09:38:30] [TRT] [I]   Calibrated batch 163 in 0.369828 seconds.
+[12/27/2026-09:38:30] [TRT] [I]   Calibrated batch 164 in 0.359103 seconds.
+[12/27/2026-09:38:31] [TRT] [I]   Calibrated batch 165 in 0.358536 seconds.
+[12/27/2026-09:38:31] [TRT] [I]   Calibrated batch 166 in 0.355121 seconds.
+[12/27/2026-09:38:31] [TRT] [I]   Calibrated batch 167 in 0.356714 seconds.
+[12/27/2026-09:38:32] [TRT] [I]   Calibrated batch 168 in 0.359818 seconds.
+[12/27/2026-09:38:32] [TRT] [I]   Calibrated batch 169 in 0.356376 seconds.
+[12/27/2026-09:38:33] [TRT] [I]   Calibrated batch 170 in 0.35977 seconds.
+[12/27/2026-09:38:33] [TRT] [I]   Calibrated batch 171 in 0.359121 seconds.
+[12/27/2026-09:38:33] [TRT] [I]   Calibrated batch 172 in 0.351904 seconds.
+[12/27/2026-09:38:34] [TRT] [I]   Calibrated batch 173 in 0.357929 seconds.
+[12/27/2026-09:38:34] [TRT] [I]   Calibrated batch 174 in 0.340311 seconds.
+[12/27/2026-09:38:34] [TRT] [I]   Calibrated batch 175 in 0.343514 seconds.
+[12/27/2026-09:38:35] [TRT] [I]   Calibrated batch 176 in 0.343735 seconds.
+[12/27/2026-09:38:35] [TRT] [I]   Calibrated batch 177 in 0.342277 seconds.
+[12/27/2026-09:38:35] [TRT] [I]   Calibrated batch 178 in 0.343898 seconds.
+[12/27/2026-09:38:36] [TRT] [I]   Calibrated batch 179 in 0.344437 seconds.
+[12/27/2026-09:38:36] [TRT] [I]   Calibrated batch 180 in 0.353534 seconds.
+[12/27/2026-09:38:36] [TRT] [I]   Calibrated batch 181 in 0.348314 seconds.
+[12/27/2026-09:38:37] [TRT] [I]   Calibrated batch 182 in 0.350409 seconds.
+[12/27/2026-09:38:37] [TRT] [I]   Calibrated batch 183 in 0.350062 seconds.
+[12/27/2026-09:38:37] [TRT] [I]   Calibrated batch 184 in 0.358219 seconds.
+[12/27/2026-09:38:38] [TRT] [I]   Calibrated batch 185 in 0.355011 seconds.
+[12/27/2026-09:38:38] [TRT] [I]   Calibrated batch 186 in 0.352543 seconds.
+[12/27/2026-09:38:39] [TRT] [I]   Calibrated batch 187 in 0.353025 seconds.
+[12/27/2026-09:38:39] [TRT] [I]   Calibrated batch 188 in 0.347994 seconds.
+[12/27/2026-09:38:39] [TRT] [I]   Calibrated batch 189 in 0.350476 seconds.
+[12/27/2026-09:38:40] [TRT] [I]   Calibrated batch 190 in 0.347772 seconds.
+[12/27/2026-09:38:40] [TRT] [I]   Calibrated batch 191 in 0.347776 seconds.
+[12/27/2026-09:38:40] [TRT] [I]   Calibrated batch 192 in 0.346903 seconds.
+[12/27/2026-09:38:41] [TRT] [I]   Calibrated batch 193 in 0.347486 seconds.
+[12/27/2026-09:38:41] [TRT] [I]   Calibrated batch 194 in 0.347255 seconds.
+[12/27/2026-09:38:41] [TRT] [I]   Calibrated batch 195 in 0.339765 seconds.
+[12/27/2026-09:38:42] [TRT] [I]   Calibrated batch 196 in 0.340731 seconds.
+[12/27/2026-09:38:42] [TRT] [I]   Calibrated batch 197 in 0.340503 seconds.
+[12/27/2026-09:38:42] [TRT] [I]   Calibrated batch 198 in 0.34052 seconds.
+[12/27/2026-09:38:43] [TRT] [I]   Calibrated batch 199 in 0.340402 seconds.
+[12/27/2026-09:38:43] [TRT] [I]   Calibrated batch 200 in 0.34193 seconds.
+[12/27/2026-09:38:43] [TRT] [I]   Calibrated batch 201 in 0.343161 seconds.
+[12/27/2026-09:38:44] [TRT] [I]   Calibrated batch 202 in 0.345291 seconds.
+[12/27/2026-09:38:44] [TRT] [I]   Calibrated batch 203 in 0.344123 seconds.
+[12/27/2026-09:38:45] [TRT] [I]   Calibrated batch 204 in 0.346137 seconds.
+[12/27/2026-09:38:45] [TRT] [I]   Calibrated batch 205 in 0.34895 seconds.
+[12/27/2026-09:38:45] [TRT] [I]   Calibrated batch 206 in 0.345969 seconds.
+[12/27/2026-09:38:46] [TRT] [I]   Calibrated batch 207 in 0.348347 seconds.
+[12/27/2026-09:38:46] [TRT] [I]   Calibrated batch 208 in 0.35347 seconds.
+[12/27/2026-09:38:46] [TRT] [I]   Calibrated batch 209 in 0.353949 seconds.
+[12/27/2026-09:38:47] [TRT] [I]   Calibrated batch 210 in 0.357095 seconds.
+[12/27/2026-09:38:47] [TRT] [I]   Calibrated batch 211 in 0.352314 seconds.
+[12/27/2026-09:38:47] [TRT] [I]   Calibrated batch 212 in 0.353698 seconds.
+[12/27/2026-09:38:48] [TRT] [I]   Calibrated batch 213 in 0.35096 seconds.
+[12/27/2026-09:38:48] [TRT] [I]   Calibrated batch 214 in 0.35164 seconds.
+[12/27/2026-09:38:48] [TRT] [I]   Calibrated batch 215 in 0.352585 seconds.
+[12/27/2026-09:38:49] [TRT] [I]   Calibrated batch 216 in 0.350899 seconds.
+[12/27/2026-09:38:49] [TRT] [I]   Calibrated batch 217 in 0.353771 seconds.
+[12/27/2026-09:38:49] [TRT] [I]   Calibrated batch 218 in 0.350743 seconds.
+[12/27/2026-09:38:50] [TRT] [I]   Calibrated batch 219 in 0.353511 seconds.
+[12/27/2026-09:38:50] [TRT] [I]   Calibrated batch 220 in 0.352149 seconds.
+[12/27/2026-09:38:51] [TRT] [I]   Calibrated batch 221 in 0.353666 seconds.
+[12/27/2026-09:38:51] [TRT] [I]   Calibrated batch 222 in 0.352614 seconds.
+[12/27/2026-09:38:51] [TRT] [I]   Calibrated batch 223 in 0.357538 seconds.
+[12/27/2026-09:38:52] [TRT] [I]   Calibrated batch 224 in 0.353086 seconds.
+[12/27/2026-09:38:52] [TRT] [I]   Calibrated batch 225 in 0.354547 seconds.
+[12/27/2026-09:38:52] [TRT] [I]   Calibrated batch 226 in 0.355577 seconds.
+[12/27/2026-09:38:53] [TRT] [I]   Calibrated batch 227 in 0.351905 seconds.
+[12/27/2026-09:38:53] [TRT] [I]   Calibrated batch 228 in 0.355032 seconds.
+[12/27/2026-09:38:53] [TRT] [I]   Calibrated batch 229 in 0.356242 seconds.
+[12/27/2026-09:38:54] [TRT] [I]   Calibrated batch 230 in 0.355247 seconds.
+[12/27/2026-09:38:54] [TRT] [I]   Calibrated batch 231 in 0.359858 seconds.
+[12/27/2026-09:38:55] [TRT] [I]   Calibrated batch 232 in 0.359288 seconds.
+[12/27/2026-09:38:55] [TRT] [I]   Calibrated batch 233 in 0.359555 seconds.
+[12/27/2026-09:38:55] [TRT] [I]   Calibrated batch 234 in 0.364866 seconds.
+[12/27/2026-09:38:55] [TRT] [I]   Post Processing Calibration data in 0.0149838 seconds.
+[12/27/2026-09:38:55] [TRT] [I] Calibration completed in 110.68 seconds.
+[12/27/2026-09:38:55] [TRT] [I] Writing Calibration Cache for calibrator: 0
+[12/27/2026-09:38:55] [TRT] [W] Missing scale and zero-point for tensor /decoder/Concat_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/27/2026-09:38:55] [TRT] [W] Missing scale and zero-point for tensor /decoder/Concat_1_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/27/2026-09:38:55] [TRT] [W] Missing scale and zero-point for tensor /decoder/Concat_2_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/27/2026-09:38:55] [TRT] [W] Missing scale and zero-point for tensor /decoder/Concat_3_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/27/2026-09:38:55] [TRT] [W] Missing scale and zero-point for tensor /decoder/Concat_4_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/27/2026-09:38:55] [TRT] [W] Missing scale and zero-point for tensor /decoder/Concat_5_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/27/2026-09:38:56] [TRT] [I] ---------- Layers Running on DLA ----------
+[12/27/2026-09:38:56] [TRT] [I] ---------- Layers Running on GPU ----------
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /encoder/stages.0/stages.0.0/convs/convs.0/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /encoder/stages.0/stages.0.0/convs/convs.0/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/encoder/stages.0/stages.0.0/convs/convs.0/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /encoder/stages.1/stages.1.0/convs/convs.0/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /encoder/stages.1/stages.1.0/convs/convs.0/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/encoder/stages.1/stages.1.0/convs/convs.0/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /encoder/stages.2/stages.2.0/convs/convs.0/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /encoder/stages.2/stages.2.0/convs/convs.0/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/encoder/stages.2/stages.2.0/convs/convs.0/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /encoder/stages.2/stages.2.0/convs/convs.1/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /encoder/stages.2/stages.2.0/convs/convs.1/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /encoder/stages.3/stages.3.0/convs/convs.0/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /encoder/stages.3/stages.3.0/convs/convs.0/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/encoder/stages.3/stages.3.0/convs/convs.0/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /encoder/stages.3/stages.3.0/convs/convs.1/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /encoder/stages.3/stages.3.0/convs/convs.1/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /encoder/stages.4/stages.4.0/convs/convs.0/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /encoder/stages.4/stages.4.0/convs/convs.0/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/encoder/stages.4/stages.4.0/convs/convs.0/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /encoder/stages.4/stages.4.0/convs/convs.1/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /encoder/stages.4/stages.4.0/convs/convs.1/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /encoder/stages.5/stages.5.0/convs/convs.0/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/encoder/stages.5/stages.5.0/convs/convs.0/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /encoder/stages.6/stages.6.0/convs/convs.0/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/encoder/stages.6/stages.6.0/convs/convs.0/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /encoder/stages.6/stages.6.0/convs/convs.1/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /encoder/stages.6/stages.6.0/convs/convs.1/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/encoder/stages.6/stages.6.0/convs/convs.1/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] DECONVOLUTION: /decoder/transpconvs.0/ConvTranspose
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] COPY: /encoder/stages.5/stages.5.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /decoder/stages.0/convs/convs.0/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /decoder/stages.0/convs/convs.0/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/decoder/stages.0/convs/convs.0/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /decoder/stages.0/convs/convs.1/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /decoder/stages.0/convs/convs.1/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/decoder/stages.0/convs/convs.1/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] DECONVOLUTION: /decoder/transpconvs.1/ConvTranspose
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] COPY: /encoder/stages.4/stages.4.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /decoder/stages.1/convs/convs.0/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /decoder/stages.1/convs/convs.0/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /decoder/stages.1/convs/convs.1/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /decoder/stages.1/convs/convs.1/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/decoder/stages.1/convs/convs.1/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] DECONVOLUTION: /decoder/transpconvs.2/ConvTranspose
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] COPY: /encoder/stages.3/stages.3.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /decoder/stages.2/convs/convs.0/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /decoder/stages.2/convs/convs.0/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /decoder/stages.2/convs/convs.1/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /decoder/stages.2/convs/convs.1/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/decoder/stages.2/convs/convs.1/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] DECONVOLUTION: /decoder/transpconvs.3/ConvTranspose
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] COPY: /encoder/stages.2/stages.2.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /decoder/stages.3/convs/convs.0/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /decoder/stages.3/convs/convs.0/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /decoder/stages.3/convs/convs.1/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /decoder/stages.3/convs/convs.1/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/decoder/stages.3/convs/convs.1/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] DECONVOLUTION: /decoder/transpconvs.4/ConvTranspose
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] COPY: /encoder/stages.1/stages.1.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /decoder/stages.4/convs/convs.0/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /decoder/stages.4/convs/convs.0/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/decoder/stages.4/convs/convs.0/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /decoder/stages.4/convs/convs.1/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /decoder/stages.4/convs/convs.1/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/decoder/stages.4/convs/convs.1/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] DECONVOLUTION: /decoder/transpconvs.5/ConvTranspose
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] COPY: /encoder/stages.0/stages.0.0/convs/convs.1/all_modules/nonlin/LeakyRelu_output_0 copy
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /decoder/stages.5/convs/convs.0/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /decoder/stages.5/convs/convs.0/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/decoder/stages.5/convs/convs.0/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /decoder/stages.5/convs/convs.1/all_modules/conv/Conv
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] PLUGIN_V2: /decoder/stages.5/convs/convs.1/all_modules/norm/InstanceNormalization
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] POINTWISE: PWN(/decoder/stages.5/convs/convs.1/all_modules/nonlin/LeakyRelu)
+[12/27/2026-09:38:56] [TRT] [I] [GpuLayer] CONVOLUTION: /decoder/seg_layers.5/Conv
+[12/27/2026-09:38:56] [TRT] [I] [MemUsageChange] Init cuBLAS/cuBLASLt: CPU +0, GPU +0, now: CPU 1723, GPU 5147 (MiB)
+[12/27/2026-09:38:56] [TRT] [I] [MemUsageChange] Init cuDNN: CPU +1, GPU +0, now: CPU 1724, GPU 5147 (MiB)
+[12/27/2026-09:38:56] [TRT] [I] Local timing cache in use. Profiling results in this builder pass will not be stored.
+[12/27/2026-09:46:11] [TRT] [W] Tactic Device request: 2108MB Available: 1612MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:46:12] [TRT] [W] Skipping tactic 3 due to insufficient memory on requested size of 2108 detected for tactic 0x0000000000000004.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:46:12] [TRT] [W] Tactic Device request: 2108MB Available: 1690MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:46:12] [TRT] [W] Skipping tactic 9 due to insufficient memory on requested size of 2108 detected for tactic 0x000000000000003c.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:46:13] [TRT] [W] Tactic Device request: 2102MB Available: 1690MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:46:13] [TRT] [W] Skipping tactic 3 due to insufficient memory on requested size of 2102 detected for tactic 0x0000000000000004.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:46:13] [TRT] [W] Tactic Device request: 2102MB Available: 1690MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:46:13] [TRT] [W] Skipping tactic 8 due to insufficient memory on requested size of 2102 detected for tactic 0x000000000000003c.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:46:18] [TRT] [W] Tactic Device request: 2103MB Available: 1699MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:46:18] [TRT] [W] Skipping tactic 3 due to insufficient memory on requested size of 2103 detected for tactic 0x0000000000000004.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:46:18] [TRT] [W] Tactic Device request: 2103MB Available: 1699MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:46:18] [TRT] [W] Skipping tactic 9 due to insufficient memory on requested size of 2103 detected for tactic 0x000000000000003c.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:46:19] [TRT] [W] Tactic Device request: 2099MB Available: 1699MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:46:19] [TRT] [W] Skipping tactic 3 due to insufficient memory on requested size of 2099 detected for tactic 0x0000000000000004.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:46:19] [TRT] [W] Tactic Device request: 2099MB Available: 1699MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:46:19] [TRT] [W] Skipping tactic 8 due to insufficient memory on requested size of 2099 detected for tactic 0x000000000000003c.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:46:25] [TRT] [W] Tactic Device request: 2125MB Available: 1704MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:46:25] [TRT] [W] Skipping tactic 3 due to insufficient memory on requested size of 2125 detected for tactic 0x0000000000000004.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:46:25] [TRT] [W] Tactic Device request: 2125MB Available: 1704MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:46:25] [TRT] [W] Skipping tactic 9 due to insufficient memory on requested size of 2125 detected for tactic 0x000000000000003c.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:46:26] [TRT] [W] Tactic Device request: 2124MB Available: 1704MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:46:26] [TRT] [W] Skipping tactic 3 due to insufficient memory on requested size of 2124 detected for tactic 0x0000000000000004.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:46:26] [TRT] [W] Tactic Device request: 2124MB Available: 1704MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:46:26] [TRT] [W] Skipping tactic 8 due to insufficient memory on requested size of 2124 detected for tactic 0x000000000000003c.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:46:35] [TRT] [W] Tactic Device request: 2190MB Available: 1637MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:46:35] [TRT] [W] Skipping tactic 3 due to insufficient memory on requested size of 2190 detected for tactic 0x0000000000000004.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+NvMapMemAllocInternalTagged: 1074810371 error 12
+NvMapMemHandleAlloc: error 0
+[12/27/2026-09:46:36] [TRT] [W] Tactic Device request: 2190MB Available: 1654MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:46:36] [TRT] [W] Skipping tactic 9 due to insufficient memory on requested size of 2190 detected for tactic 0x000000000000003c.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:46:37] [TRT] [W] Tactic Device request: 2190MB Available: 1640MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:46:37] [TRT] [W] Skipping tactic 3 due to insufficient memory on requested size of 2190 detected for tactic 0x0000000000000004.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:46:38] [TRT] [W] Tactic Device request: 2190MB Available: 1640MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:46:38] [TRT] [W] Skipping tactic 8 due to insufficient memory on requested size of 2190 detected for tactic 0x000000000000003c.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+NvMapMemAllocInternalTagged: 1074810371 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1074810371 error 12
+NvMapMemHandleAlloc: error 0
+[12/27/2026-09:47:30] [TRT] [W] Tactic Device request: 2182MB Available: 1651MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:47:30] [TRT] [W] Skipping tactic 4 due to insufficient memory on requested size of 2182 detected for tactic 0x0000000000000005.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:47:31] [TRT] [W] Tactic Device request: 2182MB Available: 1649MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:47:31] [TRT] [W] Skipping tactic 10 due to insufficient memory on requested size of 2182 detected for tactic 0x000000000000003d.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:47:32] [TRT] [W] Tactic Device request: 2182MB Available: 1646MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:47:32] [TRT] [W] Skipping tactic 4 due to insufficient memory on requested size of 2182 detected for tactic 0x0000000000000005.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:47:33] [TRT] [W] Tactic Device request: 2182MB Available: 1656MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:47:33] [TRT] [W] Skipping tactic 9 due to insufficient memory on requested size of 2182 detected for tactic 0x000000000000003d.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:47:57] [TRT] [W] Tactic Device request: 4380MB Available: 1646MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:47:57] [TRT] [W] Skipping tactic 3 due to insufficient memory on requested size of 4380 detected for tactic 0x0000000000000004.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:47:57] [TRT] [W] Tactic Device request: 2184MB Available: 1646MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:47:57] [TRT] [W] Skipping tactic 4 due to insufficient memory on requested size of 2184 detected for tactic 0x0000000000000005.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:47:57] [TRT] [W] Tactic Device request: 4380MB Available: 1646MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:47:57] [TRT] [W] Skipping tactic 9 due to insufficient memory on requested size of 4380 detected for tactic 0x000000000000003c.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:47:57] [TRT] [W] Tactic Device request: 2184MB Available: 1646MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:47:57] [TRT] [W] Skipping tactic 10 due to insufficient memory on requested size of 2184 detected for tactic 0x000000000000003d.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:48:00] [TRT] [W] Tactic Device request: 4379MB Available: 1648MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:48:00] [TRT] [W] Skipping tactic 3 due to insufficient memory on requested size of 4379 detected for tactic 0x0000000000000004.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:48:00] [TRT] [W] Tactic Device request: 2183MB Available: 1648MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:48:00] [TRT] [W] Skipping tactic 4 due to insufficient memory on requested size of 2183 detected for tactic 0x0000000000000005.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:48:00] [TRT] [W] Tactic Device request: 4379MB Available: 1648MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:48:00] [TRT] [W] Skipping tactic 8 due to insufficient memory on requested size of 4379 detected for tactic 0x000000000000003c.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:48:00] [TRT] [W] Tactic Device request: 2183MB Available: 1648MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:48:00] [TRT] [W] Skipping tactic 9 due to insufficient memory on requested size of 2183 detected for tactic 0x000000000000003d.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:48:19] [TRT] [W] Tactic Device request: 4249MB Available: 1663MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:48:19] [TRT] [W] Skipping tactic 3 due to insufficient memory on requested size of 4249 detected for tactic 0x0000000000000004.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:48:19] [TRT] [W] Tactic Device request: 4249MB Available: 1663MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:48:19] [TRT] [W] Skipping tactic 9 due to insufficient memory on requested size of 4249 detected for tactic 0x000000000000003c.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:48:21] [TRT] [W] Tactic Device request: 4247MB Available: 1653MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:48:21] [TRT] [W] Skipping tactic 3 due to insufficient memory on requested size of 4247 detected for tactic 0x0000000000000004.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:48:21] [TRT] [W] Tactic Device request: 4247MB Available: 1653MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:48:21] [TRT] [W] Skipping tactic 8 due to insufficient memory on requested size of 4247 detected for tactic 0x000000000000003c.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:48:29] [TRT] [W] Tactic Device request: 4203MB Available: 1652MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:48:29] [TRT] [W] Skipping tactic 3 due to insufficient memory on requested size of 4203 detected for tactic 0x0000000000000004.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:48:29] [TRT] [W] Tactic Device request: 4203MB Available: 1651MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:48:29] [TRT] [W] Skipping tactic 9 due to insufficient memory on requested size of 4203 detected for tactic 0x000000000000003c.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:48:31] [TRT] [W] Tactic Device request: 4198MB Available: 1652MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:48:31] [TRT] [W] Skipping tactic 3 due to insufficient memory on requested size of 4198 detected for tactic 0x0000000000000004.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:48:31] [TRT] [W] Tactic Device request: 4198MB Available: 1653MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:48:31] [TRT] [W] Skipping tactic 8 due to insufficient memory on requested size of 4198 detected for tactic 0x000000000000003c.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:48:36] [TRT] [W] Tactic Device request: 4211MB Available: 1661MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:48:36] [TRT] [W] Skipping tactic 3 due to insufficient memory on requested size of 4211 detected for tactic 0x0000000000000004.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:48:36] [TRT] [W] Tactic Device request: 4211MB Available: 1661MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:48:36] [TRT] [W] Skipping tactic 9 due to insufficient memory on requested size of 4211 detected for tactic 0x000000000000003c.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:48:38] [TRT] [W] Tactic Device request: 4202MB Available: 1660MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:48:38] [TRT] [W] Skipping tactic 3 due to insufficient memory on requested size of 4202 detected for tactic 0x0000000000000004.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:48:38] [TRT] [W] Tactic Device request: 4202MB Available: 1660MB. Device memory is insufficient to use tactic.
+[12/27/2026-09:48:38] [TRT] [W] Skipping tactic 8 due to insufficient memory on requested size of 4202 detected for tactic 0x000000000000003c.
+Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[12/27/2026-09:48:53] [TRT] [I] Total Activation Memory: 7427775488
+[12/27/2026-09:48:53] [TRT] [I] Detected 1 inputs and 1 output network tensors.
+[12/27/2026-09:48:59] [TRT] [I] Total Host Persistent Memory: 96960
+[12/27/2026-09:48:59] [TRT] [I] Total Device Persistent Memory: 2074624
+[12/27/2026-09:48:59] [TRT] [I] Total Scratch Memory: 4096
+[12/27/2026-09:48:59] [TRT] [I] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 37 MiB, GPU 1204 MiB
+[12/27/2026-09:48:59] [TRT] [I] [BlockAssignment] Started assigning block shifts. This will take 167 steps to complete.
+[12/27/2026-09:48:59] [TRT] [I] [BlockAssignment] Algorithm ShiftNTopDown took 38.3222ms to assign 9 blocks to 167 nodes requiring 29350400 bytes.
+[12/27/2026-09:48:59] [TRT] [I] Total Activation Memory: 29350400
+[12/27/2026-09:49:00] [TRT] [I] [MemUsageChange] Init cuBLAS/cuBLASLt: CPU +0, GPU -1, now: CPU 1767, GPU 5272 (MiB)
+[12/27/2026-09:49:00] [TRT] [I] [MemUsageChange] Init cuDNN: CPU +0, GPU +0, now: CPU 1767, GPU 5272 (MiB)
+[12/27/2026-09:49:00] [TRT] [W] TensorRT encountered issues when converting weights between types and that could affect accuracy.
+[12/27/2026-09:49:00] [TRT] [W] If this is not the desired behavior, please modify the weights or retrain with regularization to adjust the magnitude of the weights.
+[12/27/2026-09:49:00] [TRT] [W] Check verbose logs for the list of affected weights.
+[12/27/2026-09:49:00] [TRT] [W] - 61 weights are affected by this issue: Detected subnormal FP16 values.
+[12/27/2026-09:49:00] [TRT] [W] - 42 weights are affected by this issue: Detected values less than smallest positive FP16 subnormal value and converted them to the FP16 minimum subnormalized value.
+[12/27/2026-09:49:00] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in building engine: CPU +32, GPU +65, now: CPU 32, GPU 65 (MiB)
+Calibrador IInt8LegacyCalibrator: 235 parches, shape (1, 1, 320, 320)
+INT8+FP16 | TensorRT 8.5.2.2 | algoritmo percentile | tag percentil_fp16
+  calibrando 100/235
+  calibrando 200/235
+  calibrando 235/235
+Cache guardada en calib_percentil_fp16.cache
+Engine guardado: model_int8_percentil_fp16.engine (32.9 MiB) en 716 s

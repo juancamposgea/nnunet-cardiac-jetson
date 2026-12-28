@@ -1,0 +1,9 @@
+3003 muestras de tegrastats (2026-12-27 09:35:24 -> 2026-12-27 10:01:17)
+
+          precision  n_muestras  pot_media_W  pot_max_W  pot_cpu_gpu_cv_W  pot_soc_W  gpu_media_pct  temp_media_C duracion_s  pot_sobre_reposo_W
+             reposo          39         5.17       5.77              0.72       1.43            0.0          42.3                           0.00
+      fp16_articulo         296         7.88      15.13              2.80       1.68           16.8          44.9     153.07                2.71
+     int8_percentil         291         7.49      14.19              2.48       1.65           12.7          44.2     150.23                2.32
+int8_percentil_fp16         292         7.48      14.19              2.49       1.65           13.5          44.9     150.92                2.31
+
+Guardado: potencia_dic.csv

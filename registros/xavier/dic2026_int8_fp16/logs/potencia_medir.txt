@@ -1,0 +1,21 @@
+[12/27/2026-09:52:03] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+556 volumenes en la carpeta -> se usan 50 (1 de cada 11) por precision
+
+Reposo de 20 s (no toques nada) ...
+
+=== fp16_articulo: /mnt/ssd/juan/despliegue/model_fp16.engine ===
+  25/50
+  50/50
+  ventana 12-27-2026 09:52:29 -> 12-27-2026 09:55:02 (153.1 s, 3.061 s/volumen)
+
+=== int8_percentil: /mnt/ssd/juan/despliegue/dic2026/model_int8_orig_percentil.engine ===
+  25/50
+  50/50
+  ventana 12-27-2026 09:55:28 -> 12-27-2026 09:57:58 (150.2 s, 3.005 s/volumen)
+
+=== int8_percentil_fp16: model_int8_percentil_fp16.engine ===
+  25/50
+  50/50
+  ventana 12-27-2026 09:58:25 -> 12-27-2026 10:00:56 (150.9 s, 3.018 s/volumen)
+
+Ventanas guardadas en ventanas_potencia_dic.json. Ahora para tegrastats (Ctrl+C) y ejecuta el paso 4.

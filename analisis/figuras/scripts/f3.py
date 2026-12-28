@@ -20,7 +20,7 @@ def fig_volumen():
     fig,axes=plt.subplots(2,3,figsize=(W2,4.5))
     for ax,p in zip(axes.flat,pacs):
         n=len(V['fp32'][p]); x=list(range(n))
-        for k,c,lw,lab,z in (('colab',C_REF,1.0,"Predictor de referencia (T4)",2),('fp32',C_FP32,1.3,"FP32 / FP16",3),('int8',C_INT8,1.3,"INT8",3)):
+        for k,c,lw,lab,z in (('colab',C_REF,1.0,"Reference predictor (T4)",2),('fp32',C_FP32,1.3,"FP32 / FP16",3),('int8',C_INT8,1.3,"INT8",3)):
             y=[V[k][p][i] for i in x]; ax.plot(x,y,color=c,linewidth=lw,label=lab,zorder=z,linestyle="-" if k!='colab' else (0,(4,1.5)))
             if k!='colab':
                 for idx in (int(np.argmax(y)),int(np.argmin(y))):
@@ -28,13 +28,13 @@ def fig_volumen():
         y=[V['fp32'][p][i] for i in x]
         for idx in (int(np.argmax(y)),int(np.argmin(y))):
             ax.axvspan(idx-1,idx+1,color=C_FP32,alpha=0.10,linewidth=0)
-        ex=EXP[p]; ax.plot(list(ex),list(ex.values()),ls="",marker="D",ms=4.5,color=C_EXP,zorder=6,label="Experto (2 instantes)",clip_on=False)
+        ex=EXP[p]; ax.plot(list(ex),list(ex.values()),ls="",marker="D",ms=4.5,color=C_EXP,zorder=6,label="Expert (2 frames)",clip_on=False)
         fe_i=(max(y)-min(y))/max(y)*100
         yi=[V['int8'][p][i] for i in x]; fe8=(max(yi)-min(yi))/max(yi)*100
-        ax.set_title(f"{p}\nFE: experto {med[p]:.1f} %\nFP32 {fe_i:.1f} % · INT8 {fe8:.1f} %",fontsize=9,pad=4,linespacing=1.1)
+        ax.set_title(f"{p}\nEF: expert {med[p]:.1f}%\nFP32 {fe_i:.1f}% · INT8 {fe8:.1f}%",fontsize=9,pad=4,linespacing=1.1)
         grid(ax); ax.set_xlim(-0.5,n-0.5); ax.set_ylim(0,None)
-    for ax in axes[1]: ax.set_xlabel("Instante del ciclo cardiaco")
-    for ax in axes[:,0]: ax.set_ylabel("Volumen del VI (ml)")
+    for ax in axes[1]: ax.set_xlabel("Frame of the cardiac cycle")
+    for ax in axes[:,0]: ax.set_ylabel("LV volume (mL)")
     h,l=axes[0,0].get_legend_handles_labels()
     fig.legend(h,l,loc="upper center",ncol=4,handlelength=1.8,columnspacing=1.5,borderaxespad=0.1)
     fig.subplots_adjust(left=0.07,right=0.99,top=0.82,bottom=0.09,wspace=0.22,hspace=0.62)
@@ -53,16 +53,15 @@ def fig_mecanismo():
     ax.fill_between(lim,lim,[lim[0]]*2,color=C_INT8,alpha=0.07,linewidth=0)
     ax.scatter(e_max,e_min,s=14,color=C_INT8,alpha=0.8,linewidths=0,zorder=3)
     ax.set_xlim(lim); ax.set_ylim(lim); ax.set_aspect("equal"); grid(ax); grid(ax,'x')
-    ax.set_xlabel("Pérdida de volumen máximo (%)"); ax.set_ylabel("Pérdida de volumen mínimo (%)")
+    ax.set_xlabel("Loss of maximum volume (%)"); ax.set_ylabel("Loss of minimum volume (%)")
     nb=sum(a<b for a,b in zip(e_min,e_max))
-    ax.text(-2,-58,f"el mínimo pierde más\nen {nb} de 32 pacientes",ha="right",va="bottom",fontsize=9,color=C_INT8)
     # derecha: dFE medido frente a FE del paciente + sensibilidad
     bx.axhline(0,color="#888888",linewidth=0.7)
-    bx.scatter(fe32,d,s=14,color=C_INT8,alpha=0.8,linewidths=0,zorder=3,label="Pacientes de test")
+    bx.scatter(fe32,d,s=14,color=C_INT8,alpha=0.8,linewidths=0,zorder=3,label="Test patients")
     xx=np.linspace(20,85,50); k=st.median(e_max)-st.median(e_min)
-    bx.plot(xx,(1-xx/100)*k,color=TINTA,linewidth=1.0,label=f"$(1-\\mathrm{{FE}})\\cdot{k:.1f}$ pp")
+    bx.plot(xx,(1-xx/100)*k,color=TINTA,linewidth=1.0,label=f"$(1-\\mathrm{{EF}})\\cdot{k:.1f}$ pp")
     for u in (40,50): bx.axvline(u,color="#bbbbbb",linewidth=0.6,linestyle=(0,(2,2)))
-    bx.set_xlabel("FE del paciente con FP32 (%)"); bx.set_ylabel("Cambio de FE con INT8 (pp)"); grid(bx); bx.set_xlim(20,85)
+    bx.set_xlabel("Patient EF with FP32 (%)"); bx.set_ylabel("EF change with INT8 (pp)"); grid(bx); bx.set_xlim(20,85); bx.set_ylim(-7,25)
     bx.legend(loc="upper right",handlelength=1.4,borderaxespad=0.2,fontsize=9)
     panel(ax,"a",x=-0.16); panel(bx,"b",x=-0.14)
     fig.subplots_adjust(left=0.11,right=0.99,top=0.91,bottom=0.17,wspace=0.38)
@@ -75,7 +74,7 @@ def fig_mecanismo():
 # ---------- fig_capas
 def fig_capas():
     YS=[0,1,2,3.5,4.5,5.5]; cats=["Convoluciones","Normalizacion + activacion","Reformateo y copias"]
-    labs=["Convoluciones","Normalización + activación","Reformateo y copias"]; cols=[C_MOT,C_FP16,C_HOST]; hts=["","","////"]
+    labs=["Convolutions","Normalization + activation","Reformatting and copies"]; cols=[C_MOT,C_FP16,C_HOST]; hts=["","","////"]
     M=[]
     for f in ('orin_perfil_resumen.csv','xavier_perfil_resumen.csv'):
         R=rd(f)
@@ -89,7 +88,7 @@ def fig_capas():
         left+=M[:,j]
     for y,t in zip(YS,left): ax.text(t+0.8,y,f"{t:.2f} ms",va="center",fontsize=9,fontweight="bold")
     ax.set_yticks(YS); ax.set_yticklabels(["FP32","FP16","INT8"]*2,color=TINTA); ax.invert_yaxis(); ax.set_xlim(0,68); grid(ax,'x')
-    ax.set_xlabel("Latencia del motor por inferencia (ms)")
+    ax.set_xlabel("Engine latency per inference (ms)")
     ax.text(-0.115,1,"Orin Nano",rotation=90,va="center",ha="center",fontweight="bold",transform=ax.get_yaxis_transform())
     ax.text(-0.115,4.5,"Xavier NX",rotation=90,va="center",ha="center",fontweight="bold",transform=ax.get_yaxis_transform())
     fig.legend(loc="upper center",ncol=3,handlelength=1.3,columnspacing=1.2,borderaxespad=0.1)
@@ -102,13 +101,13 @@ def fig_energia():
     pot=[10.72,9.38,9.11,11.53,8.74,8.31]; t=[44.17,37.71,37.58,88.60,63.98,61.67]; ene=[p*x for p,x in zip(pot,t)]; rep=[6.49,5.47]
     cols=[C_FP32,C_FP16,C_INT8]*2
     fig,(ax,bx)=plt.subplots(1,2,figsize=(W1,2.15))
-    for a,v,lab,lim,fmt in ((ax,pot,"Potencia media en carga (W)",14.5,"{:.2f}"),(bx,ene,"Energía por estudio (J)",1230,"{:.0f}")):
+    for a,v,lab,lim,fmt in ((ax,pot,"Mean power under load (W)",14.5,"{:.2f}"),(bx,ene,"Energy per study (J)",1230,"{:.0f}")):
         a.barh(YS,v,height=0.74,color=cols,edgecolor="white",linewidth=1)
         for y,x in zip(YS,v): a.text(x+lim*0.015,y,fmt.format(x),va="center",fontsize=9,fontweight="bold")
         a.set_yticks(YS); a.set_yticklabels(["FP32","FP16","INT8"]*2,color=TINTA); a.invert_yaxis(); a.set_xlim(0,lim); a.set_xlabel(lab); grid(a,'x')
     for val,(y0,y1) in zip(rep,((0,2),(3.5,5.5))):
         ax.plot([val,val],[y0-0.42,y1+0.42],color=TINTA,linewidth=0.9,linestyle=(0,(2,2)))
-    ax.text(rep[0]-0.25,-0.62,"reposo",fontsize=9,color=TINTA,ha="center",va="bottom")
+    ax.text(rep[0]-0.25,-0.62,"idle",fontsize=9,color=TINTA,ha="center",va="bottom")
     ax.text(-0.24,1,"Orin Nano",rotation=90,va="center",ha="center",fontweight="bold",transform=ax.get_yaxis_transform())
     ax.text(-0.24,4.5,"Xavier NX",rotation=90,va="center",ha="center",fontweight="bold",transform=ax.get_yaxis_transform())
     bx.set_yticklabels([])
@@ -118,26 +117,24 @@ def fig_energia():
 
 # ---------- fig_decision
 def fig_decision():
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
     pts=[("Orin FP32",0.8728,44.17,474,C_ORIN,"o",C_FP32),("Orin FP16",0.8729,37.71,354,C_ORIN,"o",C_FP16),("Orin INT8",0.8133,37.58,342,C_ORIN,"o",C_INT8),
          ("Xavier FP32",0.8728,88.60,1022,C_XAV,"^",C_FP32),("Xavier FP16",0.8728,63.98,559,C_XAV,"^",C_FP16),("Xavier INT8",0.8055,61.67,513,C_XAV,"^",C_INT8)]
-    fig,(ax,bx)=plt.subplots(1,2,figsize=(W1,2.4),sharey=True)
-    for a,k,lab,lim in ((ax,2,"Tiempo por estudio (s)",(25,100)),(bx,3,"Energía por estudio (J)",(250,1150))):
+    fig,(ax,bx)=plt.subplots(1,2,figsize=(W1,2.75),sharey=True)
+    for a,k,lab,lim in ((ax,2,"Time per study (s)",(25,100)),(bx,3,"Energy per study (J)",(250,1150))):
         a.axhline(0.887,color=C_REF,linewidth=0.9,linestyle=(0,(4,2)))
-        a.axhspan(0.79,0.84,color=C_INT8,alpha=0.06,linewidth=0)
         for p in pts:
-            a.plot(p[k],p[1],marker=p[5],ms=7,mfc=p[6],mec="white",mew=0.9,zorder=4,ls="")
+            a.plot(p[k],p[1],marker=p[5],ms=8,mfc=p[6],mec="white",mew=0.9,zorder=4,ls="")
         a.set_xlim(lim); a.set_ylim(0.79,0.90); a.set_xlabel(lab); grid(a); grid(a,'x')
-    ax.text(99,0.8885,"predictor de referencia (T4): 0.887",ha="right",va="bottom",fontsize=9,color="#555555")
-    ax.set_ylabel("Dice medio frente al experto")
-    off={"Orin FP32":(2,-13,"left"),"Orin FP16":(0,7,"center"),"Orin INT8":(6,2,"left"),"Xavier FP32":(0,7,"center"),"Xavier FP16":(4,7,"left"),"Xavier INT8":(6,2,"left")}
-    for a,k in ((ax,2),(bx,3)):
-        for p in pts:
-            dx,dy,ha=off[p[0]]
-            if p[0]=="Xavier FP16" and k==2: dx,ha=0,"center"
-            a.annotate(p[0],(p[k],p[1]),xytext=(dx,dy),textcoords="offset points",fontsize=9,ha=ha,color=TINTA)
-    bx.text(1140,0.792,"INT8: −0.06 a −0.07 de Dice",ha="right",va="bottom",fontsize=9,color=C_INT8)
+    ax.set_ylabel("Mean Dice against the expert")
+    mk=lambda m,t: Line2D([],[],ls="",marker=m,ms=7,mfc="#555555",mec="white",label=t)
+    h1=[Patch(fc=PREC[e][1],label=PREC[e][0]) for e in ("fp32","fp16","int8")]
+    h2=[mk("o","Orin Nano"),mk("^","Xavier NX"),Line2D([],[],color=C_REF,linewidth=0.9,linestyle=(0,(4,2)),label="Reference predictor (T4)")]
+    fig.legend(handles=h1,loc="upper center",bbox_to_anchor=(0.55,1.0),ncol=3,handlelength=1.1,handletextpad=0.5,columnspacing=1.8,borderaxespad=0.1)
+    fig.legend(handles=h2,loc="upper center",bbox_to_anchor=(0.55,0.93),ncol=3,handlelength=1.8,handletextpad=0.5,columnspacing=1.8,borderaxespad=0.1)
     panel(ax,"a",x=0.0,y=1.02); panel(bx,"b",x=0.03,y=1.02)
-    fig.subplots_adjust(left=0.105,right=0.99,top=0.90,bottom=0.16,wspace=0.07)
+    fig.subplots_adjust(left=0.105,right=0.985,top=0.78,bottom=0.145,wspace=0.09)
     save(fig,"fig_decision")
 
 # ---------- fig_trazas
@@ -154,7 +151,7 @@ def mm(y,n):
 def fig_trazas():
     O=[("reposo","10-06-2026 21:39:58","10-06-2026 21:40:18"),("fp32","10-06-2026 21:40:25","10-06-2026 21:43:05"),("fp16","10-06-2026 21:43:25","10-06-2026 21:45:41"),("int8","10-06-2026 21:46:02","10-06-2026 21:48:17")]
     def vj(f): return [(v['etiqueta'],v['inicio'],v['fin']) for v in json.load(open(D+f))]
-    S=[("Orin Nano · campaña corta",'orin_tegra_potencia.log',O,20,60),("Xavier NX · campaña corta",'xavier_tegra_corta.log',vj('xavier_ventanas_corta.json'),20,60),("Xavier NX · campaña larga",'xavier_tegra_larga.log',vj('xavier_ventanas_larga.json'),120,600)]
+    S=[("Orin Nano · short campaign",'orin_tegra_potencia.log',O,20,60),("Xavier NX · short campaign",'xavier_tegra_corta.log',vj('xavier_ventanas_corta.json'),20,60),("Xavier NX · long campaign",'xavier_tegra_larga.log',vj('xavier_ventanas_larga.json'),120,600)]
     fig,axes=plt.subplots(2,3,figsize=(W2,3.1),sharey='row',gridspec_kw={"height_ratios":[1.9,1],"width_ratios":[1.3,1.3,1],"hspace":0.10,"wspace":0.05})
     for j,(tit,f,vent,nmm,tick) in enumerate(S):
         t0,T,P,G=leer(f,None); a,b=axes[0,j],axes[1,j]
@@ -165,15 +162,15 @@ def fig_trazas():
             x0=(dt.datetime.strptime(i,"%m-%d-%Y %H:%M:%S")-t0).total_seconds()/60; x1=(dt.datetime.strptime(fn,"%m-%d-%Y %H:%M:%S")-t0).total_seconds()/60
             c=PREC[et][1] if et in PREC else "#999999"
             for ax in (a,b): ax.axvspan(x0,x1,color=c,alpha=0.16,linewidth=0,zorder=1)
-            sel=(T/60>=x0)&(T/60<=x1)
+            sel=(T/60>=x0)&(T/60<x1)  # sin la muestra del borde final, como en potencia_por_precision.csv
             if et in PREC:
                 a.text((x0+x1)/2,23.6,f"{PREC[et][0]}\n{P[sel].mean():.2f} W",ha="center",va="top",fontsize=9,linespacing=1.05)
                 print(tit,et,'P %.2f max %.2f | T mean %.1f max %.1f min %.1f | n %d'%(P[sel].mean(),P[sel].max(),G[sel].mean(),G[sel].max(),G[sel].min(),sel.sum()))
             else: print(tit,et,'P %.2f T %.1f'%(P[sel].mean(),G[sel].mean()))
         a.set_title(tit,fontsize=9,pad=3,fontweight="bold"); a.set_xlim(0,T[-1]/60); b.set_xlim(0,T[-1]/60)
-        a.set_ylim(4,24); a.set_yticks([5,10,15,20]); b.set_ylim(40,63); grid(a); grid(b); a.set_xticklabels([]); b.set_xlabel("Tiempo (min)")
+        a.set_ylim(4,24); a.set_yticks([5,10,15,20]); b.set_ylim(40,63); grid(a); grid(b); a.set_xticklabels([]); b.set_xlabel("Time (min)")
         print(tit,'dur %.1f min, n=%d'%(T[-1]/60,len(T)))
-    axes[0,0].set_ylabel("Potencia de entrada (W)"); axes[1,0].set_ylabel("Temp. GPU (°C)")
+    axes[0,0].set_ylabel("Input power (W)"); axes[1,0].set_ylabel("GPU temp. (°C)")
     fig.subplots_adjust(left=0.07,right=0.995,top=0.92,bottom=0.13)
     save(fig,"fig_trazas")
 fig_volumen(); fig_mecanismo(); fig_capas(); fig_energia(); fig_decision(); fig_trazas()
