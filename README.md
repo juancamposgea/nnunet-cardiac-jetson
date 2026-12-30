@@ -6,7 +6,7 @@ Code and measurement logs for **"Deployment and Quantization of an nnU-Net Cardi
 
 A 2D nnU-Net v2 trained on M&Ms segments cardiac cine-MRI (left ventricle, myocardium and right ventricle). It is exported to ONNX and deployed with TensorRT in FP32, FP16 and INT8 on a Jetson Orin Nano and a Jetson Xavier NX, and compared with a cloud Tesla T4 (Google Colab). The measurements cover quality against the expert annotation (Dice and ejection fraction), time per complete study and energy.
 
-Folder names, code comments and log messages are in Spanish; the figures are produced with English labels.
+Folder names, code comments and log messages are in Spanish; the figures of the article are produced with English labels.
 
 ## Contents
 
@@ -26,6 +26,7 @@ analisis/     Metrics and ejection fraction, paired INT8 analysis, patient-level
               (Table 6) and calibrator analysis.
   figuras/               Scripts and data to regenerate the figures of the article.
   simulacion_umbrales/   CPU simulation of the INT8 calibration thresholds (Table 12).
+  memoria_electronica/   Figures and calculations of the bachelor's thesis (in Spanish).
 registros/    Measurement logs: tegrastats, stage times (JSON), engine profiles and layers
               (trtexec), per-frame and per-patient metrics (CSV).
   orin/                  Orin Nano.
@@ -61,6 +62,7 @@ Naming: the test cohort of the article is the public `Validation` partition of M
 2. **Jetson**: engine compilation on the board, segmentation of the cohorts and measurement of time, layers, profile and power. The usage of each script is given in its header.
 3. **Analysis**: `analisis/calcular_metricas_y_fe.py` on the masks of each engine; `analisis/bootstrap_por_paciente.py` reproduces the intervals of Table 6 from `registros/`.
 4. **Figures**: `python3 analisis/figuras/scripts/f1.py` (and `f2.py`, `f3.py`, `f5.py`, `f6.py`) writes the PDF files to `analisis/figuras/salida/`. It requires numpy, scipy, matplotlib, Pillow and the TeX Gyre Pagella font.
+5. **Bachelor's thesis**: the scripts in `analisis/memoria_electronica/scripts/` draw its figures, with Spanish labels, and repeat its calculations. Their usage is described in `analisis/memoria_electronica/LEEME.md` (in Spanish).
 
 ## License
 

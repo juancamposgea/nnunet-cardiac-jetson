@@ -24,6 +24,7 @@ analisis/     Métricas y fracción de eyección, análisis pareado INT8, bootst
               (Tabla 6) y análisis de calibradores.
   figuras/               Scripts y datos para regenerar las figuras del artículo (rótulos en inglés).
   simulacion_umbrales/   Simulación en CPU de los umbrales de calibración INT8 (Tabla 12).
+  memoria_electronica/   Figuras y cálculos de la memoria del TFG de Ingeniería Electrónica.
 registros/    Registros de medida: tegrastats, tiempos por etapa (JSON), perfiles y capas
               de los motores (trtexec), métricas por instante y por paciente (CSV).
   orin/                  Orin Nano.
@@ -59,6 +60,7 @@ Nomenclatura: la cohorte de test del artículo es la partición pública `Valida
 2. **Jetson**: compilación de los motores en la placa, segmentación de las cohortes y medidas de tiempo, capas, perfil y potencia. El uso de cada script está en su cabecera.
 3. **Análisis**: `analisis/calcular_metricas_y_fe.py` sobre las máscaras de cada motor; `analisis/bootstrap_por_paciente.py` reproduce los intervalos de la Tabla 6 a partir de `registros/`.
 4. **Figuras**: `python3 analisis/figuras/scripts/f1.py` (y `f2.py`, `f3.py`, `f5.py`, `f6.py`) escribe los PDF en `analisis/figuras/salida/`. Requiere numpy, scipy, matplotlib, Pillow y la fuente TeX Gyre Pagella.
+5. **Memoria del TFG**: los programas de `analisis/memoria_electronica/scripts/` dibujan sus figuras y repiten sus cálculos. El uso está en `analisis/memoria_electronica/LEEME.md`.
 
 ## Licencia
 
