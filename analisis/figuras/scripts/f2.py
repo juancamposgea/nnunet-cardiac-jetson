@@ -72,10 +72,10 @@ def fig_modelo():
             ax.scatter(x[keep],y[keep],s=5,color=PREC[e][1],alpha=0.35,linewidths=0,zorder=3)
             if (~keep).sum(): ax.scatter(x[~keep],y[~keep],s=14,marker="x",color=PREC[e][1],linewidths=0.8,zorder=4)
             xx=np.array([0,60]); ax.plot(xx,a+b*xx,color=PREC[e][1],linewidth=1.0,zorder=2,label=f"{PREC[e][0]}: {b*1000:.1f} ms per patch")
-        ax.set_title(nom,fontweight="bold",pad=3); ax.set_xlabel("320×320 patches per volume"); grid(ax); ax.set_xlim(0,60); ax.set_ylim(0,None)
+        ax.set_title(nom,fontweight="bold",pad=3); ax.set_xlabel("320×320 patches per volume"); grid(ax); ax.set_xlim(0,60); ax.set_ylim(0,1.36*(out[k,'fp32'][1]+60*out[k,'fp32'][0])/1000)  # hueco para la leyenda
         ax.legend(loc="upper left",handlelength=1.2,borderaxespad=0.3,fontsize=9)
     axes[0].set_ylabel("Inference time per volume (s)")
-    fig.subplots_adjust(left=0.065,right=0.995,top=0.92,bottom=0.15,wspace=0.13)
+    fig.subplots_adjust(left=0.065,right=0.985,top=0.92,bottom=0.15,wspace=0.13)
     save(fig,"fig_modelo"); 
     for k,v in out.items(): print(k,'b %.2f a %.1f r2 %.4f fuera %d'%v, 'dif trtexec %.2f'%(v[0]-TRT[k[0]][k[1]]))
     return out
